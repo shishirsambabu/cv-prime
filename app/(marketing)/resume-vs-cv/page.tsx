@@ -227,6 +227,7 @@ export default function ResumeVsCVPage(): JSX.Element {
               { href: '/ats-friendly-cv', label: 'ATS-friendly CV guide →' },
               { href: '/cv-builder-india', label: 'CV builder for India →' },
               { href: '/resume-for-abroad', label: 'Resume format by country (USA, UK, UAE…) →' },
+              { href: '/cv-format-for-gulf-jobs', label: 'CV format for Gulf jobs →' },
             ].map((link) => (
               <Link
                 key={link.href}
