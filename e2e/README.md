@@ -81,3 +81,10 @@ URL's hostname.
   its composited background, plus the LinkedIn counter tab hover state and
   the CGPA formula option list. `__tests__/marketingDarkThemeContrast.test.ts`
   is the static guard that runs in CI.
+- `dashboard-actions.mjs` — the CV cards and "Create CV": rename (typing,
+  Escape, whitespace-only, Enter), share toggle, clone and create on a double
+  click (exactly one row each), delete confirm/dismiss, 375px layout, and
+  typing into a freshly created CV.
+- `app-resilience.mjs` (blocked storage section) — with both sessionStorage
+  and localStorage throwing SecurityError (Chrome "Block all cookies"), pages
+  must render, stay on their URL, and the analytics banner must still work.

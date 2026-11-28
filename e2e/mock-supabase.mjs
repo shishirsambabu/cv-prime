@@ -1,6 +1,7 @@
 // Minimal PostgREST/GoTrue stand-in so the real Next app can be driven in a
 // browser without a live Supabase project.
 import http from 'node:http';
+import { randomUUID } from 'node:crypto';
 
 const PORT = Number(process.env.MOCK_PORT || 54321);
 const USER_ID = '11111111-1111-4111-8111-111111111111';
@@ -85,6 +86,10 @@ let cvRow = {
 // Pristine copy, so a spec can start from a known CV regardless of what an
 // earlier spec in the same run saved (`/__reset?seed=1`).
 const SEED_ROW = structuredClone(cvRow);
+let extraCvs = [];
+let primaryDeleted = false;
+const cvInserts = [];
+const cvDeletes = [];
 
 const COVER_LETTER_SEED = {
   id: '44444444-4444-4444-8444-444444444444',
@@ -223,15 +228,67 @@ const server = http.createServer(async (req, res) => {
 
   if (path === '/rest/v1/cvs') {
     const single = (req.headers.accept || '').includes('pgrst.object');
+    const idFilter = (url.searchParams.get('id') || '').replace(/^eq\./, '');
+    // Rows created through the app (dashboard "Create CV" / "Clone") live in
+    // extraCvs; the seeded row keeps its original single-row behaviour so
+    // the editor specs see exactly what they always did.
+    const extra = idFilter ? extraCvs.find((row) => row.id === idFilter) : undefined;
     if (req.method === 'GET') {
-      return send(res, 200, single ? cvRow : [cvRow]);
+      if (extra) return send(res, 200, single ? extra : [extra]);
+      if (idFilter && idFilter !== CV_ID) {
+        return single
+          ? send(res, 406, { code: 'PGRST116', message: 'JSON object requested, multiple (or no) rows returned' })
+          : send(res, 200, []);
+      }
+      if (primaryDeleted) {
+        if (idFilter) {
+          return single
+            ? send(res, 406, { code: 'PGRST116', message: 'JSON object requested, multiple (or no) rows returned' })
+            : send(res, 200, []);
+        }
+        return send(res, 200, [...extraCvs]);
+      }
+      if (single) return send(res, 200, cvRow);
+      return send(res, 200, idFilter ? [cvRow] : [cvRow, ...extraCvs]);
+    }
+    if (req.method === 'POST') {
+      const body = await readBody(req);
+      const now = new Date().toISOString();
+      const created = (Array.isArray(body) ? body : [body]).map((row) => ({
+        ats_score: null,
+        ats_score_history: [],
+        is_public: false,
+        last_edited: now,
+        created_at: now,
+        ...row,
+        id: randomUUID(),
+      }));
+      cvInserts.push(...created);
+      extraCvs = [...created, ...extraCvs];
+      return send(res, 201, single ? created[0] : created);
+    }
+    if (req.method === 'DELETE') {
+      cvDeletes.push(idFilter);
+      if (extra) {
+        extraCvs = extraCvs.filter((row) => row.id !== idFilter);
+      } else if (idFilter === CV_ID) {
+        primaryDeleted = true;
+      }
+      return send(res, 204, undefined);
     }
     if (req.method === 'PATCH') {
       const body = await readBody(req);
+      if (extra) {
+        Object.assign(extra, body);
+        return send(res, 200, single ? extra : [extra]);
+      }
       patches.push({ at: Date.now(), body });
       cvRow = { ...cvRow, ...body };
       return send(res, 200, single ? cvRow : [cvRow]);
     }
+  }
+  if (path === '/__cvs') {
+    return send(res, 200, { primary: primaryDeleted ? null : cvRow, extra: extraCvs, inserts: cvInserts, deletes: cvDeletes });
   }
 
   if (path === '/rest/v1/cover_letters') {
@@ -313,6 +370,10 @@ const server = http.createServer(async (req, res) => {
     coverLetterSaveFails = false;
     if (url.searchParams.get('seed')) coverLetterRow = structuredClone(COVER_LETTER_SEED);
     if (url.searchParams.get('seed')) cvRow = structuredClone(SEED_ROW);
+    extraCvs = [];
+    primaryDeleted = false;
+    cvInserts.length = 0;
+    cvDeletes.length = 0;
     return send(res, 200, { ok: true });
   }
 

@@ -124,6 +124,7 @@ const toRun =
         'ai-tool-input.mjs',
         'editor-save-conflict.mjs',
         'marketing-contrast.mjs',
+        'dashboard-actions.mjs',
       ];
 let failures = 0;
 
