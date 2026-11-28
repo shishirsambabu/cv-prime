@@ -44,7 +44,7 @@ export function CreateCVButton(): JSX.Element {
         return;
       }
 
-      captureClientEvent('cv_created', { templateId: 'modern' });
+      captureClientEvent('cv_created', { templateId: 'classic' });
       // Deliberately left pending: the button stays on screen until the
       // editor route has loaded, and re-enabling it here let a second click
       // during that wait create a duplicate "Untitled CV".

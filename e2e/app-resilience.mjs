@@ -195,7 +195,11 @@ check(
   await page.getByRole('dialog', { name: 'Before you go' }).waitFor({ timeout: 5000 }).then(() => true).catch(() => false),
 );
 
-// --- 4. blocked session storage ---
+// --- 4. blocked site storage ---
+// Chrome "Block all cookies" / a per-site "not allowed to save data" setting
+// makes BOTH sessionStorage and localStorage throw SecurityError on access.
+// The analytics consent banner in the root layout read localStorage in an
+// effect, so every page fell through to the error screen.
 const blocked = await browser.newContext();
 await blocked.route('**/*', stubThirdParty);
 await blocked.addInitScript(() => {
@@ -206,20 +210,43 @@ await blocked.addInitScript(() => {
     configurable: true,
     get: () => ({ getItem: refuse, setItem: refuse, removeItem: refuse, clear: refuse, key: refuse, length: 0 }),
   });
+  Object.defineProperty(window, 'localStorage', { configurable: true, get: refuse });
 });
 const blockedPage = await blocked.newPage();
 blockedPage.setDefaultNavigationTimeout(180_000);
 const blockedErrors = [];
 blockedPage.on('pageerror', (error) => blockedErrors.push(String(error)));
 for (const path of ['/', '/pricing', '/resume-tips']) {
-  await blockedPage.goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' });
+  // Before the fix a crashed page kept bouncing back to /, aborting the next
+  // navigation; record that as a failure instead of dying on it.
+  const navigated = await blockedPage
+    .goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' })
+    .then(() => true)
+    .catch((error) => String(error).split('\n')[0]);
+  if (navigated !== true) {
+    check(`${path} renders with site storage blocked`, false, navigated);
+    continue;
+  }
   await blockedPage.waitForTimeout(1500);
   await blockedPage.mouse.wheel(0, 1500);
   await blockedPage.waitForTimeout(500);
   const crashed = (await blockedPage.getByText('Something went wrong').count()) > 0;
-  check(`${path} renders with session storage blocked`, !crashed && (await blockedPage.locator('h1').count()) > 0);
+  const visibleText = (await blockedPage.locator('body').innerText().catch(() => '')).trim().length;
+  check(
+    `${path} renders with site storage blocked`,
+    !crashed && (await blockedPage.locator('h1').count()) > 0 && visibleText > 0 && new URL(blockedPage.url()).pathname === path,
+    `crashed=${crashed} text=${visibleText} url=${blockedPage.url()}`,
+  );
 }
-check('no uncaught errors with session storage blocked', blockedErrors.length === 0, JSON.stringify(blockedErrors).slice(0, 600));
+const declineAnalytics = blockedPage.getByRole('button', { name: 'Decline', exact: true });
+const bannerShown = await declineAnalytics.waitFor({ timeout: 10_000 }).then(() => true).catch(() => false);
+check('the analytics consent banner shows with site storage blocked', bannerShown);
+if (bannerShown) {
+  await declineAnalytics.click();
+  await blockedPage.waitForTimeout(300);
+  check('declining analytics with site storage blocked hides the banner', (await blockedPage.getByText('Help us improve CV Prime').count()) === 0);
+}
+check('no uncaught errors with site storage blocked', blockedErrors.length === 0, JSON.stringify(blockedErrors).slice(0, 600));
 await blocked.close();
 
 check('no uncaught errors during the whole run', pageErrors.length === 0, JSON.stringify(pageErrors).slice(0, 800));

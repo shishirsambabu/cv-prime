@@ -22,12 +22,31 @@ export type AnalyticsProperties = Record<string, string | number | boolean | nul
 const consentKey = 'cv-prime-analytics-consent';
 let analyticsStarted = false;
 
+/**
+ * localStorage throws (SecurityError) instead of returning null when the
+ * browser blocks site data — Chrome "Block all cookies" or a per-site "not
+ * allowed to save data" setting, Safari with all cookies blocked, some
+ * embedded webviews. The consent banner reads it from the root layout on
+ * every page, so an unguarded read took the whole page down to the error
+ * screen. A blocked store now reads as "no answer yet" and writes are
+ * dropped; the user's choice still applies for the rest of the visit.
+ */
+let memoryConsent: 'accepted' | 'declined' | null = null;
+
+function readConsent(): string | null {
+  try {
+    return window.localStorage.getItem(consentKey);
+  } catch {
+    return memoryConsent;
+  }
+}
+
 export function hasAnalyticsConsent(): boolean {
   if (typeof window === 'undefined') {
     return false;
   }
 
-  return window.localStorage.getItem(consentKey) === 'accepted';
+  return readConsent() === 'accepted';
 }
 
 export function setAnalyticsConsent(value: 'accepted' | 'declined'): void {
@@ -35,7 +54,12 @@ export function setAnalyticsConsent(value: 'accepted' | 'declined'): void {
     return;
   }
 
-  window.localStorage.setItem(consentKey, value);
+  memoryConsent = value;
+  try {
+    window.localStorage.setItem(consentKey, value);
+  } catch {
+    // Storage is unavailable; the in-memory answer covers this visit.
+  }
 }
 
 export function getAnalyticsConsent(): 'accepted' | 'declined' | null {
@@ -43,7 +67,7 @@ export function getAnalyticsConsent(): 'accepted' | 'declined' | null {
     return null;
   }
 
-  const value = window.localStorage.getItem(consentKey);
+  const value = readConsent();
   return value === 'accepted' || value === 'declined' ? value : null;
 }
 
@@ -57,12 +81,16 @@ export function initAnalytics(): void {
     return;
   }
 
-  posthog.init(key, {
-    api_host: 'https://app.posthog.com',
-    capture_pageview: false,
-    persistence: 'localStorage+cookie',
-  });
-  analyticsStarted = true;
+  try {
+    posthog.init(key, {
+      api_host: 'https://app.posthog.com',
+      capture_pageview: false,
+      persistence: 'localStorage+cookie',
+    });
+    analyticsStarted = true;
+  } catch {
+    // Analytics is optional; never let it break the page.
+  }
 }
 
 export function captureClientEvent(
@@ -79,5 +107,12 @@ export function captureClientEvent(
     return;
   }
 
-  posthog.capture(event, properties);
+  // Callers fire this right after real work succeeds (a CV created, a PDF
+  // exported), often inside the same try block that reports failure. A throw
+  // here must not turn a success into "Could not create a new CV".
+  try {
+    posthog.capture(event, properties);
+  } catch {
+    // Dropped event; nothing for the user to see.
+  }
 }
