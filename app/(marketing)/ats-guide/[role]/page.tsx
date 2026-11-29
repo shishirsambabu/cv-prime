@@ -203,11 +203,11 @@ export default function AtsGuideRolePage({ params }: { params: { role: string } 
               { href: `/cv-examples/${params.role}`, title: `${role.displayTitle} CV Example`, sub: 'ATS-optimised CV guide with writing tips' },
               { href: '/ats-checker', title: 'Free ATS Checker', sub: 'Score your CV against the job description' },
               // ATS guides cover more roles than the salary guides do. Linking
-              // every role to /salary/[role] sent the uncovered ones to a 404,
-              // so those fall back to the salary hub instead.
+              // uncovered roles to /salary/[role] sent visitors to a 404, so
+              // those fall back to /skills-for-resume/[role].
               params.role in salaryDataMap
                 ? { href: `/salary/${params.role}`, title: `${role.displayTitle} Salary Guide`, sub: 'Fresher to leadership salary data for India' }
-                : { href: '/salary', title: 'India Salary Guides', sub: 'Fresher to leadership salary data by role' },
+                : { href: `/skills-for-resume/${params.role}`, title: `${role.displayTitle} Resume Skills`, sub: 'Hard, soft and ATS skills to list' },
             ].map((link) => (
               <Link
                 key={link.href}

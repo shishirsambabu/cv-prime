@@ -159,8 +159,8 @@ export default function SalaryPage(): JSX.Element {
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {[
               { href: '/blog/salary-negotiation-tips-india-2026', title: 'Salary Negotiation Guide', sub: 'How to negotiate a higher offer in India' },
-              { href: '/interview-questions', title: 'Interview Questions', sub: 'Model answers for 50 job roles in India' },
-              { href: '/cv-examples', title: 'CV Examples', sub: '50 ATS-optimised CV guides by role' },
+              { href: '/interview-questions', title: 'Interview Questions', sub: `Model answers for ${roles.length} job roles in India` },
+              { href: '/cv-examples', title: 'CV Examples', sub: `${roles.length} ATS-optimised CV guides by role` },
             ].map((link) => (
               <Link
                 key={link.href}
