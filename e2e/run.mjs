@@ -125,6 +125,7 @@ const toRun =
         'editor-save-conflict.mjs',
         'marketing-contrast.mjs',
         'dashboard-actions.mjs',
+        'settings.mjs',
       ];
 let failures = 0;
 

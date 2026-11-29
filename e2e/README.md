@@ -48,6 +48,12 @@ tests), so CI still catches the logic even though it does not open a browser.
   the stale tab must say so, and both "Keep my version here" and "Load the
   latest version" must work. A single tab must never see a false conflict.
 
+- `settings.mjs` — /settings: OpenRouter key field (typing, paste, masking,
+  short-key validation, rejected key, network failure, one request per double
+  click, success moving on to /ai-cv) and email preference toggles (load,
+  click/keyboard toggle, save, failed save, failed load keeps Save disabled
+  until Retry), plus 375px overflow. Endpoints are answered in the browser.
+
 ## The mock backend
 
 `mock-supabase.mjs` answers the handful of GoTrue and PostgREST calls the app
