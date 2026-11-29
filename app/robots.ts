@@ -170,6 +170,7 @@ const dynamicPatterns = [
   '/salary/',
   '/ats-guide/',
   '/cover-letter-examples/',
+  '/skills-for-resume/',
   '/resume-builder/',
   '/blog/',
   '/tools/',

@@ -247,6 +247,9 @@ export default function RoleResumePage({ params }: PageProps): JSX.Element {
             <Link href={`/interview-questions/${role.slug}`} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 hover:border-brand hover:text-brand transition">
               {role.displayTitle} interview questions →
             </Link>
+            <Link href={`/skills-for-resume/${role.slug}`} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 hover:border-brand hover:text-brand transition">
+              {role.displayTitle} resume skills →
+            </Link>
             <Link href="/resume-checker" className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-300 hover:border-brand hover:text-brand transition">
               Free resume checker →
             </Link>
