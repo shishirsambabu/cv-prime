@@ -376,7 +376,7 @@ export default function CoverLetterTipsPage(): JSX.Element {
       <RelatedResumeTips
         items={[
           { href: '/cover-letter-generator', label: 'AI Cover Letter Generator', desc: 'Generate a tailored cover letter in 60 seconds' },
-          { href: '/cover-letter-examples', label: 'Cover Letter Examples', desc: '30+ examples by role and industry' },
+          { href: '/cover-letter-examples', label: 'Cover Letter Examples', desc: '50+ examples by role and industry' },
           { href: '/resume-tips/resume-summary', label: 'Resume Summary Guide', desc: 'Keep your resume summary and cover letter aligned' },
           { href: '/resume-tips/action-verbs', label: 'Resume Action Verbs', desc: '150+ strong verbs for stronger cover letter openers' },
         ]}
