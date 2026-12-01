@@ -6,6 +6,7 @@ import { salaryDataMap } from '@/lib/salaryData';
 import { atsGuideDataMap } from '@/lib/atsGuideData';
 import { coverLetterMap } from '@/lib/coverLetterData';
 import { atsSystemSlugs } from '@/lib/atsSystemData';
+import { countryResumeSlugs } from '@/lib/countryResumeData';
 
 // These three role-detail routes only exist for roles present in their data maps
 // (a subset of the full 50-role roleSlugs list) — submitting the rest to Google
@@ -246,6 +247,13 @@ const resumeExampleRoutes: MetadataRoute.Sitemap = roleSlugs.map((slug) => ({
     lastModified: today,
   }));
 
+  const countryResumeFormatRoutes: MetadataRoute.Sitemap = countryResumeSlugs.map((slug) => ({
+    url: `${baseUrl}/resume-format/${slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+    lastModified: today,
+  }));
+
   const coverLetterExampleRoutes: MetadataRoute.Sitemap = coverLetterRoleSlugs.map((slug) => ({
     url: `${baseUrl}/cover-letter-examples/${slug}`,
     changeFrequency: 'monthly' as const,
@@ -286,6 +294,7 @@ const resumeExampleRoutes: MetadataRoute.Sitemap = roleSlugs.map((slug) => ({
     ...salaryRoutes,
     ...atsGuideRoutes,
     ...atsSystemRoutes,
+    ...countryResumeFormatRoutes,
     ...coverLetterExampleRoutes,
     ...resumeBuilderRoleRoutes,
     ...blogRoutes,
