@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, AlertTriangle, FileText, Layout } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
+import { countryResumeGuides } from '@/lib/countryResumeData';
 
 export const metadata: Metadata = {
   title: 'Resume Format Guide 2026 — Which Format to Use & Why',
@@ -337,6 +338,22 @@ export default function ResumeFormatPage(): JSX.Element {
                 <h3 className="font-display text-lg font-bold text-white">{faq.q}</h3>
                 <p className="mt-3 leading-7 text-slate-300">{faq.a}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Country formats */}
+      <section className="border-t border-white/10 px-5 py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="font-display text-2xl font-bold text-white">Resume format by country</h2>
+          <p className="mt-2 text-slate-400">Applying abroad? Page length, photo rules and personal details change by country.</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {countryResumeGuides.map((g) => (
+              <Link key={g.slug} href={`/resume-format/${g.slug}`} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-amber-300">
+                <p className="font-display font-bold text-white">{g.country} →</p>
+                <p className="mt-1 text-sm text-slate-400">{g.pageLength} · {g.paperSize}</p>
+              </Link>
             ))}
           </div>
         </div>
