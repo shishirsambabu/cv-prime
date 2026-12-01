@@ -409,6 +409,7 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
             <Input
               id="company"
               className="mt-2"
+              maxLength={120}
               value={company}
               onChange={(event) => setCompany(event.target.value)}
               placeholder="Acme"
@@ -419,6 +420,7 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
             <Input
               id="role"
               className="mt-2"
+              maxLength={120}
               value={role}
               onChange={(event) => setRole(event.target.value)}
               placeholder="Product manager"
@@ -453,6 +455,9 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
             <Textarea
               id="notes"
               className="mt-2 min-h-[96px]"
+              // Same limits as /api/job-applications, so a long paste is
+              // capped here instead of refused after "Add job".
+              maxLength={1000}
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
               placeholder="Recruiter name, follow-up date, interview prep notes..."

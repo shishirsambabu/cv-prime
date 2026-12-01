@@ -119,6 +119,7 @@ const patches = [];
 // Every GoTrue write the app has made, in order (`/__auth_calls`).
 const authCalls = [];
 let signupReturnsSession = false;
+let keyHint = null;
 
 function session() {
   return {
@@ -218,7 +219,7 @@ const server = http.createServer(async (req, res) => {
       plan: 'free',
       pdf_exports_used: 0,
       cv_creations_used: 0,
-      openrouter_key_hint: null,
+      openrouter_key_hint: keyHint,
       openrouter_key_enc: null,
       full_name: 'Asha Rao',
     };
@@ -342,6 +343,12 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { rows: jobRows, writes: jobWrites });
   }
 
+  if (path === '/__set_key') {
+    // Lets a spec show the account as having a saved OpenRouter key, so the
+    // AI CV wizard enables its steps. The key itself is never readable here.
+    keyHint = url.searchParams.get('hint') || null;
+    return send(res, 200, { ok: true });
+  }
   if (path === '/__patches') return send(res, 200, patches);
   if (path === '/__set_template') {
     // Lets a spec seed the CV onto a given template, e.g. a Pro template on
@@ -366,6 +373,7 @@ const server = http.createServer(async (req, res) => {
     patches.length = 0;
     authCalls.length = 0;
     signupReturnsSession = false;
+    keyHint = null;
     coverLetterPatches.length = 0;
     coverLetterSaveFails = false;
     if (url.searchParams.get('seed')) coverLetterRow = structuredClone(COVER_LETTER_SEED);

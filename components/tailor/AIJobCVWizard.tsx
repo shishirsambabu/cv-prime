@@ -110,6 +110,8 @@ function ActiveArrow(): JSX.Element {
 }
 
 const MAX_CV_FILE_BYTES = 4 * 1024 * 1024;
+/** Same limit as `/api/ai-generate-cv` and the other AI job-description boxes. */
+const MAX_JOB_DESCRIPTION_LENGTH = 15_000;
 
 export function AIJobCVWizard({
   hasOpenRouterKey,
@@ -295,9 +297,17 @@ export function AIJobCVWizard({
             id="job-description"
             className={`mt-4 min-h-[230px] transition-all duration-200 ${active === 2 ? 'border-cyan-400 ring-2 ring-cyan-100 focus:ring-cyan-200' : ''}`}
             placeholder="Paste the JD here..."
+            // The route refuses more than this; capping the paste here means
+            // the user never waits for a generation that cannot run.
+            maxLength={MAX_JOB_DESCRIPTION_LENGTH}
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
           />
+          {jobDescription.length >= MAX_JOB_DESCRIPTION_LENGTH && (
+            <p className="mt-2 text-xs font-semibold text-amber-700">
+              Only the first 15,000 characters are used. Remove company boilerplate if the requirements were cut off.
+            </p>
+          )}
           {step2Done && (
             <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
               <CheckCircle2 className="h-3.5 w-3.5" /> Job description added

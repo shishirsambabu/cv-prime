@@ -34,9 +34,9 @@ import { POST } from '../app/api/ai-generate-cv/route';
 const JOB = 'Senior backend engineer building payment systems in Go and Postgres. '.repeat(3);
 const PASTED = 'Asha Rao. Backend engineer with six years building ledger and payout services at scale. '.repeat(2);
 
-function request(fields: { cvText?: string; file?: boolean }): Request {
+function request(fields: { cvText?: string; file?: boolean; jobDescription?: string }): Request {
   const form = new FormData();
-  form.set('jobDescription', JOB);
+  form.set('jobDescription', fields.jobDescription ?? JOB);
   form.set('templateId', 'modern');
   if (fields.cvText !== undefined) form.set('cvText', fields.cvText);
   if (fields.file) form.set('cvFile', new File(['%PDF-1.4'], 'cv.pdf', { type: 'application/pdf' }));
@@ -106,5 +106,25 @@ describe('POST /api/ai-generate-cv source text', () => {
     await POST(request({ file: true }));
 
     expect(sourceTextSeenByGuard().length).toBe(25_000);
+  });
+
+  // Regression: a pasted CV over 25,000 characters got a 400 with no message
+  // ("Could not generate the tailored CV. Please try again." on every retry),
+  // while the same text uploaded as a file was simply trimmed and worked.
+  it('trims a long pasted CV like a long file instead of refusing it', async () => {
+    const response = await POST(request({ cvText: 'word '.repeat(40_000) }));
+
+    expect(response.status).toBe(422);
+    expect(sourceTextSeenByGuard().length).toBe(25_000);
+  });
+
+  it('says which box is too long when the job description is over the limit', async () => {
+    const response = await POST(request({ cvText: PASTED, jobDescription: 'x'.repeat(15_001) }));
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      message: 'The job description is too long. Keep it under 15,000 characters.',
+    });
+    expect(checkCVJobRelevance).not.toHaveBeenCalled();
   });
 });

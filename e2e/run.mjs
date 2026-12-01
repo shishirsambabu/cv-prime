@@ -126,6 +126,7 @@ const toRun =
         'marketing-contrast.mjs',
         'dashboard-actions.mjs',
         'settings.mjs',
+        'ai-cv-wizard.mjs',
       ];
 let failures = 0;
 

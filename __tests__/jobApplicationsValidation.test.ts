@@ -78,6 +78,31 @@ describe('POST /api/job-applications appliedDate', () => {
   });
 });
 
+// Regression: notes over 1,000 characters (a pasted job description) were
+// refused with no message, and the board said "Check the company, role, link
+// and date" — never the notes box that was actually too long.
+describe('POST /api/job-applications refused input', () => {
+  it('names the field that is too long', async () => {
+    const { POST } = await import('../app/api/job-applications/route');
+    const response = await POST(
+      jsonRequest('POST', { company: 'Acme', role: 'Engineer', notes: 'n'.repeat(1001) })
+    );
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      message: 'The notes field is too long. Keep it under 1,000 characters.',
+    });
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('keeps the date message readable', async () => {
+    const { POST } = await import('../app/api/job-applications/route');
+    const response = await POST(jsonRequest('POST', { company: 'Acme', role: 'Engineer', appliedDate: 'abc' }));
+
+    expect(await response.json()).toMatchObject({ message: 'Use a YYYY-MM-DD date.' });
+  });
+});
+
 describe('PATCH /api/job-applications/[id]', () => {
   it('answers 404 when the update matched no row', async () => {
     const { PATCH } = await import('../app/api/job-applications/[id]/route');

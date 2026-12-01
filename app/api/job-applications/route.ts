@@ -4,7 +4,16 @@ import { createClient } from '@/lib/supabase/server';
 import { rateLimit } from '@/lib/rateLimit';
 import { isRealCalendarDate } from '@/lib/calendarDate';
 import { jobUrlSchema } from '@/lib/jobUrl';
+import { describeValidationError } from '@/lib/validationMessage';
 import type { Database } from '@/types/database.types';
+
+const JOB_FIELD_LABELS: Record<string, string> = {
+  company: 'The company name',
+  role: 'The role',
+  jobUrl: 'The job link',
+  appliedDate: 'The date',
+  notes: 'The notes field',
+};
 
 const createJobSchema = z.object({
   company: z.string().trim().min(1).max(120),
@@ -56,7 +65,16 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const body = createJobSchema.safeParse(await req.json().catch(() => ({})));
   if (!body.success) {
-    return NextResponse.json({ error: body.error.flatten() }, { status: 400 });
+    // `message` names the field. Notes over the limit (a pasted job
+    // description) used to come back as "Check the company, role, link and
+    // date", which never mentioned the box that was actually too long.
+    return NextResponse.json(
+      {
+        error: body.error.flatten(),
+        message: describeValidationError(body.error, JOB_FIELD_LABELS),
+      },
+      { status: 400 }
+    );
   }
 
   // The free-plan 3-job cap used to be enforced with a separate `count()`

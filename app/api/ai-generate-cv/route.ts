@@ -10,6 +10,7 @@ import { PRO_TEMPLATES } from '@/lib/constants';
 import { getUserPlan } from '@/lib/plan';
 import { rateLimit } from '@/lib/rateLimit';
 import { createClient } from '@/lib/supabase/server';
+import { describeValidationError } from '@/lib/validationMessage';
 import type { Database, Json } from '@/types/database.types';
 
 export const runtime = 'nodejs';
@@ -49,7 +50,11 @@ const templateIdSchema = z.enum([
 const aiGenerateFormSchema = z.object({
   jobDescription: z.string().trim().min(50, 'Paste the job description first.').max(15_000),
   templateId: templateIdSchema,
-  cvText: z.string().trim().max(MAX_CV_TEXT_LENGTH).optional(),
+  // Not capped here: pasted text is cut to MAX_CV_TEXT_LENGTH below, exactly
+  // like text extracted from an uploaded file. A long pasted CV (an academic
+  // CV with a publication list easily passes 25,000 characters) used to be
+  // refused outright while the same text as a .txt upload went through.
+  cvText: z.string().trim().optional(),
 });
 
 const generatedCVResultSchema = z.object({
@@ -136,7 +141,13 @@ export async function POST(req: Request): Promise<NextResponse> {
     cvText: getFormString(formData, 'cvText'),
   });
   if (!body.success) {
-    return NextResponse.json({ error: body.error.flatten() }, { status: 400 });
+    // `message` is what the wizard shows. Without it an over-long job
+    // description got "Could not generate the tailored CV. Please try again."
+    // on every attempt, with nothing saying which box to shorten.
+    return NextResponse.json(
+      { error: body.error.flatten(), message: describeValidationError(body.error) },
+      { status: 400 }
+    );
   }
 
   const plan = await getUserPlan(user.id);
@@ -182,8 +193,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     }
   }
 
-  // Pasted text is capped by the input schema; text extracted from a file was
-  // not, so a long document went to the model whole, twice, on the user's key.
+  // Both sources are capped here; text extracted from a file used not to be,
+  // so a long document went to the model whole, twice, on the user's key.
   sourceCVText = sourceCVText.slice(0, MAX_CV_TEXT_LENGTH);
 
   if (sourceCVText.length < MIN_CV_TEXT_LENGTH) {

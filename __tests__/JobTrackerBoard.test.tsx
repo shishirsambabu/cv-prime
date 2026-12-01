@@ -217,6 +217,14 @@ describe('JobTrackerBoard', () => {
     expect(sent.jobUrl).toBe('https://www.linkedin.com/jobs/view/1');
   });
 
+  it('caps company, role and notes at the server limits', () => {
+    render(<JobTrackerBoard initialJobs={[]} plan="pro" />);
+
+    expect(screen.getByLabelText('Company')).toHaveAttribute('maxLength', '120');
+    expect(screen.getByLabelText('Role')).toHaveAttribute('maxLength', '120');
+    expect(screen.getByLabelText('Notes')).toHaveAttribute('maxLength', '1000');
+  });
+
   it('names the link as the problem instead of sending an unusable one', () => {
     const fetchMock = jest.fn();
     global.fetch = fetchMock as unknown as typeof fetch;
