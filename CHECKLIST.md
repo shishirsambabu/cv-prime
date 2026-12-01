@@ -188,6 +188,7 @@
 - [x] OG image (1200x630) for landing and pricing pages
 - [x] /sitemap.xml generated
 - [x] /robots.txt configured
+- [x] Cover letter examples cluster covers all 51 roles; hub links every role page (ItemList schema)
 - [ ] Google Search Console submitted
 
 ### Mobile
