@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2, FileText, Sparkles } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
+import { roles as allRoles } from '@/lib/roleData';
+import { coverLetterMap } from '@/lib/coverLetterData';
 
 export const metadata: Metadata = {
   title: 'Cover Letter Examples 2026 — By Role, Industry & Experience Level',
@@ -37,7 +39,7 @@ const roles = [
   { title: 'Software Engineer', slug: 'software-engineer', industry: 'Technology', experience: 'All levels' },
   { title: 'Product Manager', slug: 'product-manager', industry: 'Product', experience: 'All levels' },
   { title: 'Data Analyst', slug: 'data-analyst', industry: 'Analytics', experience: 'All levels' },
-  { title: 'UX Designer', slug: 'ux-designer', industry: 'Design', experience: 'All levels' },
+  { title: 'UI/UX Designer', slug: 'ui-ux-designer', industry: 'Design', experience: 'All levels' },
   { title: 'Marketing Manager', slug: 'marketing-manager', industry: 'Marketing', experience: 'Mid-senior' },
   { title: 'HR Manager', slug: 'hr-manager', industry: 'Human Resources', experience: 'Mid-senior' },
   { title: 'Finance Analyst', slug: 'finance-analyst', industry: 'Finance', experience: 'All levels' },
@@ -53,6 +55,8 @@ const roles = [
   { title: 'Career Changer', slug: 'career-changer', industry: 'All industries', experience: 'Varies' },
   { title: 'Internship Application', slug: 'internship', industry: 'All industries', experience: 'Student' },
 ];
+
+const coverLetterRoles = allRoles.filter((r) => r.slug in coverLetterMap);
 
 const coverLetterStructure = [
   {
@@ -196,7 +200,7 @@ export default function CoverLetterExamplesPage(): JSX.Element {
             {roles.map((role) => (
               <Link
                 key={role.slug}
-                href="/signup?next=/ai-cv"
+                href={role.slug in coverLetterMap ? `/cover-letter-examples/${role.slug}` : '/signup?next=/ai-cv'}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm transition hover:border-rose-400/20 hover:shadow-md"
               >
                 <p className="font-display text-lg font-bold text-white group-hover:text-rose-300">{role.title}</p>
@@ -205,10 +209,25 @@ export default function CoverLetterExamplesPage(): JSX.Element {
                   <span className="rounded-full bg-white/[0.05] px-2 py-0.5 text-xs text-slate-400">{role.experience}</span>
                 </div>
                 <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-rose-600 opacity-0 transition group-hover:opacity-100">
-                  Generate with AI <ArrowRight className="h-3 w-3" />
+                  {role.slug in coverLetterMap ? 'See example' : 'Generate with AI'} <ArrowRight className="h-3 w-3" />
                 </div>
               </Link>
             ))}
+          </div>
+          <div className="mt-12">
+            <h3 className="font-display text-xl font-bold text-white">All {coverLetterRoles.length} role-specific cover letter guides</h3>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {coverLetterRoles.map((r) => (
+                <li key={r.slug}>
+                  <Link
+                    href={`/cover-letter-examples/${r.slug}`}
+                    className="inline-block rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-slate-300 transition hover:border-rose-300 hover:text-rose-300"
+                  >
+                    {r.displayTitle} cover letter
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="mt-8 rounded-2xl border border-rose-100 bg-rose-500/10 p-6 text-center">
             <Sparkles className="mx-auto h-8 w-8 text-rose-500" />
