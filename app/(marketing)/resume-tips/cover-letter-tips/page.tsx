@@ -379,6 +379,7 @@ export default function CoverLetterTipsPage(): JSX.Element {
           { href: '/cover-letter-examples', label: 'Cover Letter Examples', desc: '30+ examples by role and industry' },
           { href: '/resume-tips/resume-summary', label: 'Resume Summary Guide', desc: 'Keep your resume summary and cover letter aligned' },
           { href: '/resume-tips/action-verbs', label: 'Resume Action Verbs', desc: '150+ strong verbs for stronger cover letter openers' },
+          { href: '/resignation-letter', label: 'Resignation Letter Format', desc: '8 samples for leaving your current job professionally' },
         ]}
       />
       <StickyCTA label="Write my cover letter free" message="AI drafts a personalised cover letter using the 4-part formula — in 60 seconds" />

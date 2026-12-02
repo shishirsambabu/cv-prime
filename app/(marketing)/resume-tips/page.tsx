@@ -150,6 +150,12 @@ const subTopics = [
     desc: 'What to include, a bullet formula and examples for freshers and developers.',
     keywords: 'Freshers & devs',
   },
+  {
+    href: '/resignation-letter',
+    title: 'Resignation letter format (8 samples)',
+    desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
+    keywords: 'Job switch guide',
+  },
 ];
 
 const quickTips = [
