@@ -126,6 +126,12 @@ const subTopics = [
     desc: 'Why "references available on request" wastes space, and what to put there instead in 2026.',
     keywords: '~4k monthly searches',
   },
+  {
+    href: '/resignation-letter',
+    title: 'Resignation letter format (8 samples)',
+    desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
+    keywords: 'Job switch guide',
+  },
 ];
 
 const quickTips = [
