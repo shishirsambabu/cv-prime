@@ -127,6 +127,7 @@ const toRun =
         'dashboard-actions.mjs',
         'settings.mjs',
         'ai-cv-wizard.mjs',
+        'editor-preview-pages.mjs',
       ];
 let failures = 0;
 
