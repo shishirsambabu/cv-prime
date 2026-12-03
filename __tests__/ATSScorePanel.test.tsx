@@ -144,6 +144,29 @@ describe('ATSScorePanel handleFix', () => {
     expect(screen.getByText(/Applied 1 change/)).toBeInTheDocument();
   });
 
+  // Regression: the before/after comparison opened as a bare <div> with an
+  // icon-only close button, so screen readers announced neither a dialog nor
+  // what the button did ("button", with no name).
+  it('opens the before/after comparison as a named dialog with a labelled close button', async () => {
+    const resolvers: { resolve: (value: Response) => void } = { resolve: () => {} };
+    await scoreThenStartFix(resolvers);
+    resolvers.resolve(
+      jsonResponse({
+        cvData: {
+          ...createDefaultCVData(),
+          personal: { ...createDefaultCVData().personal, name: 'AI Fixed Name' },
+        },
+        changes: ['Rewrote summary for ATS keywords.'],
+      })
+    );
+
+    const dialog = await screen.findByRole('dialog', { name: 'Before & After comparison' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close comparison' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   // Regression: handleFix() above refuses to overwrite the store if it
   // changed while the AI call was in flight, but handleRevert() had no
   // equivalent guard — it always overwrote the store with the pre-fix

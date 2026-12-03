@@ -128,6 +128,7 @@ const toRun =
         'settings.mjs',
         'ai-cv-wizard.mjs',
         'editor-preview-pages.mjs',
+        'editor-touch-reorder.mjs',
       ];
 let failures = 0;
 

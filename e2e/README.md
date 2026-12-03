@@ -54,6 +54,11 @@ tests), so CI still catches the logic even though it does not open a browser.
   click/keyboard toggle, save, failed save, failed load keeps Save disabled
   until Retry), plus 375px overflow. Endpoints are answered in the browser.
 
+- `editor-touch-reorder.mjs` — iPhone-sized editor: dragging a section's
+  grip with real touch events (CDP `Input.dispatchTouchEvent`) must reorder
+  the CV, not scroll the page. Synthetic pointer events would not catch this,
+  because the browser's own touch-action handling is the part that broke.
+
 ## The mock backend
 
 `mock-supabase.mjs` answers the handful of GoTrue and PostgREST calls the app

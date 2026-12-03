@@ -272,18 +272,24 @@ function BeforeAfterModal({
       className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
       onClick={handleBackdrop}
     >
-      <div className="relative mt-8 w-full max-w-4xl rounded-[1.5rem] border border-slate-200 bg-white shadow-2xl">
+      <div
+        className="relative mt-8 w-full max-w-4xl rounded-[1.5rem] border border-slate-200 bg-white shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ats-before-after-title"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <div className="flex items-center gap-2">
             <ScanSearch className="h-5 w-5 text-cyan-600" />
-            <h2 className="font-display text-lg font-bold tracking-[-0.02em]">
+            <h2 id="ats-before-after-title" className="font-display text-lg font-bold tracking-[-0.02em]">
               Before &amp; After comparison
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close comparison"
             className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-100"
           >
             <X className="h-4 w-4" />
