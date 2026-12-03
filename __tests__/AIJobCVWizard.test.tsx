@@ -116,6 +116,34 @@ describe('AIJobCVWizard', () => {
     expect(screen.getAllByText(/Could not reach the AI service/i).length).toBeGreaterThan(0);
   });
 
+  // Regression: the route answered an over-long JD with a 400 and no
+  // `message`, so the wizard said "Please try again" on every attempt.
+  it('caps the job description at the route limit and shows a refused input message', async () => {
+    const fetchMock = jest.fn<Promise<Response>, [RequestInfo | URL, RequestInit?]>(async () =>
+      jsonResponse(
+        { error: {}, message: 'The job description is too long. Keep it under 15,000 characters.' },
+        false
+      )
+    );
+    global.fetch = fetchMock;
+
+    render(<AIJobCVWizard hasOpenRouterKey plan="free" pdfExportsUsed={0} />);
+
+    const jdBox = screen.getByLabelText('Paste the job description');
+    expect(jdBox).toHaveAttribute('maxLength', '15000');
+    fireEvent.change(jdBox, { target: { value: 'x'.repeat(15_000) } });
+    expect(screen.getByText(/Only the first 15,000 characters are used/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByPlaceholderText('Optional fallback: paste CV text here...'), {
+      target: { value: 'Backend engineer with six years building ledger and payout services at scale in Go.' },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Generate tailored CV' })[0]!);
+
+    expect(
+      (await screen.findAllByText('The job description is too long. Keep it under 15,000 characters.')).length
+    ).toBeGreaterThan(0);
+  });
+
   it('saves a new template choice on an already generated CV', async () => {
     const cvId = '11111111-1111-4111-8111-111111111111';
     const fetchMock = jest

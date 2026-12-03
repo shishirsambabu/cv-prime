@@ -6,14 +6,18 @@ import { Button } from '@/components/ui/button';
 import { NoKeyPrompt } from '@/components/ai/NoKeyPrompt';
 import { KeyExpiredPrompt } from '@/components/ai/KeyExpiredPrompt';
 import { captureClientEvent } from '@/lib/clientAnalytics';
+import { MAX_SUGGEST_BULLET_LENGTH } from '@/lib/bulletInput';
 import { useCVStore } from '@/store/cvStore';
 import type { CVData, Plan } from '@/types/cv.types';
 import { UpgradeModal } from '@/components/payments/UpgradeModal';
 
 interface AISuggestResponse {
   alternatives?: string[];
-  error?: string;
+  error?: unknown;
+  message?: string;
 }
+
+type AISuggestError = 'NO_KEY' | 'KEY_INVALID' | 'RATE_LIMITED' | 'PLAN_GATE' | 'OTHER';
 
 interface BulletTarget {
   id: string;
@@ -25,7 +29,7 @@ interface BulletTarget {
   company: string;
 }
 
-function parseError(payload: AISuggestResponse): 'NO_KEY' | 'KEY_INVALID' | 'RATE_LIMITED' | 'OTHER' {
+function parseError(payload: AISuggestResponse): AISuggestError {
   if (payload.error === 'NO_KEY') {
     return 'NO_KEY';
   }
@@ -36,6 +40,13 @@ function parseError(payload: AISuggestResponse): 'NO_KEY' | 'KEY_INVALID' | 'RAT
 
   if (payload.error === 'RATE_LIMITED') {
     return 'RATE_LIMITED';
+  }
+
+  // The route re-checks the plan on every call. The `plan` prop is only what
+  // it was when the editor loaded, so a Pro plan that lapses mid-session
+  // reaches here — and used to read as "Something went wrong" on every retry.
+  if (payload.error === 'PLAN_GATE') {
+    return 'PLAN_GATE';
   }
 
   return 'OTHER';
@@ -99,10 +110,12 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
   // label match).
   const [selectedTargetId, setSelectedTargetId] = useState(() => targets[0]?.id ?? '');
   const activeTarget = targets.find((target) => target.id === selectedTargetId) ?? targets[0] ?? null;
+  const bulletTooLong = (activeTarget?.bullet.trim().length ?? 0) > MAX_SUGGEST_BULLET_LENGTH;
   const [alternatives, setAlternatives] = useState<string[]>([]);
-  const [errorState, setErrorState] = useState<
-    'NO_KEY' | 'KEY_INVALID' | 'RATE_LIMITED' | 'OTHER' | 'BULLET_CHANGED' | null
-  >(null);
+  const [errorState, setErrorState] = useState<AISuggestError | 'BULLET_CHANGED' | null>(null);
+  // The route explains its own failures ("Could not rewrite this bullet…", a
+  // validation message naming the field); a generic line hid that.
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [rewrittenTarget, setRewrittenTarget] = useState<BulletTarget | null>(null);
 
@@ -121,6 +134,7 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
     const requestedFor = activeTarget;
     setLoading(true);
     setErrorState(null);
+    setErrorMessage(null);
     setAlternatives([]);
     // Recorded only once the request SUCCEEDS, using the target captured
     // pre-flight — so a failed request leaves no stale target behind, and a
@@ -142,12 +156,23 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
       const payload = (await response.json().catch(() => ({}))) as AISuggestResponse;
       setLoading(false);
 
-      if (!response.ok || !payload.alternatives) {
+      // A 200 with no usable alternative is a failure too: leaving the panel
+      // blank after the spinner told the user nothing.
+      const usable = Array.isArray(payload.alternatives)
+        ? payload.alternatives.filter(
+            (alternative): alternative is string =>
+              typeof alternative === 'string' && alternative.trim().length > 0
+          )
+        : [];
+      if (!response.ok || usable.length === 0) {
         setErrorState(parseError(payload));
+        setErrorMessage(
+          typeof payload.message === 'string' && payload.message.trim() ? payload.message : null
+        );
         return;
       }
 
-      setAlternatives(payload.alternatives);
+      setAlternatives(usable);
       setRewrittenTarget(requestedFor);
       captureClientEvent('ai_bullet_rewritten');
     } catch {
@@ -229,6 +254,11 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
             aria-label="Bullet to rewrite"
             className="mt-5 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none transition focus:border-cyan-500"
             value={activeTarget?.id ?? ''}
+            // Locked while a rewrite is in flight: switching bullets then
+            // showed the newly selected bullet's text above alternatives
+            // written for the previous one, and "Apply" rewrote the previous
+            // bullet, which was no longer on screen.
+            disabled={loading}
             onChange={(event) => handleTargetChange(event.target.value)}
           >
             {targets.map((target) => (
@@ -243,11 +273,16 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
           <Button
             type="button"
             className="mt-3"
-            disabled={loading || !activeTarget?.bullet.trim()}
+            disabled={loading || !activeTarget?.bullet.trim() || bulletTooLong}
             onClick={handleRewrite}
           >
             {loading ? 'Writing...' : 'Generate alternatives'}
           </Button>
+          {bulletTooLong ? (
+            <p className="mt-3 text-xs font-semibold text-amber-700">
+              This bullet is too long to rewrite in one go. Split it into shorter lines first.
+            </p>
+          ) : null}
         </>
       )}
 
@@ -258,9 +293,22 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
           Too many AI requests. Try again in an hour.
         </p>
       ) : null}
+      {errorState === 'PLAN_GATE' ? (
+        <div className="mt-4 rounded-2xl border border-amber-100 bg-amber-50 p-4">
+          <p className="text-sm font-semibold text-amber-800">
+            AI rewrites are part of Pro, and this account is no longer on Pro.
+          </p>
+          <div className="mt-4">
+            <UpgradeModal triggerLabel="Upgrade to Pro — unlock AI rewrites" />
+          </div>
+        </div>
+      ) : null}
       {errorState === 'OTHER' ? (
-        <p className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-          Something went wrong. Please try again.
+        <p
+          role="alert"
+          className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+        >
+          {errorMessage ?? 'Something went wrong. Please try again.'}
         </p>
       ) : null}
       {errorState === 'BULLET_CHANGED' ? (

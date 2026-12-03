@@ -94,6 +94,17 @@ describe('CV section drag handle', () => {
     expect(screen.getByRole('button', { name: 'Drag Work experience' })).toBeInTheDocument();
   });
 
+  it('claims touch gestures on every drag handle so sections can be reordered on a phone', () => {
+    // Without touch-action: none the browser scrolls the page under the
+    // finger and fires pointercancel, so dnd-kit's PointerSensor never starts
+    // a drag on touch screens (verified in Chromium with real touch events;
+    // see e2e/editor-touch-reorder.mjs).
+    render(<SectionPanel />);
+    for (const handle of screen.getAllByRole('button', { name: /^Drag / })) {
+      expect(handle).toHaveClass('touch-none');
+    }
+  });
+
   it('does not let a space typed elsewhere reorder the CV after the handle loses focus', () => {
     render(<SectionPanel />);
     const handle = screen.getByRole('button', { name: 'Drag Work experience' });

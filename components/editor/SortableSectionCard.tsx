@@ -55,7 +55,13 @@ export function SortableSectionCard({
         <h2 className="font-display text-base font-bold text-slate-950">{title}</h2>
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+          // touch-none: dnd-kit's PointerSensor only sees a touch drag if the
+          // browser does not claim the gesture first. With the default
+          // touch-action the finger scrolls the page, the browser fires
+          // pointercancel, and sections can never be reordered on a phone or
+          // tablet. Scoped to the 36px handle, so the rest of the card (and
+          // its text fields) still scroll normally.
+          className="inline-flex h-9 w-9 touch-none items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
           aria-label={`Drag ${title}`}
           {...attributes}
           {...listeners}
