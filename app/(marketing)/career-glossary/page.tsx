@@ -28,6 +28,7 @@ export const metadata: Metadata = {
 type GlossaryTerm = {
   term: string;
   definition: string;
+  link?: { href: string; label: string };
 };
 
 type GlossaryGroup = {
@@ -191,6 +192,7 @@ const hiringTerms: GlossaryTerm[] = [
     term: 'Notice Period',
     definition:
       'The time between an employee\'s resignation and their last working day. Typically 30–90 days in India. Relevant for recruiters assessing candidate availability and offer timing.',
+    link: { href: '/tools/notice-period-calculator', label: 'Calculate your last working day' },
   },
   {
     term: 'Offer Letter',
@@ -443,6 +445,11 @@ export default function CareerGlossaryPage(): JSX.Element {
                 >
                   <h3 className={`font-display text-base font-bold ${group.accentColor}`}>{item.term}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-300">{item.definition}</p>
+                  {item.link ? (
+                    <Link href={item.link.href} className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
+                      {item.link.label} →
+                    </Link>
+                  ) : null}
                 </div>
               ))}
             </div>

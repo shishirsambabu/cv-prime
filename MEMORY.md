@@ -66,6 +66,8 @@ Overall completion: 97%
 - Growth-engineering audit (PR #66): fixed a real 404 (`/resume-builder/[role]` linked to `/salary/${slug}` for all 50 roles when `salaryDataMap` only covers 35 — link now guarded), removed duplicate/conflicting page-level `SoftwareApplication` JSON-LD on `/ai-cv-maker`, `/ats-checker`, `/online-cv-maker` (the sitewide one in `app/layout.tsx` already covers it), fixed the sitewide `StickyCTA` default and 85 in-page CTAs across 55 pages that pointed to bare `/signup` (→ `/dashboard`) instead of `/signup?next=/ai-cv`, wrote unique fact-based meta descriptions for the 7 `cv-prime-vs-*` pages that shared one templated description, synced `public/llm.txt`/`public/llms.txt` (they had drifted apart) and added `/llms.txt` to `robots.ts`, and removed dead duplicate entries from `sitemap.ts`.
 - Growth-engineering audit (PR #73): linked the orphaned `/how-to-write-a-cv` guide (built, sitemapped, GEO-bot-allowlisted, but zero inbound internal links) from the site-wide footer Guides column and from `/resume-format`, `/fresher-resume`, `/resume-tips`. That PR also added page-level `SoftwareApplication` JSON-LD to all 18 `cv-prime-vs-*` pages plus `/cv-prime-review` — **this was a mistake**, reintroducing the exact duplicate/conflicting-schema pattern PR #66 had just removed elsewhere, since `app/layout.tsx` already emits a sitewide `SoftwareApplication` block on every page. Follow-up commit reverted the 19 page-level additions (kept the footer/cross-link fix). **Lesson for future agents: `app/layout.tsx` already covers `SoftwareApplication` sitewide — never add a page-level one. Grep `app/layout.tsx` for existing sitewide JSON-LD types before adding any per-page schema, comparison pages included.**
 
+- Growth-engineering run (2026-12-03): added free `/tools/notice-period-calculator` (last working day from resignation date + days/weeks/months notice, Mon–Fri day count, weekend-landing warning, leave/buyout early release, buyout estimate). Pure date logic lives in `lib/noticePeriod.ts` (UTC-only, unit-tested in `__tests__/noticePeriod.test.ts`); FAQ/HowTo/WebApplication/Breadcrumb JSON-LD; linked from `/tools`, `/tools/cgpa-to-percentage`, the `/career-glossary` "Notice Period" term, sitemap, and both llms files. Full internal-link audit of all literal hrefs (static + dynamic role/blog slugs) found zero broken links on main.
+
 ---
 
 ## IN PROGRESS
@@ -161,6 +163,9 @@ Columns added post-init:
 
 ## KNOWN ISSUES / TECH DEBT
 (agents log problems they discovered but didn't fix)
+
+- **Growth-engine agents: check open PRs before choosing work.** As of 2026-12-03 there are 27 open PRs; 13+ of them independently re-implement "cover letter pages for the 15 missing roles" because this file still lists that gap and the PRs are never merged. Run `gh api 'repos/shishirsambabu/cv-prime/pulls?state=open&per_page=100' --jq '.[].title'` and skip any task an open PR already covers.
+- PRs #74, #78, #84, #93 show as merged on GitHub (2026-10-27) but their merge commits are not in `main`'s history — `main` appears to have been reset/force-pushed afterwards. Open PR #99 restores that work (including the #78 billing-webhook retry-storm fix).
 
 - Production build passes, but Next.js emits a Supabase Edge Runtime warning from `@supabase/ssr` because middleware imports the server client path. This is a warning, not a TypeScript/build failure, and should be reviewed before deployment hardening.
 - Next.js dev/build logs can emit webpack cache-size warnings from large serialized strings during template-heavy page compilation.
