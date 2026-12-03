@@ -237,6 +237,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/tools/ats-keyword-matcher` — Free ATS keyword matcher: paste your resume and a job description to get a keyword match score and the exact missing keywords, instantly, with no signup
 - `/tools/resume-strength-analyzer` — Free resume strength analyzer: 0–100 score on length, action verbs, quantified impact, filler words, standard sections, and contact info, with specific fixes
 - `/tools/cgpa-to-percentage` — Free CGPA to percentage calculator (and percentage to CGPA) supporting CBSE (× 9.5), VTU, and custom university formulas
+- `/tools/notice-period-calculator` — Free notice period calculator: last working day from a resignation date and a 30/60/90-day or 1–3 month notice, with Mon–Fri working days, leave adjustment, and a notice buyout estimate
 - `/tools/resume-bullet-analyzer` — Free resume bullet point analyzer: scores each bullet on action verb, quantified metric, length, and filler, with per-line fixes
 - `/tools/cover-letter-checker` — Free cover letter checker: 0–100 score on length, opening, structure, quantified proof, call to action, and clichés
 - `/tools/linkedin-character-counter` — Free LinkedIn character counter for headline (220), about (2,600), post (3,000), and more, with live count and over-limit warnings

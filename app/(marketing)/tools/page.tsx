@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight, Search, Gauge, Calculator, Zap, Lock, Wand2, FileCheck2, Linkedin, Sparkles, Flame, ScanSearch, MessagesSquare, Target, Mail, IndianRupee, GraduationCap, ClipboardList } from 'lucide-react';
+import { ArrowRight, Search, Gauge, Calculator, Zap, Lock, Wand2, FileCheck2, Linkedin, Sparkles, Flame, ScanSearch, MessagesSquare, Target, Mail, IndianRupee, GraduationCap, ClipboardList, CalendarDays } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Free Resume Tools — No Login, Instant, India-Ready',
   description:
-    'Free resume tools that run in your browser with no signup: ATS keyword matcher, resume strength analyzer, and CGPA-to-percentage calculator. Instant, private, and free — built for India.',
+    'Free resume tools that run in your browser with no signup: ATS keyword matcher, resume strength analyzer, CGPA-to-percentage and notice period calculators. Instant, private, and free — built for India.',
   alternates: { canonical: 'https://cv-prime.in/tools' },
   keywords: [
     'free resume tools',
@@ -67,6 +67,13 @@ const tools = [
     title: 'CGPA to percentage',
     desc: 'Convert CGPA to percentage (and back) using CBSE, VTU, or a custom formula — for your resume and applications.',
     tag: 'For students',
+  },
+  {
+    icon: CalendarDays,
+    href: '/tools/notice-period-calculator',
+    title: 'Notice period calculator',
+    desc: 'Find your exact last working day from your resignation date and a 30/60/90-day or 1–3 month notice — with buyout estimate.',
+    tag: 'Changing jobs',
   },
 ];
 
