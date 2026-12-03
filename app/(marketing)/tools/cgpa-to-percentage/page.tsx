@@ -171,6 +171,7 @@ export default function CgpaToPercentagePage(): JSX.Element {
               { href: '/tools', label: 'All free tools' },
               { href: '/tools/ats-keyword-matcher', label: 'ATS keyword matcher' },
               { href: '/tools/resume-strength-analyzer', label: 'Resume strength analyzer' },
+              { href: '/tools/notice-period-calculator', label: 'Notice period calculator' },
               { href: '/fresher-resume', label: 'Fresher resume guide' },
               { href: '/engineering-fresher-resume', label: 'Engineering fresher resume' },
               { href: '/resume-tips/education-section', label: 'Resume education section' },
