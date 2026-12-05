@@ -120,6 +120,9 @@ const patches = [];
 const authCalls = [];
 let signupReturnsSession = false;
 let keyHint = null;
+// `/__set_plan?plan=pro` puts the mock account on Pro (reset to free by
+// `/__reset`), so specs can reach Pro-only editor panels such as AI rewrite.
+let accountPlan = 'free';
 
 function session() {
   return {
@@ -210,13 +213,13 @@ const server = http.createServer(async (req, res) => {
 
   // --- PostgREST ---
   if (path === '/rest/v1/rpc/get_my_plan') {
-    return send(res, 200, [{ plan: 'free', pdf_exports_used: 0 }]);
+    return send(res, 200, [{ plan: accountPlan, pdf_exports_used: 0 }]);
   }
 
   if (path === '/rest/v1/profiles') {
     const row = {
       id: USER_ID,
-      plan: 'free',
+      plan: accountPlan,
       pdf_exports_used: 0,
       cv_creations_used: 0,
       openrouter_key_hint: keyHint,
@@ -350,6 +353,10 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true });
   }
   if (path === '/__patches') return send(res, 200, patches);
+  if (path === '/__set_plan') {
+    accountPlan = url.searchParams.get('plan') === 'pro' ? 'pro' : 'free';
+    return send(res, 200, { ok: true });
+  }
   if (path === '/__set_template') {
     // Lets a spec seed the CV onto a given template, e.g. a Pro template on
     // a free-plan account (a user downgraded after picking it).
@@ -374,6 +381,7 @@ const server = http.createServer(async (req, res) => {
     authCalls.length = 0;
     signupReturnsSession = false;
     keyHint = null;
+    accountPlan = 'free';
     coverLetterPatches.length = 0;
     coverLetterSaveFails = false;
     if (url.searchParams.get('seed')) coverLetterRow = structuredClone(COVER_LETTER_SEED);
