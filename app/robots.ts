@@ -172,6 +172,7 @@ const dynamicPatterns = [
   '/cover-letter-examples/',
   '/resume-builder/',
   '/blog/',
+  '/skills-for-resume/',
   '/tools/',
 ];
 
