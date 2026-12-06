@@ -306,6 +306,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/resume-tips/resume-headline` — What is a resume headline, how to write one, 30+ examples by role
 - `/resume-tips/action-verbs` — Best action verbs for resumes
 - `/resume-tips/skills-section` — How to write a skills section
+- `/skills-for-resume` — Skills for resume hub: complete skills list by role and industry
+- `/skills-for-resume/{role}` — Role-specific resume skills guides (software-engineer, data-analyst, product-manager, marketing-manager, hr-manager, finance-analyst, business-analyst, data-scientist, devops-engineer, sales-executive, ui-ux-designer, accountant): hard skills by category, soft skills with how to prove them, example bullets, skills to remove, and a copy-ready skills section.
 - `/resume-tips/resume-bullet-points` — How to write strong resume bullet points
 - `/resume-tips/quantifying-achievements` — How to quantify achievements on a resume
 - `/resume-tips/ats-keywords` — ATS keywords guide

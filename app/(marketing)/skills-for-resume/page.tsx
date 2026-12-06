@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { FAQItem } from '@/components/marketing/FAQItem';
+import { roleSkills } from '@/lib/roleSkillsData';
 
 export const metadata: Metadata = {
   title: 'Skills for Resume 2026 — Complete List by Role & Industry',
@@ -178,7 +179,7 @@ export default function SkillsForResumePage(): JSX.Element {
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
-              href="/signup?next=/dashboard"
+              href="/signup?next=/ai-cv"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-base font-bold text-brand-foreground transition hover:bg-brand-strong"
             >
               Check my resume skills with AI
@@ -345,6 +346,28 @@ export default function SkillsForResumePage(): JSX.Element {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed role guides */}
+      <section className="border-b border-slate-200 px-5 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Detailed skills guides by role</h2>
+          <p className="mt-3 leading-7 text-slate-600">
+            Full skill lists by category, soft skills with proof, skills to remove, and a copy-ready skills section for each
+            role.
+          </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {roleSkills.map((r) => (
+              <Link
+                key={r.slug}
+                href={`/skills-for-resume/${r.slug}`}
+                className="rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-brand hover:text-brand"
+              >
+                {r.displayTitle} skills for resume →
+              </Link>
             ))}
           </div>
         </div>
@@ -517,7 +540,7 @@ export default function SkillsForResumePage(): JSX.Element {
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
-              href="/signup?next=/dashboard"
+              href="/signup?next=/ai-cv"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-10 py-4 text-base font-bold text-brand-foreground transition hover:bg-brand-strong"
             >
               Check my skills for free
