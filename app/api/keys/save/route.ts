@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { encryptAPIKey } from '@/lib/crypto';
 import { rateLimit } from '@/lib/rateLimit';
 import { createClient } from '@/lib/supabase/server';
-import { validateOpenRouterKey } from '@/lib/openrouter';
+import { inspectOpenRouterKey } from '@/lib/openrouter';
 import type { Database } from '@/types/database.types';
 
 const saveKeySchema = z.object({
@@ -27,25 +27,54 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const body = saveKeySchema.safeParse(await req.json().catch(() => ({})));
   if (!body.success) {
-    return NextResponse.json({ error: body.error.flatten() }, { status: 400 });
+    return NextResponse.json(
+      {
+        error: body.error.flatten(),
+        message: body.error.issues[0]?.message ?? 'Enter a complete OpenRouter API key.',
+      },
+      { status: 400 }
+    );
   }
 
-  let isValid: boolean;
+  let keyInfo: Awaited<ReturnType<typeof inspectOpenRouterKey>>;
   try {
-    isValid = await validateOpenRouterKey(body.data.apiKey);
+    keyInfo = await inspectOpenRouterKey(body.data.apiKey);
   } catch {
-    return NextResponse.json({ error: 'VALIDATION_UNAVAILABLE' }, { status: 502 });
+    return NextResponse.json(
+      {
+        error: 'VALIDATION_UNAVAILABLE',
+        message: 'Could not reach OpenRouter to check that key. Wait a moment and try again.',
+      },
+      { status: 502 }
+    );
   }
 
-  if (!isValid) {
+  if (!keyInfo.valid) {
     return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
+  }
+
+  if (keyInfo.limitRemaining !== null && keyInfo.limitRemaining <= 0) {
+    return NextResponse.json(
+      {
+        error: 'KEY_LIMIT_ZERO',
+        message:
+          'OpenRouter verified this key, but its remaining spending limit is $0. Raise the key limit or add OpenRouter credits before saving.',
+      },
+      { status: 400 }
+    );
   }
 
   let encryptedKey: string;
   try {
     encryptedKey = encryptAPIKey(body.data.apiKey);
   } catch {
-    return NextResponse.json({ error: 'ENCRYPTION_ERROR' }, { status: 500 });
+    return NextResponse.json(
+      {
+        error: 'ENCRYPTION_ERROR',
+        message: 'Key encryption is temporarily unavailable on the server. Please contact support.',
+      },
+      { status: 500 }
+    );
   }
 
   const hint = `...${body.data.apiKey.slice(-4)}`;
@@ -62,7 +91,10 @@ export async function POST(req: Request): Promise<NextResponse> {
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message, message: 'Could not save your key. Please try again.' },
+      { status: 500 }
+    );
   }
 
   // If RLS or a missing row silently drops the write, the upsert returns no
@@ -72,8 +104,19 @@ export async function POST(req: Request): Promise<NextResponse> {
     ?.openrouter_key_hint;
 
   if (!persistedHint) {
-    return NextResponse.json({ error: 'NOT_PERSISTED' }, { status: 500 });
+    return NextResponse.json(
+      {
+        error: 'NOT_PERSISTED',
+        message: 'Could not verify the saved key on your profile. Please sign out, sign back in, and retry.',
+      },
+      { status: 500 }
+    );
   }
 
-  return NextResponse.json({ success: true, hint: persistedHint });
+  return NextResponse.json({
+    success: true,
+    hint: persistedHint,
+    isFreeTier: keyInfo.isFreeTier,
+    limitRemaining: keyInfo.limitRemaining,
+  });
 }

@@ -1,0 +1,140 @@
+name: Cleanup Outdated Vercel Deployments
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      keep_production:
+        description: 'Number of recent READY production deployments to keep'
+        required: false
+        default: '2'
+      keep_preview:
+        description: 'Number of recent READY preview deployments to keep'
+        required: false
+        default: '2'
+
+concurrency:
+  group: vercel-deployment-cleanup
+  cancel-in-progress: true
+
+jobs:
+  prune-deployments:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Vercel secrets
+        id: check
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::VERCEL_TOKEN or VERCEL_PROJECT_ID secret is not set; skipping automatic deployment cleanup."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prune outdated and errored Vercel deployments
+        if: steps.check.outputs.configured == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          KEEP_PRODUCTION: ${{ inputs.keep_production || '2' }}
+          KEEP_PREVIEW: ${{ inputs.keep_preview || '2' }}
+        run: |
+          node - <<'EOF'
+          const token = process.env.VERCEL_TOKEN;
+          const projectId = process.env.VERCEL_PROJECT_ID;
+          const teamId = process.env.VERCEL_TEAM_ID;
+          const keepProd = Math.max(1, Number.parseInt(process.env.KEEP_PRODUCTION || '2', 10) || 2);
+          const keepPreview = Math.max(0, Number.parseInt(process.env.KEEP_PREVIEW || '2', 10) || 2);
+
+          function withTeam(url) {
+            if (!teamId) return url;
+            const sep = url.includes('?') ? '&' : '?';
+            return `${url}${sep}teamId=${encodeURIComponent(teamId)}`;
+          }
+
+          async function api(path, init = {}) {
+            const res = await fetch(withTeam(`https://api.vercel.com${path}`), {
+              ...init,
+              headers: {
+                Authorization: `Bearer ${token}`,
+                ...(init.headers || {}),
+              },
+            });
+            if (!res.ok) {
+              const text = await res.text().catch(() => '');
+              throw new Error(`Vercel API ${init.method || 'GET'} ${path} failed (${res.status}): ${text}`);
+            }
+            return res.json();
+          }
+
+          async function main() {
+            const all = [];
+            let until;
+            while (true) {
+              const q = new URLSearchParams({ projectId, limit: '100' });
+              if (until) q.set('until', String(until));
+              const page = await api(`/v6/deployments?${q.toString()}`);
+              const batch = Array.isArray(page.deployments) ? page.deployments : [];
+              if (batch.length === 0) break;
+              all.push(...batch);
+              const next = page.pagination?.next;
+              if (!next) break;
+              until = next;
+            }
+
+            all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            let keptProd = 0;
+            let keptPreview = 0;
+            const toDelete = [];
+
+            for (const dep of all) {
+              const state = dep.readyState || dep.state;
+              const isProd = dep.target === 'production';
+              const isReady = state === 'READY';
+              const isActive = state === 'BUILDING' || state === 'INITIALIZING' || state === 'QUEUED';
+
+              if (isActive) {
+                continue;
+              }
+
+              if (isProd && isReady && keptProd < keepProd) {
+                keptProd += 1;
+                continue;
+              }
+
+              if (!isProd && isReady && keptPreview < keepPreview) {
+                keptPreview += 1;
+                continue;
+              }
+
+              toDelete.push(dep);
+            }
+
+            console.log(`Scanned ${all.length} deployments. Keeping ${keptProd} production + ${keptPreview} preview; deleting ${toDelete.length}.`);
+
+            let deleted = 0;
+            for (const dep of toDelete) {
+              try {
+                await api(`/v13/deployments/${encodeURIComponent(dep.uid)}`, { method: 'DELETE' });
+                deleted += 1;
+              } catch (err) {
+                console.warn(`Could not delete ${dep.uid}: ${err.message}`);
+              }
+            }
+
+            console.log(`Finished pruning: deleted ${deleted}/${toDelete.length} outdated deployments.`);
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF

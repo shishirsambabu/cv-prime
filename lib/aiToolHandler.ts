@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { z } from 'zod';
 import { callOpenRouter, parseJsonFromModel } from '@/lib/openrouter';
+import { aiRouteErrorResponse } from '@/lib/aiRouteError';
 import { rateLimit } from '@/lib/rateLimit';
 import { createClient } from '@/lib/supabase/server';
 import { getUserOpenRouterKey } from '@/lib/getUserOpenRouterKey';
@@ -78,13 +79,10 @@ export function createAiToolRoute<I, O>(config: AiToolConfig<I, O>) {
       const parsed = config.resultSchema.parse(parseJsonFromModel(content));
       return NextResponse.json(parsed);
     } catch (error) {
-      if (error instanceof Error && error.message === 'KEY_INVALID') {
-        return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
-      }
-
-      return NextResponse.json(
-        { error: 'AI_FAILED', message: 'The AI request failed. Please try again.' },
-        { status: 500 }
+      return aiRouteErrorResponse(
+        error,
+        'The AI request failed. Please try again.',
+        config.name
       );
     }
   };

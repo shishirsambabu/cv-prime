@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { describeValidationError, VALIDATION_LABELS } from '@/lib/validationMessage';
 import { callOpenRouter, parseJsonFromModel } from '@/lib/openrouter';
+import { aiRouteErrorResponse } from '@/lib/aiRouteError';
 import { cvDataSchema } from '@/lib/cv.schema';
 import { lenientCVData, lenientStringArray } from '@/lib/aiResultSchemas';
 import { mergeAtsFix } from '@/lib/atsFixMerge';
@@ -101,13 +102,10 @@ export async function POST(req: Request): Promise<NextResponse> {
       changes: parsed.changes.slice(0, 12),
     });
   } catch (error) {
-    if (error instanceof Error && error.message === 'KEY_INVALID') {
-      return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
-    }
-
-    return NextResponse.json(
-      { error: 'AI_FAILED', message: 'Could not auto-fix this CV. Please try again.' },
-      { status: 500 }
+    return aiRouteErrorResponse(
+      error,
+      'Could not auto-fix this CV. Please try again.',
+      'ats-fix'
     );
   }
 }

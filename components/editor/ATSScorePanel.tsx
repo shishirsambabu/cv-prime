@@ -80,6 +80,7 @@ interface ATSResult {
 
 interface APIErrorPayload {
   error?: string;
+  reason?: string;
   message?: string;
 }
 
@@ -391,6 +392,8 @@ export function ATSScorePanel(): JSX.Element {
   const [errorState, setErrorState] = useState<
     'NO_KEY' | 'KEY_INVALID' | 'RATE_LIMITED' | 'OTHER' | 'STALE' | 'REVERT_STALE' | null
   >(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [keyReason, setKeyReason] = useState<'NO_CREDITS' | 'KEY_INVALID' | null>(null);
   const [loading, setLoading] = useState(false);
   const [fixing, setFixing] = useState(false);
   const [appliedChanges, setAppliedChanges] = useState<string[] | null>(null);
@@ -406,6 +409,8 @@ export function ATSScorePanel(): JSX.Element {
   async function handleScore(): Promise<void> {
     setLoading(true);
     setErrorState(null);
+    setErrorMessage(null);
+    setKeyReason(null);
     setAppliedChanges(null);
 
     try {
@@ -418,6 +423,16 @@ export function ATSScorePanel(): JSX.Element {
       setLoading(false);
 
       if (!response.ok) {
+        if (payload.error === 'KEY_INVALID') {
+          setKeyReason(payload.reason === 'NO_CREDITS' ? 'NO_CREDITS' : 'KEY_INVALID');
+        }
+        setErrorMessage(
+          typeof payload.message === 'string' && payload.message.trim()
+            ? payload.message
+            : response.status >= 502
+              ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+              : null
+        );
         setErrorState(parseError(payload));
         return;
       }
@@ -429,6 +444,7 @@ export function ATSScorePanel(): JSX.Element {
       // a non-ok response. Without this, the button stayed stuck on
       // "Scoring..." forever and the rejection went unhandled.
       setLoading(false);
+      setErrorMessage('Could not reach the AI service. Check your connection and try again.');
       setErrorState('OTHER');
     }
   }
@@ -436,6 +452,8 @@ export function ATSScorePanel(): JSX.Element {
   async function handleFix(): Promise<void> {
     setFixing(true);
     setErrorState(null);
+    setErrorMessage(null);
+    setKeyReason(null);
     setAppliedChanges(null);
 
     const snapshot = data;
@@ -454,6 +472,16 @@ export function ATSScorePanel(): JSX.Element {
       setFixing(false);
 
       if (!response.ok) {
+        if (payload.error === 'KEY_INVALID') {
+          setKeyReason(payload.reason === 'NO_CREDITS' ? 'NO_CREDITS' : 'KEY_INVALID');
+        }
+        setErrorMessage(
+          typeof payload.message === 'string' && payload.message.trim()
+            ? payload.message
+            : response.status >= 502
+              ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+              : null
+        );
         setErrorState(parseError(payload));
         return;
       }
@@ -572,7 +600,7 @@ export function ATSScorePanel(): JSX.Element {
         ) : null}
         {errorState === 'KEY_INVALID' ? (
           <div className="mt-4">
-            <KeyExpiredPrompt />
+            <KeyExpiredPrompt reason={keyReason} />
           </div>
         ) : null}
         {errorState === 'RATE_LIMITED' ? (
@@ -582,7 +610,7 @@ export function ATSScorePanel(): JSX.Element {
         ) : null}
         {errorState === 'OTHER' ? (
           <p className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-            Something went wrong. Please try again.
+            {errorMessage ?? 'Something went wrong. Please try again.'}
           </p>
         ) : null}
         {errorState === 'STALE' ? (

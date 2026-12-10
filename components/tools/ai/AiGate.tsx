@@ -63,8 +63,11 @@ export function AiGate({
     return (
       <Shell
         icon={<RefreshCcw className="h-5 w-5" />}
-        title="Your AI key was rejected"
-        body="OpenRouter didn't accept the saved key — it may have been revoked or run out of credit. Update it in settings and try again."
+        title="OpenRouter could not run with this key"
+        body={
+          message ??
+          "OpenRouter didn't accept the saved key — it may have been revoked or run out of credit. Check your OpenRouter credits or update your key in settings."
+        }
       >
         <Link href={keyHref} className="group inline-flex h-11 items-center gap-2 rounded-pill bg-gradient-to-r from-brand to-cyan-500 px-5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition hover:-translate-y-0.5">
           Update your key
@@ -97,8 +100,8 @@ export function AiGate({
   return (
     <Shell
       icon={<RefreshCcw className="h-5 w-5" />}
-      title="Something went wrong"
-      body="The AI request didn't complete. Please check your inputs and try again."
+      title="AI request did not complete"
+      body={message ?? "The AI request didn't complete. Please check your inputs and try again."}
     />
   );
 }

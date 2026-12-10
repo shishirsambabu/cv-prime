@@ -197,4 +197,63 @@ describe('AIJobCVWizard', () => {
     expect(technicalCard).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getAllByText('Upgrade for unlimited resumes').length).toBeGreaterThan(0);
   });
+
+  it('surfaces NO_CREDITS guidance instead of a generic error', async () => {
+    global.fetch = jest.fn<Promise<Response>, [RequestInfo | URL, RequestInit?]>(async () => ({
+      ok: false,
+      status: 401,
+      json: async () => ({
+        error: 'KEY_INVALID',
+        reason: 'NO_CREDITS',
+        message: 'Your OpenRouter account has no remaining credits.',
+      }),
+    }) as unknown as Response);
+
+    render(<AIJobCVWizard hasOpenRouterKey plan="pro" pdfExportsUsed={0} />);
+
+    fireEvent.change(screen.getByLabelText('Paste the job description'), {
+      target: {
+        value:
+          'We need a product marketing manager with GTM, lifecycle, positioning, sales enablement, and campaign analytics experience.',
+      },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Optional fallback: paste CV text here...'), {
+      target: {
+        value:
+          'Product marketer with experience launching B2B campaigns, supporting sales teams, creating positioning, and improving conversion across funnel experiments.',
+      },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Generate tailored CV' })[0]!);
+
+    expect(await screen.findByText('OpenRouter credits needed')).toBeInTheDocument();
+    expect(screen.getAllByText(/out of credits/i).length).toBeGreaterThan(0);
+  });
+
+  it('explains HTTP 504 gateway timeouts instead of swallowing them', async () => {
+    global.fetch = jest.fn<Promise<Response>, [RequestInfo | URL, RequestInit?]>(async () => ({
+      ok: false,
+      status: 504,
+      json: async () => {
+        throw new SyntaxError('Unexpected token <');
+      },
+    }) as unknown as Response);
+
+    render(<AIJobCVWizard hasOpenRouterKey plan="pro" pdfExportsUsed={0} />);
+
+    fireEvent.change(screen.getByLabelText('Paste the job description'), {
+      target: {
+        value:
+          'We need a product marketing manager with GTM, lifecycle, positioning, sales enablement, and campaign analytics experience.',
+      },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Optional fallback: paste CV text here...'), {
+      target: {
+        value:
+          'Product marketer with experience launching B2B campaigns, supporting sales teams, creating positioning, and improving conversion across funnel experiments.',
+      },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Generate tailored CV' })[0]!);
+
+    expect((await screen.findAllByText(/HTTP 504/)).length).toBeGreaterThan(0);
+  });
 });

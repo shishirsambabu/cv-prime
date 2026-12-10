@@ -1,4 +1,11 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "claude/**": false,
+      "worktree-*": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/reconcile-entitlements",

@@ -121,6 +121,19 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   return response;
 }
 
+// Scope Edge Middleware strictly to authenticated routes and auth pages so
+// crawlers/visitors hitting 1,000+ static SEO pages, sitemap.xml, and robots.txt
+// never invoke Edge Functions on every request (vercel.app -> cv-prime.in
+// canonical redirect already runs via next.config.mjs redirects()).
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/).*)'],
+  matcher: [
+    '/dashboard/:path*',
+    '/editor/:path*',
+    '/ai-cv/:path*',
+    '/cover-letter/:path*',
+    '/job-tracker/:path*',
+    '/settings/:path*',
+    '/login',
+    '/signup',
+  ],
 };

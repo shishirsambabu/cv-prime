@@ -24,11 +24,19 @@ interface SaveKeyResponse {
   success?: boolean;
   hint?: string;
   error?: string;
+  message?: string;
 }
 
 function responseMessage(payload: SaveKeyResponse): string {
   if (payload.error === 'KEY_INVALID') {
-    return 'OpenRouter rejected this key. Check that it is active and has credit or a limit set.';
+    return 'OpenRouter rejected this key. Check that it was copied completely and is still active.';
+  }
+
+  if (payload.error === 'KEY_LIMIT_ZERO') {
+    return (
+      payload.message ??
+      'OpenRouter accepted this key, but its remaining spending limit is $0. Add credits or raise the key limit on OpenRouter first.'
+    );
   }
 
   if (payload.error === 'RATE_LIMITED') {
@@ -45,6 +53,10 @@ function responseMessage(payload: SaveKeyResponse): string {
 
   if (payload.error === 'NOT_PERSISTED') {
     return 'The key passed validation but was not saved to your profile. This usually means your profile row or its database permissions are missing. Please contact support.';
+  }
+
+  if (payload.message) {
+    return payload.message;
   }
 
   if (payload.error) {
@@ -236,11 +248,11 @@ export function APIKeySettings({ initialHint }: APIKeySettingsProps): JSX.Elemen
         {guideOpen ? (
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {[
-              'Create or open your OpenRouter account.',
-              'Go to Keys and create a new API key for CV Prime.',
-              'Set a small credit limit before using AI features.',
-              'Paste the key here. CV Prime stores only an encrypted version.',
-              'Delete the key from OpenRouter after you finish if you only needed it once.',
+              'Sign up or sign in at openrouter.ai (free Google login works).',
+              'Open Settings -> Credits and add $1–$5 (enough for dozens of tailored CVs).',
+              'Open Settings -> Keys and click Create Key (optionally set a $2 spend cap).',
+              'Paste the key (starts with sk-or-v1-) here — CV Prime encrypts it immediately.',
+              'You stay in full control: revoke or delete the key in OpenRouter anytime.',
             ].map((step) => (
               <div key={step} className="flex items-start gap-3 rounded-2xl bg-white p-4">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
@@ -248,7 +260,7 @@ export function APIKeySettings({ initialHint }: APIKeySettingsProps): JSX.Elemen
               </div>
             ))}
             <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-sm leading-6 text-cyan-900 md:col-span-2">
-              Typical usage is low cost with the default model, but a key limit is still the safest habit. You can delete the key in OpenRouter after downloading your tailored CV.
+              Why OpenRouter? Instead of marking up AI usage with expensive subscriptions, CV Prime sends prompts directly using your own OpenRouter balance (typically ~₹2–₹5 per tailored CV).
             </div>
           </div>
         ) : null}

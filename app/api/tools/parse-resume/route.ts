@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { extractCVTextFromFile } from '@/lib/cvFileParser';
 import { rateLimit } from '@/lib/rateLimit';
 
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_BYTES = 4 * 1024 * 1024; // 4 MB — safely below Vercel's 4.5 MB request limit
 
 /**
  * Extracts plain text from an uploaded resume (PDF / DOCX / TXT) so the
@@ -24,16 +24,25 @@ export async function POST(req: Request): Promise<NextResponse> {
   // cap it like every other route to prevent a signed-in user from hammering it.
   const limited = await rateLimit(user.id, 'parse-resume', 30, '1h');
   if (limited) {
-    return NextResponse.json({ error: 'RATE_LIMITED' }, { status: 429 });
+    return NextResponse.json(
+      { error: 'RATE_LIMITED', message: 'Too many file uploads this hour. Wait a moment or paste your CV text.' },
+      { status: 429 }
+    );
   }
 
   const formData = await req.formData().catch(() => null);
   const file = formData?.get('file');
   if (!(file instanceof File) || file.size === 0) {
-    return NextResponse.json({ error: 'NO_FILE' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'NO_FILE', message: 'Choose a non-empty PDF, DOCX, or TXT file.' },
+      { status: 400 }
+    );
   }
   if (file.size > MAX_BYTES) {
-    return NextResponse.json({ error: 'TOO_LARGE' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'TOO_LARGE', message: 'That file exceeds the 4 MB limit. Export a smaller PDF or paste your CV text.' },
+      { status: 400 }
+    );
   }
 
   try {

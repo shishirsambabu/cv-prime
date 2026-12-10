@@ -14,6 +14,7 @@ import { UpgradeModal } from '@/components/payments/UpgradeModal';
 interface AISuggestResponse {
   alternatives?: string[];
   error?: unknown;
+  reason?: unknown;
   message?: string;
 }
 
@@ -116,6 +117,7 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
   // The route explains its own failures ("Could not rewrite this bullet…", a
   // validation message naming the field); a generic line hid that.
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [keyReason, setKeyReason] = useState<'NO_CREDITS' | 'KEY_INVALID' | null>(null);
   const [loading, setLoading] = useState(false);
   const [rewrittenTarget, setRewrittenTarget] = useState<BulletTarget | null>(null);
 
@@ -135,6 +137,7 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
     setLoading(true);
     setErrorState(null);
     setErrorMessage(null);
+    setKeyReason(null);
     setAlternatives([]);
     // Recorded only once the request SUCCEEDS, using the target captured
     // pre-flight — so a failed request leaves no stale target behind, and a
@@ -165,9 +168,16 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
           )
         : [];
       if (!response.ok || usable.length === 0) {
+        if (payload.error === 'KEY_INVALID') {
+          setKeyReason(payload.reason === 'NO_CREDITS' ? 'NO_CREDITS' : 'KEY_INVALID');
+        }
         setErrorState(parseError(payload));
         setErrorMessage(
-          typeof payload.message === 'string' && payload.message.trim() ? payload.message : null
+          typeof payload.message === 'string' && payload.message.trim()
+            ? payload.message
+            : response.status >= 502
+              ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+              : null
         );
         return;
       }
@@ -177,6 +187,7 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
       captureClientEvent('ai_bullet_rewritten');
     } catch {
       setLoading(false);
+      setErrorMessage('Could not reach the AI service. Check your connection and try again.');
       setErrorState('OTHER');
     }
   }
@@ -287,7 +298,7 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
       )}
 
       {errorState === 'NO_KEY' ? <div className="mt-4"><NoKeyPrompt /></div> : null}
-      {errorState === 'KEY_INVALID' ? <div className="mt-4"><KeyExpiredPrompt /></div> : null}
+      {errorState === 'KEY_INVALID' ? <div className="mt-4"><KeyExpiredPrompt reason={keyReason} /></div> : null}
       {errorState === 'RATE_LIMITED' ? (
         <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
           Too many AI requests. Try again in an hour.

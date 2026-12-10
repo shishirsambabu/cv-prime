@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { normalizeGeneratedCVResult } from '@/lib/aiGeneratedCV';
 import { lenientCVData, lenientScore, lenientStringArray } from '@/lib/aiResultSchemas';
 import { callOpenRouter, parseJsonFromModel } from '@/lib/openrouter';
+import { aiRouteErrorResponse } from '@/lib/aiRouteError';
 import { checkCVJobRelevance, RELEVANCE_TIMEOUT_MS } from '@/lib/cvJobRelevanceGuard';
 import { extractCVTextFromFile } from '@/lib/cvFileParser';
 import { getUserOpenRouterKey } from '@/lib/getUserOpenRouterKey';
@@ -287,8 +288,13 @@ export async function POST(req: Request): Promise<NextResponse> {
       .single();
 
     if (error || !cv) {
+      console.error('[ai-generate-cv] DB insert failed:', error?.message ?? 'no row returned');
       return NextResponse.json(
-        { error: error?.message ?? 'Could not save the generated CV.' },
+        {
+          error: 'DB_SAVE_FAILED',
+          message:
+            'Your tailored CV was generated, but could not be saved to your account. Please try again.',
+        },
         { status: 500 }
       );
     }
@@ -307,22 +313,10 @@ export async function POST(req: Request): Promise<NextResponse> {
       { status: 201 }
     );
   } catch (error) {
-    if (error instanceof Error && error.message === 'KEY_INVALID') {
-      return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
-    }
-
-    // Log the real error so we can diagnose truncated JSON / schema mismatches.
-    console.error('[ai-generate-cv] generation failed:', error instanceof Error ? error.message : error);
-
-    const isParseError = error instanceof SyntaxError || (error instanceof Error && error.name === 'ZodError');
-    return NextResponse.json(
-      {
-        error: 'AI_FAILED',
-        message: isParseError
-          ? 'The AI returned an incomplete response. Please try again — this usually succeeds on a second attempt.'
-          : 'Could not generate the tailored CV. Please try again.',
-      },
-      { status: 500 }
+    return aiRouteErrorResponse(
+      error,
+      'Could not generate the tailored CV. Please try again.',
+      'ai-generate-cv'
     );
   }
 }

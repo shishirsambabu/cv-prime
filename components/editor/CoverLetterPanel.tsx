@@ -15,6 +15,7 @@ interface CoverLetterResponse {
   id?: string | null;
   content?: string;
   error?: unknown;
+  reason?: unknown;
   message?: unknown;
 }
 
@@ -44,14 +45,16 @@ export function CoverLetterPanel(): JSX.Element {
   const [jobDescription, setJobDescription] = useState('');
   const [tone, setTone] = useState<Tone>('professional');
   const [errorState, setErrorState] = useState<'NO_KEY' | 'KEY_INVALID' | 'RATE_LIMITED' | 'OTHER' | null>(null);
+  const [keyReason, setKeyReason] = useState<'NO_CREDITS' | 'KEY_INVALID' | null>(null);
   const [loading, setLoading] = useState(false);
-  // What the server said to change when it refused the input; retrying the
-  // same input cannot succeed, so "Something went wrong" is not enough.
+  // What the server said to change when it failed; retrying the same request
+  // cannot help on credit/validation/timeout issues, so never swallow payload.message.
   const [invalidMessage, setInvalidMessage] = useState<string | null>(null);
 
   async function handleGenerate(): Promise<void> {
     setLoading(true);
     setErrorState(null);
+    setKeyReason(null);
     setInvalidMessage(null);
 
     try {
@@ -71,8 +74,15 @@ export function CoverLetterPanel(): JSX.Element {
       setLoading(false);
 
       if (!response.ok || !payload.id) {
-        if (response.status === 400 && typeof payload.message === 'string') {
+        if (payload.error === 'KEY_INVALID') {
+          setKeyReason(payload.reason === 'NO_CREDITS' ? 'NO_CREDITS' : 'KEY_INVALID');
+        }
+        if (typeof payload.message === 'string' && payload.message.trim()) {
           setInvalidMessage(payload.message);
+        } else if (response.status >= 502) {
+          setInvalidMessage(
+            `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+          );
         }
         setErrorState(parseError(payload));
         return;
@@ -86,6 +96,7 @@ export function CoverLetterPanel(): JSX.Element {
       // "Generating..." forever (setLoading(false) above was unreachable)
       // and the rejection went unhandled.
       setLoading(false);
+      setInvalidMessage('Could not reach the AI service. Check your connection and try again.');
       setErrorState('OTHER');
     }
   }
@@ -142,7 +153,7 @@ export function CoverLetterPanel(): JSX.Element {
       ) : null}
 
       {errorState === 'NO_KEY' ? <div className="mt-4"><NoKeyPrompt /></div> : null}
-      {errorState === 'KEY_INVALID' ? <div className="mt-4"><KeyExpiredPrompt /></div> : null}
+      {errorState === 'KEY_INVALID' ? <div className="mt-4"><KeyExpiredPrompt reason={keyReason} /></div> : null}
       {errorState === 'RATE_LIMITED' ? (
         <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
           Too many AI requests. Try again in an hour.

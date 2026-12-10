@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { describeValidationError, VALIDATION_LABELS } from '@/lib/validationMessage';
 import { cappedArray, lenientScore } from '@/lib/aiResultSchemas';
 import { callOpenRouter, parseJsonFromModel } from '@/lib/openrouter';
+import { aiRouteErrorResponse } from '@/lib/aiRouteError';
 import { rateLimit } from '@/lib/rateLimit';
 import { createClient } from '@/lib/supabase/server';
 import { getUserOpenRouterKey } from '@/lib/getUserOpenRouterKey';
@@ -90,11 +91,15 @@ async function saveScore(
     last_edited: new Date().toISOString(),
   };
 
-  await supabase
+  const { error: saveError } = await supabase
     .from('cvs')
     .update(updates as never)
     .eq('id', cvId)
     .eq('user_id', userId);
+
+  if (saveError) {
+    console.error('[ats-score] failed to persist score history:', saveError.message);
+  }
 
   return history;
 }
@@ -153,13 +158,10 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     return NextResponse.json({ ...parsed, history });
   } catch (error) {
-    if (error instanceof Error && error.message === 'KEY_INVALID') {
-      return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
-    }
-
-    return NextResponse.json(
-      { error: 'AI_FAILED', message: 'Could not score this CV. Please try again.' },
-      { status: 500 }
+    return aiRouteErrorResponse(
+      error,
+      'Could not score this CV. Please try again.',
+      'ats-score'
     );
   }
 }

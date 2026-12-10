@@ -39,6 +39,7 @@ interface GeneratedCVResponse {
   presentKeywords?: string[];
   suggestions?: string[];
   error?: string;
+  reason?: string;
   message?: string;
   // JOB_CV_MISMATCH fields
   cvDomain?: string;
@@ -57,9 +58,14 @@ const templateOptions: Array<{ id: TemplateId; label: string; description: strin
   { id: 'premium', label: 'Premium', description: 'Best for standout, high-impact applications.' },
 ];
 
-function errorMessage(payload: GeneratedCVResponse): string {
+function errorMessage(payload: GeneratedCVResponse, status?: number): string {
   if (payload.error === 'NO_KEY') return 'Connect your OpenRouter key before generating a CV.';
-  if (payload.error === 'KEY_INVALID') return 'OpenRouter rejected this key. Update it in settings.';
+  if (payload.error === 'KEY_INVALID') {
+    if (payload.reason === 'NO_CREDITS') {
+      return 'Your OpenRouter account is out of credits or reached its spend limit. Add $1+ credit on OpenRouter and try again.';
+    }
+    return payload.message ?? 'OpenRouter rejected this key. Update it in settings.';
+  }
   if (payload.error === 'RATE_LIMITED') return 'Too many AI requests. Try again in an hour.';
   if (payload.error === 'JOB_CV_MISMATCH') {
     const detail = payload.cvDomain && payload.jdDomain
@@ -67,7 +73,14 @@ function errorMessage(payload: GeneratedCVResponse): string {
       : '';
     return (payload.message ?? 'Your CV and job description are from unrelated career domains.') + detail + ' Please upload the correct CV or choose a relevant job description.';
   }
-  return payload.message ?? 'Could not generate the tailored CV. Please try again.';
+  if (payload.message) return payload.message;
+  if (status === 401) {
+    return 'Your sign-in session expired. Refresh the page or sign in again, then retry.';
+  }
+  if (typeof status === 'number' && status >= 502) {
+    return `The AI server timed out or returned a gateway error (HTTP ${status}). Please try again — pasting CV text instead of uploading a PDF is usually faster.`;
+  }
+  return 'Could not generate the tailored CV. Please try again.';
 }
 
 function remainingDownloads(plan: Plan, pdfExportsUsed: number): string {
@@ -125,6 +138,7 @@ export function AIJobCVWizard({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [keyInvalid, setKeyInvalid] = useState(false);
+  const [keyReason, setKeyReason] = useState<'NO_CREDITS' | 'KEY_INVALID' | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [result, setResult] = useState<GeneratedCVResponse | null>(null);
   const [templateSaving, setTemplateSaving] = useState(false);
@@ -154,6 +168,7 @@ export function AIJobCVWizard({
   async function handleGenerate(): Promise<void> {
     setError(null);
     setKeyInvalid(false);
+    setKeyReason(null);
     setResult(null);
 
     if (!hasOpenRouterKey) {
@@ -183,9 +198,12 @@ export function AIJobCVWizard({
       }
 
       if (!response.ok) {
-        if (payload.error === 'KEY_INVALID') setKeyInvalid(true);
+        if (payload.error === 'KEY_INVALID') {
+          setKeyInvalid(true);
+          setKeyReason(payload.reason === 'NO_CREDITS' ? 'NO_CREDITS' : 'KEY_INVALID');
+        }
         if (payload.error === 'PLAN_GATE') setShowUpgrade(true);
-        setError(errorMessage(payload));
+        setError(errorMessage(payload, response.status));
         return;
       }
 
@@ -605,7 +623,7 @@ export function AIJobCVWizard({
                 triggerClassName="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-slate-100"
               />
             ) : null}
-            {keyInvalid && <KeyExpiredPrompt />}
+            {keyInvalid && <KeyExpiredPrompt reason={keyReason} />}
           </div>
         </section>
 

@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { describeValidationError, VALIDATION_LABELS } from '@/lib/validationMessage';
 import { callOpenRouter } from '@/lib/openrouter';
+import { aiRouteErrorResponse } from '@/lib/aiRouteError';
 import { rateLimit } from '@/lib/rateLimit';
 import { createClient } from '@/lib/supabase/server';
 import { cvDataSchema } from '@/lib/cv.schema';
@@ -108,18 +109,22 @@ export async function POST(req: Request): Promise<NextResponse> {
     const data = rawData as CoverLetterInsertResult | null;
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error('[cover-letter] DB insert failed:', error.message);
+      return NextResponse.json(
+        {
+          error: error.message,
+          message: 'Your cover letter was generated, but could not be saved. Please try again.',
+        },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ content, id: data?.id ?? null });
   } catch (error) {
-    if (error instanceof Error && error.message === 'KEY_INVALID') {
-      return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
-    }
-
-    return NextResponse.json(
-      { error: 'AI_FAILED', message: 'Could not generate the cover letter.' },
-      { status: 500 }
+    return aiRouteErrorResponse(
+      error,
+      'Could not generate the cover letter. Please try again.',
+      'cover-letter'
     );
   }
 }

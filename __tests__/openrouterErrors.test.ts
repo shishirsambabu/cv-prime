@@ -1,7 +1,13 @@
 /**
  * @jest-environment node
  */
-import { callOpenRouter, validateOpenRouterKey } from '@/lib/openrouter';
+import {
+  OpenRouterRequestError,
+  callOpenRouter,
+  inspectOpenRouterKey,
+  parseJsonFromModel,
+  validateOpenRouterKey,
+} from '@/lib/openrouter';
 
 // OpenRouter answers 402 when a key is valid but its account has no credits.
 // That used to fall through as a generic error, so every AI feature told the
@@ -32,6 +38,57 @@ describe('callOpenRouter error mapping', () => {
     respondWith(400, { error: { message: 'Bad model' } });
 
     await expect(callOpenRouter(options)).rejects.toThrow('Bad model');
+  });
+
+  it('distinguishes 402 NO_CREDITS from 401 KEY_INVALID via OpenRouterRequestError', async () => {
+    respondWith(402, { error: { message: 'Insufficient credits' } });
+
+    try {
+      await callOpenRouter(options);
+      throw new Error('Expected rejection');
+    } catch (err) {
+      expect(err).toBeInstanceOf(OpenRouterRequestError);
+      expect((err as OpenRouterRequestError).reason).toBe('NO_CREDITS');
+      expect((err as OpenRouterRequestError).message).toBe('KEY_INVALID');
+    }
+  });
+
+  it('maps HTTP 429 to UPSTREAM_RATE_LIMITED', async () => {
+    respondWith(429, { error: { message: 'Rate limit exceeded' } });
+
+    try {
+      await callOpenRouter(options);
+      throw new Error('Expected rejection');
+    } catch (err) {
+      expect(err).toBeInstanceOf(OpenRouterRequestError);
+      expect((err as OpenRouterRequestError).reason).toBe('UPSTREAM_RATE_LIMITED');
+    }
+  });
+});
+
+describe('parseJsonFromModel', () => {
+  it('extracts JSON when wrapped in markdown fences or extra prose', () => {
+    const raw = 'Sure! Here is your JSON response:\n```json\n{"score": 88, "note": "a } brace"}\n```\nHope this helps!';
+    expect(parseJsonFromModel(raw)).toEqual({ score: 88, note: 'a } brace' });
+  });
+});
+
+describe('inspectOpenRouterKey limits', () => {
+  const realFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = realFetch;
+  });
+
+  it('reads limit_remaining and is_free_tier from OpenRouter /key', async () => {
+    global.fetch = jest.fn(async () =>
+      new Response(JSON.stringify({ data: { limit_remaining: 0, is_free_tier: true } }), { status: 200 })
+    ) as unknown as typeof fetch;
+
+    await expect(inspectOpenRouterKey('sk-or-test')).resolves.toEqual({
+      valid: true,
+      limitRemaining: 0,
+      isFreeTier: true,
+    });
   });
 });
 

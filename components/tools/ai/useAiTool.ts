@@ -46,24 +46,37 @@ export function useAiTool<T>(endpoint: string): AiToolState<T> {
         error?: unknown;
         message?: unknown;
       };
+      const serverMessage =
+        typeof payload.message === 'string' && payload.message.trim()
+          ? payload.message
+          : null;
+
       if (res.status === 429) {
         setGate('RATE_LIMITED');
       } else if (payload.error === 'KEY_INVALID') {
         setGate('KEY_INVALID');
+        setGateMessage(serverMessage);
       } else if (res.status === 401) {
         setGate('AUTH');
       } else if (payload.error === 'NO_KEY') {
         setGate('NO_KEY');
-      } else if (res.status === 400 && typeof payload.message === 'string') {
+      } else if (res.status === 400 && serverMessage) {
         // The input was refused (e.g. a paste over the length limit).
         // Retrying cannot help, so say what to change.
         setGate('INVALID');
-        setGateMessage(payload.message);
+        setGateMessage(serverMessage);
       } else {
         setGate('ERROR');
+        setGateMessage(
+          serverMessage ??
+            (res.status >= 502
+              ? 'The AI service timed out or could not be reached. Please try again.'
+              : null)
+        );
       }
     } catch {
       setGate('ERROR');
+      setGateMessage('Could not reach the server. Check your connection and try again.');
     } finally {
       setLoading(false);
     }

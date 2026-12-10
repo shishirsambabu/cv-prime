@@ -23,8 +23,8 @@ describe('published ATS score methodology matches the scoring code', () => {
     }
     expect(route).toContain('temperature: 0.2');
     expect(route).toContain('.slice(-19)');
-    expect(route).toContain('missingKeywords: z.array(z.string()).max(30)');
-    expect(route).toContain('suggestions: z.array(z.string()).max(12)');
+    expect(route).toContain('missingKeywords: cappedArray(z.string(), 30)');
+    expect(route).toContain('suggestions: cappedArray(z.string(), 12)');
   });
 
   it('lists the same keyword matcher thresholds and keyword cap', () => {

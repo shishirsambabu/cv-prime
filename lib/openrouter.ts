@@ -17,10 +17,49 @@ interface OpenRouterOptions {
 
 interface OpenRouterErrorPayload {
   error?: {
-    code?: string;
+    code?: string | number;
     message?: string;
     type?: string;
   };
+}
+
+interface OpenRouterKeyPayload {
+  data?: {
+    limit_remaining?: number | null;
+    is_free_tier?: boolean;
+  };
+}
+
+export type OpenRouterFailureReason =
+  | 'NO_CREDITS'
+  | 'KEY_INVALID'
+  | 'UPSTREAM_RATE_LIMITED'
+  | 'AI_TIMEOUT'
+  | 'UPSTREAM_ERROR';
+
+export class OpenRouterRequestError extends Error {
+  readonly reason: OpenRouterFailureReason;
+  readonly status?: number;
+  readonly detail?: string;
+
+  constructor(
+    reason: OpenRouterFailureReason,
+    message: string,
+    status?: number,
+    detail?: string
+  ) {
+    super(message);
+    this.name = 'OpenRouterRequestError';
+    this.reason = reason;
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+export interface OpenRouterKeyInspection {
+  valid: boolean;
+  limitRemaining: number | null;
+  isFreeTier: boolean | null;
 }
 
 interface OpenRouterChatPayload {
@@ -44,26 +83,89 @@ function openRouterHeaders(apiKey: string): HeadersInit {
   };
 }
 
-async function readOpenRouterError(response: Response): Promise<string> {
+async function readOpenRouterError(response: Response): Promise<OpenRouterRequestError> {
   const payload = (await response.json().catch(() => ({}))) as OpenRouterErrorPayload;
-  const message = payload.error?.message ?? `OpenRouter error ${response.status}`;
+  const message = payload.error?.message?.trim() || `OpenRouter error ${response.status}`;
+  const rawCode = payload.error?.code;
+
+  if (
+    response.status === 402 ||
+    rawCode === 402 ||
+    rawCode === '402' ||
+    payload.error?.type === 'insufficient_quota'
+  ) {
+    // 402 = the key is valid but its account is out of credits. Preserve 'KEY_INVALID'
+    // as Error.message for legacy checks while surfacing reason: 'NO_CREDITS'.
+    return new OpenRouterRequestError('NO_CREDITS', 'KEY_INVALID', response.status, message);
+  }
 
   if (
     response.status === 401 ||
     response.status === 403 ||
-    // 402 = the key is valid but its account is out of credits. Retrying can
-    // never succeed, so it must surface as a key problem, not "try again".
-    response.status === 402 ||
-    payload.error?.code === 'invalid_api_key' ||
-    payload.error?.type === 'insufficient_quota'
+    rawCode === 'invalid_api_key'
   ) {
-    return 'KEY_INVALID';
+    return new OpenRouterRequestError('KEY_INVALID', 'KEY_INVALID', response.status, message);
   }
 
-  return message;
+  if (response.status === 429) {
+    return new OpenRouterRequestError('UPSTREAM_RATE_LIMITED', message, 429, message);
+  }
+
+  return new OpenRouterRequestError('UPSTREAM_ERROR', message, response.status, message);
 }
 
-/** Strip ` ```json ` fences that some models emit even when jsonMode is on. */
+/**
+ * Scan for the first complete JSON object or array in `text`, ignoring string
+ * literals so stray braces inside quotes never terminate the scan early.
+ */
+function extractBalancedJson(text: string): string | null {
+  const objIdx = text.indexOf('{');
+  const arrIdx = text.indexOf('[');
+  if (objIdx === -1 && arrIdx === -1) return null;
+
+  const start =
+    objIdx === -1 ? arrIdx : arrIdx === -1 ? objIdx : Math.min(objIdx, arrIdx);
+  const stack: string[] = [];
+  let inString = false;
+  let escaped = false;
+
+  for (let i = start; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === '\\') {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === '{') {
+      stack.push('}');
+    } else if (ch === '[') {
+      stack.push(']');
+    } else if ((ch === '}' || ch === ']') && stack.length > 0) {
+      const expected = stack.pop();
+      if (ch !== expected) {
+        return null;
+      }
+      if (stack.length === 0) {
+        return text.slice(start, i + 1);
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Strip ` ```json ` fences (or surrounding prose) that some models emit even
+ * when jsonMode is on, and parse the JSON payload.
+ */
 export function parseJsonFromModel(content: string): unknown {
   const cleaned = content
     .trim()
@@ -71,18 +173,27 @@ export function parseJsonFromModel(content: string): unknown {
     .replace(/^```\s*/i, '')
     .replace(/\s*```$/i, '')
     .trim();
-  return JSON.parse(cleaned) as unknown;
+
+  try {
+    return JSON.parse(cleaned) as unknown;
+  } catch (err) {
+    const extracted = extractBalancedJson(cleaned);
+    if (extracted) {
+      return JSON.parse(extracted) as unknown;
+    }
+    throw err;
+  }
 }
 
 const KEY_VALIDATION_TIMEOUT_MS = 10_000;
 
 /**
- * Resolves true/false only when OpenRouter actually judged the key (2xx, or
- * 401/403). Anything else - a 429, a 5xx, a timeout, a network error - throws,
- * which the save route reports as VALIDATION_UNAVAILABLE ("try again") rather
- * than telling the user a working key was rejected.
+ * Inspects a user's OpenRouter API key via /key without charging tokens, so
+ * callers can distinguish an invalid key from $0 remaining limit or free-tier
+ * status. Throws if OpenRouter is unavailable so callers do not blame a valid
+ * key on an upstream outage or rate limit.
  */
-export async function validateOpenRouterKey(apiKey: string): Promise<boolean> {
+export async function inspectOpenRouterKey(apiKey: string): Promise<OpenRouterKeyInspection> {
   const response = await fetch(`${OPENROUTER_BASE_URL}/key`, {
     method: 'GET',
     headers: {
@@ -91,9 +202,31 @@ export async function validateOpenRouterKey(apiKey: string): Promise<boolean> {
     signal: AbortSignal.timeout(KEY_VALIDATION_TIMEOUT_MS),
   });
 
-  if (response.ok) return true;
-  if (response.status === 401 || response.status === 403) return false;
-  throw new Error(`OpenRouter key check unavailable (${response.status})`);
+  if (response.status === 401 || response.status === 403) {
+    return { valid: false, limitRemaining: null, isFreeTier: null };
+  }
+  if (!response.ok) {
+    throw new Error(`OpenRouter key check unavailable (${response.status})`);
+  }
+
+  const payload = (await response.json().catch(() => ({}))) as OpenRouterKeyPayload;
+  const limitRemaining =
+    typeof payload.data?.limit_remaining === 'number' ? payload.data.limit_remaining : null;
+  const isFreeTier =
+    typeof payload.data?.is_free_tier === 'boolean' ? payload.data.is_free_tier : null;
+
+  return { valid: true, limitRemaining, isFreeTier };
+}
+
+/**
+ * Resolves true/false only when OpenRouter actually judged the key (2xx, or
+ * 401/403). Anything else - a 429, a 5xx, a timeout, a network error - throws,
+ * which the save route reports as VALIDATION_UNAVAILABLE ("try again") rather
+ * than telling the user a working key was rejected.
+ */
+export async function validateOpenRouterKey(apiKey: string): Promise<boolean> {
+  const inspection = await inspectOpenRouterKey(apiKey);
+  return inspection.valid;
 }
 
 async function fetchCompletion(
@@ -138,22 +271,40 @@ async function attemptCompletion(
     const response = await fetchCompletion(options, controller.signal);
 
     if (!response.ok) {
-      const errMsg = await readOpenRouterError(response);
+      const apiErr = await readOpenRouterError(response);
       // Only retry on transient server errors, never on auth / quota failures.
-      if (allowRetry && response.status >= 500 && errMsg !== 'KEY_INVALID') {
-        throw new RetryableError(errMsg);
+      if (allowRetry && response.status >= 500 && apiErr.message !== 'KEY_INVALID') {
+        throw new RetryableError(apiErr);
       }
-      throw new Error(errMsg);
+      throw apiErr;
     }
 
     const payload = (await response.json()) as OpenRouterChatPayload;
     const content = payload.choices?.[0]?.message?.content;
 
     if (!content) {
-      throw new Error('OpenRouter returned an empty response');
+      throw new OpenRouterRequestError(
+        'UPSTREAM_ERROR',
+        'OpenRouter returned an empty response',
+        502,
+        'OpenRouter returned an empty response'
+      );
     }
 
     return content;
+  } catch (err) {
+    if (
+      err instanceof Error &&
+      (err.name === 'AbortError' || err.name === 'TimeoutError')
+    ) {
+      throw new OpenRouterRequestError(
+        'AI_TIMEOUT',
+        'OpenRouter took too long to respond.',
+        504,
+        'OpenRouter took too long to respond.'
+      );
+    }
+    throw err;
   } finally {
     clearTimeout(timer);
   }
@@ -178,16 +329,19 @@ export async function callOpenRouter(options: OpenRouterOptions): Promise<string
     await delay(RETRY_DELAY_MS);
     const remaining = deadline - Date.now();
     if (remaining < MIN_RETRY_BUDGET_MS) {
-      throw new Error(err.message);
+      throw err.causeError;
     }
     return attemptCompletion(options, remaining, false);
   }
 }
 
 class RetryableError extends Error {
-  constructor(message: string) {
-    super(message);
+  readonly causeError: OpenRouterRequestError;
+
+  constructor(causeError: OpenRouterRequestError) {
+    super(causeError.message);
     this.name = 'RetryableError';
+    this.causeError = causeError;
   }
 }
 

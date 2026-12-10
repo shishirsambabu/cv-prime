@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { describeValidationError, VALIDATION_LABELS } from '@/lib/validationMessage';
 import { callOpenRouter, parseJsonFromModel } from '@/lib/openrouter';
+import { aiRouteErrorResponse } from '@/lib/aiRouteError';
 import { rateLimit } from '@/lib/rateLimit';
 import { createClient } from '@/lib/supabase/server';
 import { getUserOpenRouterKey } from '@/lib/getUserOpenRouterKey';
@@ -97,13 +98,10 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     return NextResponse.json({ alternatives: parsed.alternatives.slice(0, 3) });
   } catch (error) {
-    if (error instanceof Error && error.message === 'KEY_INVALID') {
-      return NextResponse.json({ error: 'KEY_INVALID' }, { status: 401 });
-    }
-
-    return NextResponse.json(
-      { error: 'AI_FAILED', message: 'Could not rewrite this bullet. Please try again.' },
-      { status: 500 }
+    return aiRouteErrorResponse(
+      error,
+      'Could not rewrite this bullet. Please try again.',
+      'ai-suggest'
     );
   }
 }
