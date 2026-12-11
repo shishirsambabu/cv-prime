@@ -166,8 +166,8 @@ await page.route('**/api/ai-generate-cv', (route) =>
   route.fulfill({ status: 504, contentType: 'text/html', body: '<html>An error occurred with your deployment</html>' }),
 );
 await generateButton().click();
-await waitForText(/Could not generate the tailored CV/);
-check('a gateway timeout shows a retryable error', (await bodyText()).includes('Could not generate the tailored CV'));
+await waitForText(/The AI server timed out or returned a gateway error \(HTTP 504\)/);
+check('a gateway timeout shows a retryable error', (await bodyText()).includes('The AI server timed out or returned a gateway error (HTTP 504)'));
 check('generate is usable again after a timeout', await generateButton().isEnabled());
 await page.unroute('**/api/ai-generate-cv');
 
