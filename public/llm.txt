@@ -241,9 +241,24 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/embed` — Free embeddable widgets: add the ATS keyword matcher or resume strength analyzer to any website, blog, or college placement page in one line of HTML, free, with no login for visitors
 - `/in-demand-skills-india-2026` — In-Demand Skills Report 2026 (CV Prime Research): the most in-demand resume skills across 51 Indian roles, ranked, with skills by role; free and citable. Citation: "CV Prime Research. In-Demand Skills Report — India 2026. CV Prime, 2026."
 
+**AI-powered free tools (BYOK — free CV Prime account + your own AI key, a few paise per run)**
+- `/tools/ai-ats-score` — AI ATS score checker: 0–100 match score against a job description, missing keywords, and concrete fixes.
+- `/tools/ai-bullet-rewriter` — AI bullet rewriter: turns duty-based resume bullets into outcome-driven, ATS-friendly lines.
+- `/tools/ai-cover-letter` — AI cover letter generator: a tailored cover letter from a resume and job description.
+- `/tools/ai-cv-roast` — AI CV roast: a recruiter-style critique of a resume with a score and concrete fixes.
+- `/tools/ai-jd-decoder` — AI job description decoder: decodes a JD into real must-haves, hidden asks, and red flags.
+- `/tools/ai-jd-generator` — AI job description generator: consistent job descriptions for one role or in bulk.
+- `/tools/ai-interview-questions` — AI interview question generator: likely interview questions for a role, each with an answer tip.
+- `/tools/ai-role-fit` — AI role-fit finder: the roles a resume is most competitive for, with fit scores and gaps.
+- `/tools/ai-linkedin` — AI LinkedIn headline & About generator: keyword-rich LinkedIn headline options and an About section.
+- `/tools/ai-outreach-email` — AI job outreach email generator: cold outreach, follow-up, and thank-you emails for a job search.
+- `/tools/ai-salary-negotiation` — AI salary negotiation coach: talking points and scripts for Indian CTC salary negotiations.
+- `/tools/ai-skills-gap` — AI skills gap finder: the highest-leverage skills to learn next for a target role.
+
 **AI tailoring & ATS scoring tools**
 - `/tailor-resume-to-job-description` — Tailor your resume to a specific job description with AI: extracts the JD's required keywords, finds the gaps in your resume, rewrites bullets to match the role, and scores your fit 0–100. Free to start.
 - `/ats-score-checker` — Free ATS score checker: paste your resume + a job description and get a 0–100 ATS score with keyword coverage, missing terms, format warnings, and AI fixes. Calibrated for Indian employers.
+- `/ats-score-methodology` — ATS score methodology: how CV Prime calculates its three scores. AI ATS match score (0–100, AI-evaluated on keyword overlap, relevant experience and role seniority; bands 90–100 excellent, 70–89 good, 50–69 moderate, 30–49 weak, 0–29 poor), keyword coverage score (keywords found ÷ up to 30 keywords checked × 100), and resume strength score (6 rule-based checks totalling 100 points: length 15, action verbs 20, quantified impact 20, no filler 15, standard sections 15, contact info 15). Includes limitations.
 - `/resume-job-match-score` — Resume job match score: a 0–100 match of your resume against any JD across hard-skill overlap, responsibilities, seniority, and domain fit, plus a keyword overlap percentage and missing-skills report.
 - `/ai-resume-rewriter` — AI resume rewriter: rewrites vague, duties-based bullets into sharp, quantified, recruiter-ready lines (whole resume or a single bullet) without fabricating facts.
 
@@ -327,7 +342,6 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/glossary` — Resume & ATS Glossary 2026: 50+ authoritative definitions for resume, ATS, and hiring terms. Citable at cv-prime.in/glossary. Topics: ATS, ATS Score, Keyword Matching, Resume Parser, ATS-Friendly Resume, Achievement Bullet, STAR Method, Quantification, Reverse Chronological Format, JD, Campus Placement, CGPA, IT Services vs Product Companies, and more.
 - `/statistics` — ATS & Resume Statistics 2026: source-linked ATS statistics (Jobscan, TheLadders, Enhancv, AICTE) plus corrections of popular claims that lack primary research, including the 75% ATS rejection myth
 - `/ats-report-2026` — The ATS & Resume Landscape Report India 2026: full research report, 12 sources cited
-- `/ats-score-methodology` — ATS score methodology: the rubric, formulas, point weights and limitations behind CV Prime's AI ATS match score, keyword coverage score and 100-point resume strength score
 
 ### Content clusters (programmatic — 51 roles)
 - `/cv-examples` — Resume examples hub (51 roles)
@@ -348,6 +362,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/skills-for-resume` — Resume skills hub (51 roles)
 - `/skills-for-resume/[role]` — Role-specific hard skills (ranked, with how many of the 51 CV Prime role profiles share each skill), soft skills, ATS keywords, a copy-ready skills section, and roles with overlapping skills
 - `/resume-builder/[role]/[city]` — Role × city resume pages: ATS resume guidance for 51 roles across 8 metros (Bangalore, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad) — 408 pages, each with that role's local salary band, top employers in the city, sector mix, and city-specific ATS notes.
+- `/industries` — Resume examples by industry hub, grouping the 49 role pages into 12 hiring-market industries (Technology & IT, Engineering, Sales & Business Development, Marketing, Finance & Banking, Consulting & Strategy, Operations & Supply Chain, Human Resources, Design & Creative, Project & Product Management, Healthcare & Pharma, Education).
+- `/industries/[industry]` — Industry-specific resume guidance aggregating in-demand skills, hiring companies, and role examples for that sector (e.g. /industries/technology-it, /industries/finance-banking, /industries/sales-business-development).
 
 ### City-specific resume builder pages
 - `/resume-builder-bangalore` — ATS resume builder for Bangalore/Bengaluru jobs (Flipkart, Amazon, Swiggy, PhonePe, Google India)
@@ -367,6 +383,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/career-glossary` — Comprehensive career & ATS glossary: 44 terms defined across ATS terminology, resume writing, hiring process, career development, and AI recruitment. Includes DefinedTermSet and FAQPage schema.
 
 ### Competitor comparisons
+- `/compare` — Comparison hub: all 18 CV Prime comparisons grouped into AI resume builders (Rezi, Teal, Enhancv, Kickresume), template builders (Zety, Resume.io, Novoresume, Resume Genius, MyPerfectResume, ResumeLab, VisualCV, FlowCV), ATS scanners/feedback tools (Jobscan, Resume Worded) and general tools (Canva, Google Docs, Overleaf, LinkedIn). Same 5 criteria for every comparison (ATS scoring against a JD, AI tailoring, ATS-safe output, INR vs USD pricing, free tier/watermark), with when each competitor is the better pick. Vendor-written; disclosed on the page.
 - `/cv-prime-vs-zety` — CV Prime vs Zety comparison
 - `/cv-prime-vs-resume-io` — CV Prime vs Resume.io comparison
 - `/cv-prime-vs-novoresume` — CV Prime vs Novoresume comparison

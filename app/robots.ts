@@ -145,6 +145,7 @@ const publicPaths = [
   '/resume-builder-for-experienced',
   '/best-resume-builders-india',
   // Competitor comparisons
+  '/compare',
   '/cv-prime-vs-zety',
   '/cv-prime-vs-resume-io',
   '/cv-prime-vs-novoresume',

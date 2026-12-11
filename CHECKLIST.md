@@ -189,6 +189,7 @@
 - [x] /sitemap.xml generated
 - [x] /robots.txt configured
 - [x] Programmatic skills-for-resume cluster (51 role pages, FAQ + Breadcrumb + Article schema, sitemapped)
+- [x] /compare hub for all 18 cv-prime-vs-* pages (ItemList + FAQ + Breadcrumb schema); every comparison breadcrumb points to it
 - [ ] Google Search Console submitted
 
 ### Mobile

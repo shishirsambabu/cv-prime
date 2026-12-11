@@ -113,6 +113,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ats-guide/system`, changeFrequency: 'monthly', priority: 0.82, lastModified: today },
     { url: `${baseUrl}/industries`, changeFrequency: 'monthly', priority: 0.85, lastModified: today },
     // Competitor comparison pages
+    { url: `${baseUrl}/compare`, changeFrequency: 'monthly', priority: 0.85, lastModified: today },
     { url: `${baseUrl}/cv-prime-vs-zety`, changeFrequency: 'monthly', priority: 0.8, lastModified: today },
     { url: `${baseUrl}/cv-prime-vs-linkedin-resume`, changeFrequency: 'monthly', priority: 0.85, lastModified: today },
     { url: `${baseUrl}/cv-prime-vs-resume-io`, changeFrequency: 'monthly', priority: 0.8, lastModified: today },

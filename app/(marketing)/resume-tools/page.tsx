@@ -118,6 +118,7 @@ const groups: Group[] = [
       { href: '/lifetime-resume-builder-india', label: 'Lifetime ₹999 plan' },
       { href: '/resume-builder-no-subscription', label: 'No-subscription builder' },
       { href: '/naukri-resume-builder-alternative', label: 'Naukri alternative' },
+      { href: '/compare', label: 'All comparisons (18 tools)' },
       { href: '/best-resume-builders-india', label: 'Best resume builders in India' },
       { href: '/cv-prime-vs-zety', label: 'CV Prime vs Zety' },
       { href: '/cv-prime-vs-resume-io', label: 'CV Prime vs Resume.io' },
