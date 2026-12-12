@@ -317,6 +317,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/resume-tips/references` — References on a resume: should you include them? Format and who to choose
 - `/resume-tips/resume-objective` — Resume objective vs summary: when and how to write each
 - `/resignation-letter` — Resignation letter format India 2026: 8 copy-ready samples (standard notice period, better opportunity, personal reasons, immediate release, notice period buyout, resignation email, short, probation), what-to-include checklist, typical Indian notice period ranges, and FAQ
+- `/relieving-letter-format` — Relieving letter & experience letter format India 2026: 7 samples (employer-issued relieving letter, experience certificate, combined relieving cum experience letter; employee emails to request, follow up on a delayed letter, request as an ex-employee, acknowledge receipt), relieving vs experience letter comparison table, what a valid letter must contain, alternative proof of employment if delayed, and FAQ
 
 ### High-intent landing pages
 - `/internship-resume` — Internship resume guide for students in India 2026: what to include, format, 5 common mistakes

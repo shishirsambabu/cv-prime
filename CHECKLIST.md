@@ -189,6 +189,7 @@
 - [x] /sitemap.xml generated
 - [x] /robots.txt configured
 - [x] Programmatic skills-for-resume cluster (51 role pages, FAQ + Breadcrumb + Article schema, sitemapped)
+- [x] Job-switch content cluster: resignation letter, relieving/experience letter format, notice period calculator (cross-linked, sitemapped, FAQ + HowTo schema)
 - [ ] Google Search Console submitted
 
 ### Mobile

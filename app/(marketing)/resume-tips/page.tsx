@@ -156,6 +156,12 @@ const subTopics = [
     desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
     keywords: 'Job switch guide',
   },
+  {
+    href: '/relieving-letter-format',
+    title: 'Relieving & experience letter format (7 samples)',
+    desc: 'Relieving letter, experience certificate and HR request emails — plus what to do if the letter is delayed.',
+    keywords: 'Job switch guide',
+  },
 ];
 
 const quickTips = [
