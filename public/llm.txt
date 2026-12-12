@@ -328,6 +328,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/statistics` — ATS & Resume Statistics 2026: source-linked ATS statistics (Jobscan, TheLadders, Enhancv, AICTE) plus corrections of popular claims that lack primary research, including the 75% ATS rejection myth
 - `/ats-report-2026` — The ATS & Resume Landscape Report India 2026: full research report, 12 sources cited
 - `/ats-score-methodology` — ATS score methodology: the rubric, formulas, point weights and limitations behind CV Prime's AI ATS match score, keyword coverage score and 100-point resume strength score
+- `/editorial-standards` — CV Prime editorial standards: every statistic links to its primary source, published score formulas match the scoring code (enforced by tests), salary pages give indicative ranges with a method note and no invented figures, AI-drafted text is checked before publishing, comparison pages disclose that CV Prime is a competitor, example resumes use fictional people, and errors reported to support@cv-prime.in are corrected with an updated review date.
 
 ### Content clusters (programmatic — 51 roles)
 - `/cv-examples` — Resume examples hub (51 roles)

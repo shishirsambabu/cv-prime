@@ -61,6 +61,7 @@ const publicPaths = [
   '/ats-report-2026',
   '/ats-score-checker',
   '/ats-score-methodology',
+  '/editorial-standards',
   '/resume-job-match-score',
   // AI tailoring & rewriting
   '/tailor-resume-to-job-description',

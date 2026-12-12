@@ -62,6 +62,7 @@ const organizationSchema = {
     url: APP_URL,
   },
   foundingDate: '2025',
+  publishingPrinciples: `${APP_URL}/editorial-standards`,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Ernakulam',
