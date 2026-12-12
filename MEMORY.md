@@ -232,3 +232,4 @@ resend: 3.x
 razorpay: 2.x
 pdf-parse: 2.x
 mammoth: 1.x
+- Debug/QA cycle 2026-12-12: lint, tsc, 782 Jest tests and production build pass on `main` (237f794); GitHub CI on main green. **Vercel commit status on 237f794 is `failure: Account is blocked`** — production is not receiving deploys; needs a human in the Vercel dashboard (billing/fair-use). Full e2e suite: 3 failures, all specs left stale by 237f794's new error copy (wizard HTML 504 now says "gateway error (HTTP 504)", editor rewrite network drop now says "Could not reach the AI service", settings key-guide steps reworded) — specs updated, no app bug. Added `aria-expanded`/`aria-controls` to the settings "How to get a safe OpenRouter key" toggle (spec now asserts it). Prod (`cv-prime.in`) still unreachable from the sandbox (proxy 403), so prod smoke tests unverified.

@@ -238,6 +238,8 @@ export function APIKeySettings({ initialHint }: APIKeySettingsProps): JSX.Elemen
         <button
           type="button"
           className="flex w-full items-center justify-between text-left font-display text-lg font-bold text-slate-950"
+          aria-expanded={guideOpen}
+          aria-controls="openrouter-key-guide"
           onClick={() => setGuideOpen((current) => !current)}
         >
           How to get a safe OpenRouter key
@@ -246,7 +248,7 @@ export function APIKeySettings({ initialHint }: APIKeySettingsProps): JSX.Elemen
           </span>
         </button>
         {guideOpen ? (
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div id="openrouter-key-guide" className="mt-5 grid gap-4 md:grid-cols-2">
             {[
               'Sign up or sign in at openrouter.ai (free Google login works).',
               'Open Settings -> Credits and add $1–$5 (enough for dozens of tailored CVs).',

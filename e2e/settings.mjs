@@ -190,10 +190,13 @@ check('a failed preference save is reported', true);
 
 // --- setup guide toggle ---
 const guide = page.getByRole('button', { name: /How to get a safe OpenRouter key/ });
+// Match the step by its stable fragment so copy tweaks do not break the spec.
+const guideStep = page.getByText(/Keys and click Create Key/);
+check('the key guide starts open', (await guide.getAttribute('aria-expanded')) === 'true' && (await guideStep.count()) === 1);
 await guide.click();
-check('the key guide can be hidden', (await page.getByText('Go to Keys and create a new API key for CV Prime.').count()) === 0);
+check('the key guide can be hidden', (await guideStep.count()) === 0 && (await guide.getAttribute('aria-expanded')) === 'false');
 await guide.press('Enter');
-check('the key guide can be reopened from the keyboard', (await page.getByText('Go to Keys and create a new API key for CV Prime.').count()) === 1);
+check('the key guide can be reopened from the keyboard', (await guideStep.count()) === 1 && (await guide.getAttribute('aria-expanded')) === 'true');
 
 // --- a failed preference load must not allow saving placeholders ---
 prefsLoadMode = 'fail';
