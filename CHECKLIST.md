@@ -189,6 +189,7 @@
 - [x] /sitemap.xml generated
 - [x] /robots.txt configured
 - [x] Programmatic skills-for-resume cluster (51 role pages, FAQ + Breadcrumb + Article schema, sitemapped)
+- [x] Programmatic resume-summary-examples cluster (hub + 51 role pages × 4 experience levels, Article + ItemList + FAQPage + Breadcrumb schema, sitemapped)
 - [ ] Google Search Console submitted
 
 ### Mobile
