@@ -361,6 +361,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/resume-builder/[role]` — Role-specific AI resume builder landing page (51 roles)
 - `/skills-for-resume` — Resume skills hub (51 roles)
 - `/skills-for-resume/[role]` — Role-specific hard skills (ranked, with how many of the 51 CV Prime role profiles share each skill), soft skills, ATS keywords, a copy-ready skills section, and roles with overlapping skills
+- `/resume-summary-examples` — Resume summary examples hub (51 roles, grouped by job family) with the 4-part summary formula
+- `/resume-summary-examples/[role]` — Four copy-and-edit resume summaries per role (fresher, mid-level, senior, career changer) with [bracketed] placeholders for the reader's own numbers, word counts, ATS keywords, and a weak-vs-strong comparison
 - `/resume-builder/[role]/[city]` — Role × city resume pages: ATS resume guidance for 51 roles across 8 metros (Bangalore, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad) — 408 pages, each with that role's local salary band, top employers in the city, sector mix, and city-specific ATS notes.
 - `/industries` — Resume examples by industry hub, grouping the 49 role pages into 12 hiring-market industries (Technology & IT, Engineering, Sales & Business Development, Marketing, Finance & Banking, Consulting & Strategy, Operations & Supply Chain, Human Resources, Design & Creative, Project & Product Management, Healthcare & Pharma, Education).
 - `/industries/[industry]` — Industry-specific resume guidance aggregating in-demand skills, hiring companies, and role examples for that sector (e.g. /industries/technology-it, /industries/finance-banking, /industries/sales-business-development).
