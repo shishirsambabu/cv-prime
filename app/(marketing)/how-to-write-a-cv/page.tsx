@@ -272,8 +272,8 @@ export default function HowToWriteACVPage(): JSX.Element {
       <section className="border-b border-slate-200 bg-slate-50 px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '75%', label: 'of CVs are rejected by ATS before a human reads them' },
-            { stat: '6 sec', label: 'average time a recruiter spends on initial CV review after ATS pass' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+            { stat: '7.4 sec', label: 'average time a recruiter spends on initial CV review after ATS pass (TheLadders, 2018)' },
             { stat: '55%', label: 'of ATS rejections are due to missing keywords — not lack of qualification' },
             { stat: '40%', label: 'average ATS score improvement after keyword optimisation with CV Prime' },
           ].map((item) => (
@@ -410,8 +410,8 @@ export default function HowToWriteACVPage(): JSX.Element {
             CV formatting rules for ATS compliance
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            75% of CVs never reach a human recruiter — they are filtered out by ATS before anyone reads them. These
-            formatting rules prevent that from happening to yours.
+            An ATS rarely deletes a CV for its looks — but a layout it cannot parse leaves your experience scrambled or
+            unsearchable in the recruiter&apos;s database. These formatting rules keep yours readable.
           </p>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2">

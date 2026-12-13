@@ -172,7 +172,7 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
             { stat: '50,000+', label: 'job openings in Delhi NCR at any given time' },
             { stat: '4', label: 'of India\'s top consulting firms have major Delhi NCR presence' },
             { stat: '₹7L+', label: 'average professional salary in Gurgaon IT sector' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

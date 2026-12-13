@@ -108,7 +108,7 @@ const serviceSchema = {
 
 const stats = [
   { value: '5 min', label: 'Average time to a complete resume' },
-  { value: '75%', label: 'Resumes never reach a human without ATS optimisation' },
+  { value: '97.8%', label: 'Fortune 500 companies using an ATS (Jobscan, 2025)' },
   { value: '3×', label: 'More interviews for ATS-optimised resumes' },
   { value: '₹999', label: 'One-time vs ₹2,000–15,000 for traditional services' },
 ];

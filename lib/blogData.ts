@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: '15 ATS Resume Mistakes Getting You Rejected in India (2026)',
     heroSubheading:
-      '75% of resumes never reach a human recruiter. Here are the 15 mistakes that cause ATS rejections — and exactly how to fix them.',
+      'Most rejected resumes were never seen because they parsed badly or missed the job\'s keywords. Here are the 15 mistakes that cause ATS rejections — and exactly how to fix them.',
     sections: [
       {
         heading: 'Formatting Mistakes That Break ATS Parsers',
@@ -1444,7 +1444,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Building the Resume That Gets Through ATS',
-        body: "75% of tech resumes never reach a human recruiter at Indian companies that use ATS. Getting past ATS is step zero — before any other part of your job search strategy matters.",
+        body: "Indian tech employers screen through an ATS, and recruiters search it by keyword — a resume that misses the JD's terms never surfaces. Getting past ATS is step zero — before any other part of your job search strategy matters.",
         items: [
           'Format: Single-column, plain text, no tables or text boxes. Use standard section headings: Work Experience, Education, Skills, Projects. Export as PDF (text-based, not scanned image). For freshers applying to IT services companies, .docx is sometimes preferred — check the specific company\'s application instructions.',
           'Skills section: List all technical skills explicitly — languages (Python, Java, C++), frameworks (React, Spring Boot), databases (MySQL, MongoDB), tools (Git, Docker, JIRA), cloud (AWS, GCP). This is the ATS keyword extraction zone.',
@@ -3696,7 +3696,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Why You Need an ATS Checklist',
         body: 'Most resume mistakes are invisible to the person who wrote the resume. You know what you meant to say — so formatting that breaks ATS parsing or keywords you think you included but missed will not be obvious without a systematic check. This checklist is the equivalent of a pre-flight check: it catches the mistakes that cause silent rejections before you submit, when it is too late to fix them.',
         items: [
-          '75% of resumes are rejected by ATS before a human reads them — most of these rejections are preventable.',
+          'Most ATS "rejections" are really resumes that never surfaced in a recruiter\'s keyword search — and that is preventable.',
           'The average job seeker in India submits 30–50 applications before a callback. A single checklist review that adds 10 minutes per application can cut this to 10–15 applications.',
           'ATS systems cannot tell you what went wrong. Without a checklist, you may repeat the same mistake across dozens of applications without realising it.',
         ],
@@ -4077,7 +4077,7 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: 'What is ATS? How Applicant Tracking Systems Work — Complete Guide (2026)',
     heroSubheading:
-      '75% of resumes are rejected by ATS before a human reads them. Here is exactly what ATS is, how it works, and why it matters for every job application you send.',
+      '97.8% of Fortune 500 companies use an ATS (Jobscan, 2025). Here is exactly what ATS is, how it works, and why it matters for every job application you send.',
     sections: [
       {
         heading: 'What is ATS? (Applicant Tracking System — Definition)',
@@ -4119,7 +4119,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'ATS Statistics: The Data Behind Resume Rejection',
         body: 'Research consistently shows that ATS-related rejection is one of the largest structural problems in the modern hiring process — especially in India where application volumes are exceptionally high.',
         items: [
-          '75% of resumes are rejected by ATS before a human recruiter ever reads them (source: HR technology research, 2024).',
+          'The widely quoted "75% of resumes are rejected by ATS" has no published study behind it; it traces to a 2012 sales claim. The real risk is a resume that parses badly or lacks the JD keywords recruiters search for (see cv-prime.in/statistics).',
           '98% of Fortune 500 companies and the vast majority of large Indian enterprises use ATS software for hiring.',
           'The average corporate job opening in India receives 250–500 applications through online portals — most processed by ATS.',
           'Only 2% of applicants who apply online receive an interview invitation — ATS filtering is the primary bottleneck.',
@@ -5245,13 +5245,13 @@ export const blogPosts: BlogPost[] = [
     metaDescription: 'Complete ATS keywords list for 2026. Find the right resume keywords by role, industry and function — software engineers, MBAs, freshers, marketing, finance, HR and more.',
     keywords: ['ATS keywords list', 'resume keywords', 'what keywords to use in resume', 'ATS resume keywords India', 'keywords for resume 2026'],
     heroHeading: 'ATS Keywords List 2026 — By Role, Industry & Career Stage',
-    heroSubheading: '75% of resumes are rejected by ATS before a human ever reads them — usually because the right keywords are missing. Use this list to match your resume to what the algorithm (and hiring manager) is scanning for.',
+    heroSubheading: 'Recruiters search and rank ATS applicants by keyword — if the right terms are missing, your resume does not surface. Use this list to match your resume to what the algorithm (and hiring manager) is scanning for.',
     sections: [
       {
         heading: 'Why ATS Keywords Matter More Than You Think',
         body: 'Applicant Tracking Systems parse your resume and score it against a keyword checklist extracted from the job description. A resume that scores below the threshold — typically 60–70% keyword match — is filtered out automatically. Adding the right keywords is not keyword-stuffing; it is making sure your genuine skills are expressed in the vocabulary the system recognises.',
         items: [
-          '75% of resumes are rejected by ATS before reaching a recruiter (Jobscan 2025)',
+          '97.8% of Fortune 500 companies use an ATS (Jobscan Fortune 500 audit, 2025)',
           'Resumes with a 70%+ keyword match are 3× more likely to get a callback',
           'Missing even 2–3 critical role-specific keywords can drop your score below the threshold',
           'Synonyms matter: "led" vs "managed" vs "oversaw" — ATS may not equate them',

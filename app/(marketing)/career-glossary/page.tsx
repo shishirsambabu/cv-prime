@@ -45,7 +45,7 @@ const atsTerms: GlossaryTerm[] = [
   {
     term: 'ATS (Applicant Tracking System)',
     definition:
-      'Software used by employers to automate the collection, sorting, and ranking of job applications. ~75% of large companies use ATS to filter resumes before human review.',
+      'Software used by employers to automate the collection, sorting, and ranking of job applications. 97.8% of Fortune 500 companies use an ATS (Jobscan, 2025); recruiters search and rank applicants inside it by keyword.',
   },
   {
     term: 'ATS Score',

@@ -282,7 +282,7 @@ export default function CvPrimeVsVisualCVPage(): JSX.Element {
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them', source: 'Jobscan, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
               { stat: '55%', label: 'of ATS rejections caused by missing keywords — not missing qualifications', source: 'Jobscan, 2023' },
               { stat: '90%+', label: 'of large Indian companies (TCS, Infosys, Amazon, BFSI) use ATS screening', source: 'LinkedIn India Talent Insights, 2024' },
             ].map((item) => (

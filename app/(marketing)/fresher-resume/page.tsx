@@ -203,7 +203,7 @@ export default function FresherResumePage(): JSX.Element {
           {[
             { stat: '8M+', label: 'engineers graduate in India annually — making CV differentiation critical' },
             { stat: '72%', label: 'of engineering freshers apply to 50+ roles before their first interview' },
-            { stat: '75%', label: 'of freshers\' resumes are rejected by ATS before any recruiter reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '5 min', label: 'to build an ATS-optimised fresher resume with CV Prime' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
