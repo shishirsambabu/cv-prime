@@ -227,6 +227,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 ### New tools, guides & comparisons (2026 additions)
 
 - `/resume-tools` — Resume tools & guides hub: a directory of every CV Prime tool and guide (AI building, ATS scoring, JD tailoring, rewriter, templates, format guides, comparisons, by-city, by-role) in one place.
+- `/resume-summary-examples` — Resume summary examples hub (51 roles, 153 hand-written examples)
+- `/resume-summary-examples/[role]` — Role-specific resume summary examples at three levels (fresher, experienced, senior), a weak-vs-strong rewrite, a role-specific writing tip, the 4-part summary formula (title + years, measurable result, JD skills, direction) and keywords to include. Numbers in examples are labelled illustrative.
 - `/resume-builder/[role]/[city]` — Role × city resume pages: ATS-optimised resume guidance for 51 roles across 8 metros (Bangalore, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad) — 408 pages, each with that role's local salary band, top employers in the city, sector mix, and city-specific ATS notes. Examples: /resume-builder/software-engineer/bangalore, /resume-builder/data-analyst/mumbai, /resume-builder/product-manager/hyderabad.
 
 **Free interactive tools (no login, run in the browser, no AI/token cost)**

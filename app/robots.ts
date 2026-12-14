@@ -133,6 +133,7 @@ const publicPaths = [
   '/blog',
   // New content pages
   '/skills-for-resume',
+  '/resume-summary-examples',
   '/resume-objective-examples',
   '/how-to-write-a-cv',
   // Previously missing pages (in sitemap but not robots)
@@ -177,6 +178,7 @@ const dynamicPatterns = [
   '/ats-guide/',
   '/cover-letter-examples/',
   '/skills-for-resume/',
+  '/resume-summary-examples/',
   '/resume-builder/',
   '/blog/',
   '/tools/',

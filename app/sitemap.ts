@@ -10,6 +10,7 @@ import { industrySlugs } from '@/lib/industryData';
 import { abroadCountrySlugs } from '@/lib/abroadResumeData';
 import { countryResumeSlugs } from '@/lib/countryResumeData';
 import { skillsRoleSlugs } from '@/lib/skillsData';
+import { resumeSummaryRoleSlugs } from '@/lib/resumeSummaryData';
 import { indexableInterviewSlugs } from '@/lib/interviewData';
 
 // These three role-detail routes only exist for roles present in their data maps
@@ -189,6 +190,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/engineering-fresher-resume`, changeFrequency: 'monthly', priority: 0.88, lastModified: today },
     // New high-volume content pages
     { url: `${baseUrl}/skills-for-resume`, changeFrequency: 'monthly', priority: 0.9, lastModified: today },
+    { url: `${baseUrl}/resume-summary-examples`, changeFrequency: 'monthly', priority: 0.9, lastModified: today },
     { url: `${baseUrl}/resume-objective-examples`, changeFrequency: 'monthly', priority: 0.88, lastModified: today },
     { url: `${baseUrl}/how-to-write-a-cv`, changeFrequency: 'monthly', priority: 0.92, lastModified: today },
     // Agent-merged: new comparison, keyword & landing pages
@@ -295,6 +297,13 @@ const resumeExampleRoutes: MetadataRoute.Sitemap = roleSlugs.map((slug) => ({
     lastModified: today,
   }));
 
+  const resumeSummaryRoutes: MetadataRoute.Sitemap = resumeSummaryRoleSlugs.map((slug) => ({
+    url: `${baseUrl}/resume-summary-examples/${slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+    lastModified: today,
+  }));
+
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     changeFrequency: 'monthly' as const,
@@ -337,6 +346,7 @@ const resumeExampleRoutes: MetadataRoute.Sitemap = roleSlugs.map((slug) => ({
     ...resumeBuilderRoleRoutes,
     ...industryRoutes,
     ...skillsRoleRoutes,
+    ...resumeSummaryRoutes,
     ...blogRoutes,
     ...roleCityRoutes,
   ];

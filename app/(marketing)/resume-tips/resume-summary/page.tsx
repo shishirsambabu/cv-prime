@@ -222,6 +222,7 @@ export default function ResumeSummaryPage(): JSX.Element {
               { href: '/resume-tips/resume-objective', label: 'Resume objective vs summary' },
               { href: '/resume-tips/action-verbs', label: 'Action verbs list' },
               { href: '/resume-tips/resume-bullet-points', label: 'Bullet writing guide' },
+              { href: '/resume-summary-examples', label: 'Summary examples by job title' },
               { href: '/resume-examples', label: 'Resume examples by role' },
               { href: '/resume-summary-vs-objective', label: 'Resume summary vs objective' },
             ].map((l) => (

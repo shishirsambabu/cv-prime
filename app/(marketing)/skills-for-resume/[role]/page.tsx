@@ -60,6 +60,7 @@ export default function SkillsForRolePage({ params }: { params: { role: string }
   const related = [
     { href: `/resume-examples/${params.role}`, title: `${t} resume examples`, sub: 'Full sample resumes and bullet ideas' },
     { href: `/ats-guide/${params.role}`, title: `${t} ATS guide`, sub: 'Keywords, sections and formatting rules' },
+    { href: `/resume-summary-examples/${params.role}`, title: `${t} resume summary`, sub: 'Fresher to senior summary examples' },
     { href: `/interview-questions/${params.role}`, title: `${t} interview questions`, sub: 'Prepare once the skills get you shortlisted' },
     { href: `/linkedin-headline/${params.role}`, title: `${t} LinkedIn headlines`, sub: 'Put your top skills in your headline' },
     ...(params.role in salaryDataMap
