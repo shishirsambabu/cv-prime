@@ -156,6 +156,12 @@ const subTopics = [
     desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
     keywords: 'Job switch guide',
   },
+  {
+    href: '/thank-you-email-after-interview',
+    title: 'Thank you email after interview (9 samples)',
+    desc: 'Thank-you emails for HR, technical and final rounds, plus follow-ups when you hear nothing back.',
+    keywords: 'Interview follow-up',
+  },
 ];
 
 const quickTips = [
