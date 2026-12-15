@@ -269,6 +269,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/mnc-resume-format-india` — The global resume format MNCs in India expect (Amazon, Google, Deloitte, McKinsey): one page, quantified STAR bullets, ATS-first, no photo.
 - `/engineering-fresher-resume` — CV format for engineering / B.Tech freshers: lead with projects, present CGPA and internships, list technical skills, and pass the ATS with no work experience.
 - `/resume-summary-vs-objective` — Resume summary vs objective: the difference, when to use each (experienced vs fresher/career-change), and real examples.
+- `/photo-on-resume-india` — Should you put a photo on your resume in India? Rules by situation (private jobs, MNCs, government forms, Gulf/Europe) and how photos affect ATS parsing.
+- `/declaration-in-resume` — Declaration in resume: copy-ready wording, placement, when it is expected (government, PSU, bank) and when to skip it.
 
 **Templates (ATS-safe)**
 - `/ats-resume-template` — Free, parser-safe ATS resume templates and what makes a template ATS-readable vs ATS-breaking.
