@@ -192,6 +192,7 @@ Columns added post-init:
 - Resume-tips cluster extended with 4 data-driven pages (`/resume-tips/photo-on-resume`, `hobbies-and-interests`, `resume-font-and-layout`, `projects-section`) via `lib/resumeTipsMore.ts` + `app/(marketing)/resume-tips/[tip]/page.tsx` (static sibling routes still take precedence; unknown slugs 404). Added to hub, sitemap and robots.
 
 ---
+- 2026-12-15 growth run: added `/photo-on-resume-india` and `/declaration-in-resume` via shared `components/marketing/ResumeQuestionGuide.tsx` (short-answer block, table, FAQ/Article/Breadcrumb JSON-LD); wired into sitemap, robots, llms.txt, resume-tools hub and the Indian/MNC format pages. No new env vars.
 
 ## KNOWN ISSUES / TECH DEBT
 (agents log problems they discovered but didn't fix)

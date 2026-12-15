@@ -84,6 +84,8 @@ const publicPaths = [
   '/mnc-resume-format-india',
   '/engineering-fresher-resume',
   '/resume-summary-vs-objective',
+  '/photo-on-resume-india',
+  '/declaration-in-resume',
   '/job-application-tracker',
   // Comparison & alternatives
   '/naukri-resume-builder-alternative',
