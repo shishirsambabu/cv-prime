@@ -182,6 +182,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/naukri-resume-builder-alternative`, changeFrequency: 'monthly', priority: 0.86, lastModified: today },
     { url: `${baseUrl}/resume-format-for-indian-companies`, changeFrequency: 'monthly', priority: 0.9, lastModified: today },
     { url: `${baseUrl}/mnc-resume-format-india`, changeFrequency: 'monthly', priority: 0.88, lastModified: today },
+    { url: `${baseUrl}/resume-after-career-break`, changeFrequency: 'monthly', priority: 0.84, lastModified: today },
     { url: `${baseUrl}/resume-summary-vs-objective`, changeFrequency: 'monthly', priority: 0.84, lastModified: today },
     { url: `${baseUrl}/job-application-tracker`, changeFrequency: 'monthly', priority: 0.86, lastModified: today },
     { url: `${baseUrl}/free-ats-checker-vs-paid`, changeFrequency: 'monthly', priority: 0.84, lastModified: today },
