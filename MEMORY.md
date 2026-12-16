@@ -190,6 +190,7 @@ Columns added post-init:
 - [ ] NEXT_PUBLIC_POSTHOG_KEY
 - [ ] NEXT_PUBLIC_APP_URL
 - Resume-tips cluster extended with 4 data-driven pages (`/resume-tips/photo-on-resume`, `hobbies-and-interests`, `resume-font-and-layout`, `projects-section`) via `lib/resumeTipsMore.ts` + `app/(marketing)/resume-tips/[tip]/page.tsx` (static sibling routes still take precedence; unknown slugs 404). Added to hub, sitemap and robots.
+- Growth-engineering pass (2026-12-16): found two blog posts with identical title/keywords/intent ('project-manager-resume-india-2026' and 'project-manager-resume-guide-india-2026', left over from an earlier slug-collision rename) competing for the same query. Removed the duplicate from `lib/blogData.ts`, added a 301 in `next.config.mjs` to the original, and added a duplicate-metaTitle regression test in `__tests__/blogDataSlugs.test.ts`. Audit also confirmed all marketing pages are in the sitemap (except the `/create-with-ai` redirect) and have canonical + schema. Remaining gap: `lib/salaryData.ts` still covers 36 of 51 roles (needs real sourced numbers, do not fabricate).
 
 ---
 
