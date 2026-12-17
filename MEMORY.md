@@ -232,3 +232,5 @@ resend: 3.x
 razorpay: 2.x
 pdf-parse: 2.x
 mammoth: 1.x
+
+- Job application email page (2026-12-17): `/job-application-email` — 8 copy-ready samples, subject-line table, FAQ + HowTo + Breadcrumb schema. Added to sitemap, footer, `/resume-tips` hub and cover-letter-tips links. Targets "job application email", "email to HR for job application", "how to send resume by email". No new env vars.

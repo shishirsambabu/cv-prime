@@ -156,6 +156,12 @@ const subTopics = [
     desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
     keywords: 'Job switch guide',
   },
+  {
+    href: '/job-application-email',
+    title: 'Job application email format (8 samples)',
+    desc: 'Subject lines and copy-ready emails for sending your resume to HR, recruiters and referrals.',
+    keywords: 'Applying by email',
+  },
 ];
 
 const quickTips = [
