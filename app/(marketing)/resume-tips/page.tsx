@@ -151,6 +151,30 @@ const subTopics = [
     keywords: 'Freshers & devs',
   },
   {
+    href: '/resume-tips/pdf-or-word-resume',
+    title: 'PDF or Word resume — which to send?',
+    desc: 'Which format ATS parses best, and how to check your PDF has selectable text.',
+    keywords: 'Formatting',
+  },
+  {
+    href: '/resume-tips/resume-file-name',
+    title: 'Resume file name — best format and examples',
+    desc: 'The clean naming pattern recruiters expect, and what to avoid.',
+    keywords: 'Quick win',
+  },
+  {
+    href: '/resume-tips/personal-details-on-resume',
+    title: 'Personal details on a resume in India',
+    desc: 'DOB, marital status, address and ID numbers — what to include and skip.',
+    keywords: 'India-specific',
+  },
+  {
+    href: '/resume-tips/resume-contact-information',
+    title: 'Resume contact information and header',
+    desc: 'Header format, examples, email tips and ATS mistakes that hide your details.',
+    keywords: 'Basics',
+  },
+  {
     href: '/resignation-letter',
     title: 'Resignation letter format (8 samples)',
     desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',

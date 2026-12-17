@@ -104,6 +104,7 @@ export const resumeTipsMore: ResumeTipData[] = [
       },
     ],
     related: [
+      { href: '/resume-tips/personal-details-on-resume', label: 'Personal details', desc: 'DOB, marital status and address in India' },
       { href: '/biodata-format', label: 'Biodata format', desc: 'When a photo-style format is expected' },
       { href: '/resume-tips/resume-font-and-layout', label: 'Resume font & layout', desc: 'ATS-safe formatting rules' },
       { href: '/ats-checker', label: 'Free ATS checker', desc: 'Test whether your file parses cleanly' },
@@ -274,6 +275,7 @@ export const resumeTipsMore: ResumeTipData[] = [
       },
     ],
     related: [
+      { href: '/resume-tips/pdf-or-word-resume', label: 'PDF or Word resume', desc: 'Which file format to send' },
       { href: '/ats-resume-format-2026', label: 'ATS resume format 2026', desc: 'Full format guide' },
       { href: '/resume-tips/resume-length', label: 'Resume length', desc: 'One page or two?' },
       { href: '/ats-checker', label: 'Free ATS checker', desc: 'Test your formatting' },
@@ -358,6 +360,315 @@ export const resumeTipsMore: ResumeTipData[] = [
       { href: '/resume-tips/action-verbs', label: 'Action verbs', desc: 'Strong verbs to lead with' },
     ],
     hubDesc: 'What to include, a bullet formula and examples for freshers and developers.',
+  },
+  {
+    slug: 'pdf-or-word-resume',
+    navLabel: 'PDF or Word Resume',
+    metaTitle: 'PDF or Word Resume for ATS in India 2026 — Which to Send?',
+    metaDescription:
+      'Should you send your resume as PDF or Word (.docx)? Learn which format ATS and Naukri parse best, when to choose each, and how to make a PDF text-selectable.',
+    keywords: [
+      'pdf or word resume',
+      'resume pdf or docx for ats',
+      'best resume file format',
+      'should i send resume in pdf',
+      'naukri resume format pdf or word',
+    ],
+    h1: 'PDF or Word resume — which file format should you send in 2026?',
+    intro:
+      'Both formats can pass an applicant tracking system, but they fail in different ways. A PDF keeps your layout intact on every device; a Word file is easier for some older systems and recruiters to edit. What matters most is that the file contains real, selectable text.',
+    verdictLabel: 'The quick answer',
+    verdict:
+      'Send a text-based PDF unless the job post asks for Word. If the portal says "Word only" or you are uploading to an older system, send a clean .docx with no text boxes or tables.',
+    sections: [
+      {
+        heading: 'When a PDF is the better choice',
+        body: 'A PDF is the safe default for most applications:',
+        points: [
+          'Fonts, spacing and margins look identical on every device and in every email client.',
+          'Most modern ATS platforms parse text-based PDFs reliably.',
+          'It is harder to change by accident, so recruiters see the version you intended.',
+          'It works well for email applications and for sharing via WhatsApp or LinkedIn messages.',
+        ],
+      },
+      {
+        heading: 'When Word (.docx) is the better choice',
+        body: 'Send a .docx when:',
+        points: [
+          'The job post or portal explicitly asks for Word.',
+          'A recruiter or consultancy wants to edit your resume before sharing it with a client (common with staffing agencies).',
+          'You know the employer uses an older ATS that struggles with PDFs.',
+        ],
+      },
+      {
+        heading: 'The real risk: image-based PDFs',
+        body: 'The format matters less than what is inside it. A PDF created from a scan, a screenshot or a design tool that outlines text can look perfect yet contain no readable text, so an ATS sees a blank page. Test yours: open the PDF, press Ctrl+A or try to select a line of text. If you cannot highlight words, the file is image-based and should be re-exported.',
+      },
+      {
+        heading: 'How to keep either format ATS-safe',
+        body: 'Use standard fonts, plain section headings, a single column and no text boxes, tables or images for core content. Put contact details in the body of the page rather than in a header or footer, since some parsers skip those areas. Save with a clear file name — see our guide on resume file names.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is PDF or Word better for ATS?',
+        a: 'A text-based PDF and a clean .docx both parse well on most modern systems. Choose PDF by default and Word when the application asks for it or you know the system is older.',
+      },
+      {
+        q: 'Can ATS read PDF resumes?',
+        a: 'Yes, as long as the PDF contains selectable text. PDFs made from scans or images cannot be read by an ATS.',
+      },
+      {
+        q: 'How do I check if my PDF is ATS-readable?',
+        a: 'Open it and try to select and copy text. If you can paste it into a plain text editor and the words come out in order, an ATS can generally read it.',
+      },
+      {
+        q: 'Should I upload PDF or Word on Naukri?',
+        a: 'Naukri accepts both. Upload whichever version keeps clean, selectable text, and re-check how your profile displays after the parse.',
+      },
+      {
+        q: 'Should I send my resume as a Google Doc link?',
+        a: 'No. Links can lack permissions, fail to load and cannot be parsed by an ATS. Attach a PDF or Word file instead.',
+      },
+    ],
+    related: [
+      { href: '/resume-tips/resume-font-and-layout', label: 'Resume font and layout', desc: 'ATS-safe fonts, margins and columns' },
+      { href: '/ats-checker', label: 'Free ATS checker', desc: 'Test whether your resume parses cleanly' },
+      { href: '/resume-tips/resume-file-name', label: 'Resume file name', desc: 'Name your file professionally' },
+    ],
+    hubDesc: 'Which format ATS parses best, and how to check your PDF has selectable text.',
+  },
+  {
+    slug: 'resume-file-name',
+    navLabel: 'Resume File Name',
+    metaTitle: 'Resume File Name Examples & Best Format for India 2026',
+    metaDescription:
+      'How should you name your resume file? Best format, 10 examples, what to avoid (final_v3, spaces, dates) and how to name PDFs for email and job portal uploads.',
+    keywords: [
+      'resume file name',
+      'how to name resume file',
+      'resume file name examples',
+      'cv file name for email',
+      'resume pdf file name format',
+    ],
+    h1: 'Resume file name — best format and examples for 2026',
+    intro:
+      'Your file name is the first thing a recruiter sees in a download folder or email attachment. A clear, consistent name looks professional and makes your resume easy to find again; a name like "resume_final_v3 (2).pdf" does the opposite.',
+    verdictLabel: 'The quick answer',
+    verdict:
+      'Use "FirstName-LastName-Resume.pdf" — or add the role, such as "Priya-Sharma-Data-Analyst-Resume.pdf". Avoid spaces, version numbers and special characters.',
+    sections: [
+      {
+        heading: 'The format to use',
+        body: 'The simplest pattern works for nearly every application:',
+        points: [
+          'FirstName-LastName-Resume.pdf — for example, Rahul-Mehta-Resume.pdf.',
+          'FirstName-LastName-Role-Resume.pdf — for example, Ananya-Iyer-Product-Manager-Resume.pdf, useful when a recruiter handles many files.',
+          'Use hyphens or underscores instead of spaces so the name survives email and upload systems intact.',
+          'Keep it under about 50 characters and use title case so it reads cleanly.',
+        ],
+      },
+      {
+        heading: 'What to avoid',
+        body: 'These patterns look careless or cause problems:',
+        points: [
+          'Version markers such as final, final2, v3 or (1) — they signal an unfinished process.',
+          'Dates in the name, which make the file look stale a few months later.',
+          'Generic names such as resume.pdf or CV.pdf that collide with every other candidate.',
+          'Special characters like # & % or non-English characters that some upload systems reject.',
+          'Another company name left over from a previous application.',
+        ],
+      },
+      {
+        heading: 'Name the file for the reader, keep versions yourself',
+        body: 'Keep your working versions in a separate folder with notes such as the role or date, and rename a copy before sending. That way the file a recruiter downloads is clean while you can still track which version went where.',
+      },
+      {
+        heading: 'Portals and email attachments',
+        body: 'Some job portals rename uploads automatically, but many show your file name to the recruiter or store it in the ATS record. Use the same clean name everywhere. When emailing, mention the role in the subject line and keep the attachment name simple.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What should I name my resume file?',
+        a: 'FirstName-LastName-Resume.pdf is the safest choice. Add the role if you want it to be easier for a recruiter to find.',
+      },
+      {
+        q: 'Should I include the job title in the file name?',
+        a: 'It is optional but helpful when you apply to several roles. Keep it short, for example Neha-Gupta-Accountant-Resume.pdf.',
+      },
+      {
+        q: 'Should I use spaces or underscores in the file name?',
+        a: 'Hyphens or underscores are safer than spaces, which can turn into %20 in some systems and look messy.',
+      },
+      {
+        q: 'Does the resume file name affect ATS ranking?',
+        a: 'There is no evidence that ATS ranks candidates by file name. It affects how professional you look to the human reader, and how easy the file is to find.',
+      },
+      {
+        q: 'Should I write CV or Resume in the file name?',
+        a: 'Match the term used in the job post. In India both are used interchangeably, so either is acceptable.',
+      },
+    ],
+    related: [
+      { href: '/resume-tips/pdf-or-word-resume', label: 'PDF or Word resume', desc: 'Pick the right file format' },
+      { href: '/resume-vs-cv', label: 'Resume vs CV', desc: 'Which term to use and when' },
+      { href: '/resume-tips/how-to-write-a-resume', label: 'How to write a resume', desc: 'Start-to-finish guide' },
+    ],
+    hubDesc: 'Best file name format with examples, and what to avoid.',
+  },
+  {
+    slug: 'personal-details-on-resume',
+    navLabel: 'Personal Details on a Resume',
+    metaTitle: 'Personal Details on a Resume India — DOB, Marital Status?',
+    metaDescription:
+      'Which personal details belong on an Indian resume? Date of birth, marital status, address, nationality, father\'s name and Aadhaar — what to include, skip and why.',
+    keywords: [
+      'personal details in resume',
+      'date of birth on resume india',
+      'marital status on resume',
+      'father name in resume',
+      'what personal information to put on resume',
+    ],
+    h1: 'Personal details on a resume in India — what to include and what to skip',
+    intro:
+      'Older Indian resume templates list date of birth, marital status, father\'s name and religion. Modern private-sector hiring does not need them, and some of them add nothing but risk. Here is a practical guide to what belongs on your resume now.',
+    verdictLabel: 'The quick answer',
+    verdict:
+      'Include name, phone, professional email, city and a LinkedIn or portfolio link. Skip date of birth, marital status, religion, father\'s name and ID numbers unless a form or government application specifically asks for them.',
+    sections: [
+      {
+        heading: 'What to include',
+        body: 'Recruiters need a few things to reach you and place you:',
+        points: [
+          'Full name as it appears on your documents, in the largest text on the page.',
+          'A mobile number you answer, with the country code if applying abroad.',
+          'A professional email address, ideally based on your name.',
+          'City and state — a full street address is not needed.',
+          'LinkedIn URL, and GitHub or portfolio link where relevant to the role.',
+        ],
+      },
+      {
+        heading: 'What to leave off for corporate, IT and startup roles',
+        body: 'These items rarely help and can invite bias or privacy risks:',
+        points: [
+          'Date of birth and age — use only if the application form requires it.',
+          'Marital status, religion, caste and category (unless claiming a reservation in a government application).',
+          'Father\'s or spouse\'s name.',
+          'Aadhaar, PAN, passport or bank numbers — never put identity numbers on a resume you share widely.',
+          'Full postal address, which adds privacy risk and no screening value.',
+        ],
+      },
+      {
+        heading: 'When extra details are expected',
+        body: 'Some contexts follow a different convention. Government job applications, some PSU forms and certain Gulf or overseas formats ask for date of birth, nationality, passport or visa status. In those cases use the format given in the notification. For visa status abroad, a one-line note such as "Authorised to work in India; open to relocation" is usually enough.',
+      },
+      {
+        heading: 'Protect your privacy when you upload',
+        body: 'Resumes uploaded to portals and shared in WhatsApp groups can spread widely. Use a number and email you are comfortable receiving calls and messages on, and avoid details that could be used to verify your identity elsewhere.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I put date of birth on my resume in India?',
+        a: 'Not for most private-sector roles. Add it only if the employer or form asks for it, as in many government and PSU applications.',
+      },
+      {
+        q: 'Should I mention marital status on my resume?',
+        a: 'No. It is not relevant to your ability to do the job, and it can invite bias. Leave it out unless a specific format requires it.',
+      },
+      {
+        q: 'Do I need to add my full address?',
+        a: 'No. City and state are enough for most applications. Share a full address only when a form requires it.',
+      },
+      {
+        q: 'Should I include Aadhaar or PAN on my resume?',
+        a: 'No. Identity numbers are sensitive and should be shared only through secure forms during onboarding.',
+      },
+      {
+        q: 'What if an old template has a Personal Details section?',
+        a: 'Replace it with a short contact header. Move anything required, such as notice period or location preference, into your summary or a single line.',
+      },
+    ],
+    related: [
+      { href: '/resume-tips/photo-on-resume', label: 'Photo on a resume', desc: 'When a photo is and is not expected' },
+      { href: '/government-job-resume', label: 'Government job resume', desc: 'Formats that ask for extra details' },
+      { href: '/resume-format-for-indian-companies', label: 'Indian resume format', desc: 'Layout used by Indian employers' },
+    ],
+    hubDesc: 'DOB, marital status, address and ID numbers — what to include and skip in India.',
+  },
+  {
+    slug: 'resume-contact-information',
+    navLabel: 'Resume Contact Information',
+    metaTitle: 'Resume Contact Information & Header Format 2026 — Examples',
+    metaDescription:
+      'How to write the contact section of a resume: what to include, header examples, professional email tips, LinkedIn URL format and ATS mistakes that hide your details.',
+    keywords: [
+      'resume contact information',
+      'resume header format',
+      'contact details on resume',
+      'professional email for resume',
+      'linkedin url on resume',
+    ],
+    h1: 'Resume contact information and header — format and examples (2026)',
+    intro:
+      'If a recruiter cannot reach you, nothing else on your resume matters. The header is small, but errors here — wrong number, hidden email, unreadable link — quietly cost interviews.',
+    verdictLabel: 'The quick answer',
+    verdict:
+      'Put your name, phone, email, city and one or two professional links at the top of the page in plain text, not inside a header/footer or image.',
+    sections: [
+      {
+        heading: 'The header checklist',
+        body: 'A strong header is compact and complete:',
+        points: [
+          'Name — larger than the rest of the text, no titles like "Mr." or "Ms.".',
+          'Phone — one number you answer, written consistently, for example +91 98765 43210.',
+          'Email — name-based, such as firstname.lastname@gmail.com; avoid nicknames, birth years and old college IDs.',
+          'Location — city and state, and "open to relocate" if relevant.',
+          'Links — LinkedIn, plus GitHub, portfolio or Behance if the role calls for it.',
+        ],
+      },
+      {
+        heading: 'Header examples',
+        body: 'Single-line format: "Priya Sharma | +91 98765 43210 | priya.sharma@gmail.com | Pune, Maharashtra | linkedin.com/in/priyasharma". Two-line format: name on the first line, contact details on the second. Either works, as long as it is plain text and easy to scan.',
+      },
+      {
+        heading: 'ATS pitfalls to avoid',
+        body: 'Some parsers skip text placed in the document\'s header or footer area, or in text boxes, so keep contact details in the main body. Icons used instead of labels can turn into odd characters. Write the link out and make sure it is a working hyperlink, not an image of a link.',
+      },
+      {
+        heading: 'Make your links worth clicking',
+        body: 'Customise your LinkedIn URL so it is short and readable, and make sure the profile matches the resume\'s job titles and dates. For developers, pin your best repositories on GitHub; for designers, link directly to a case study rather than a home page that needs hunting.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What contact information should be on a resume?',
+        a: 'Name, phone number, professional email, city and state, and a LinkedIn or portfolio link. A full street address is not required.',
+      },
+      {
+        q: 'Should I put my full address on my resume?',
+        a: 'No. City and state are enough, and they protect your privacy.',
+      },
+      {
+        q: 'Which email should I use on a resume?',
+        a: 'Use a simple name-based address from a major provider, and check it regularly. Avoid nicknames or old college email accounts that may expire.',
+      },
+      {
+        q: 'Should my phone number include +91?',
+        a: 'Include the country code when applying to foreign or multinational recruiters. For local Indian applications either format is fine, but be consistent.',
+      },
+      {
+        q: 'Is it safe to put contact details in the header of a Word document?',
+        a: 'Avoid it. Some ATS parsers ignore the header and footer area, so your details may not be captured. Place them in the main body of the page.',
+      },
+    ],
+    related: [
+      { href: '/resume-tips/personal-details-on-resume', label: 'Personal details', desc: 'What to include and skip in India' },
+      { href: '/linkedin-profile-optimizer', label: 'LinkedIn profile optimizer', desc: 'Make the linked profile match' },
+      { href: '/resume-tips/resume-headline', label: 'Resume headline', desc: 'Add a clear title under your name' },
+    ],
+    hubDesc: 'Header format, examples, email tips and ATS mistakes that hide your details.',
   },
 ];
 

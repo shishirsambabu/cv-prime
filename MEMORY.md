@@ -191,6 +191,8 @@ Columns added post-init:
 - [ ] NEXT_PUBLIC_APP_URL
 - Resume-tips cluster extended with 4 data-driven pages (`/resume-tips/photo-on-resume`, `hobbies-and-interests`, `resume-font-and-layout`, `projects-section`) via `lib/resumeTipsMore.ts` + `app/(marketing)/resume-tips/[tip]/page.tsx` (static sibling routes still take precedence; unknown slugs 404). Added to hub, sitemap and robots.
 
+- Growth OS (2026-12-17): added 4 India-specific `/resume-tips/[tip]` pages via `lib/resumeTipsMore.ts` (`pdf-or-word-resume`, `resume-file-name`, `personal-details-on-resume`, `resume-contact-information`; FAQPage + BreadcrumbList + Article schema from the shared `[tip]` template, no page-level SoftwareApplication). Each new tip needs a manual entry in `app/sitemap.ts`, `app/robots.ts` allowlist and the `/resume-tips` hub list (these are not auto-generated). Inbound links added from `photo-on-resume` and `resume-font-and-layout`. No fabricated statistics. No new env vars.
+
 ---
 
 ## KNOWN ISSUES / TECH DEBT
