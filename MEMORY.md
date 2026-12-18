@@ -191,6 +191,7 @@ Columns added post-init:
 - [ ] NEXT_PUBLIC_APP_URL
 - Resume-tips cluster extended with 4 data-driven pages (`/resume-tips/photo-on-resume`, `hobbies-and-interests`, `resume-font-and-layout`, `projects-section`) via `lib/resumeTipsMore.ts` + `app/(marketing)/resume-tips/[tip]/page.tsx` (static sibling routes still take precedence; unknown slugs 404). Added to hub, sitemap and robots.
 
+- Growth pass 2026-12-18: `public/llms.txt` role list was missing AI Engineer (listed 50 of 51 roles) and `llm.txt` had drifted from `llms.txt` again — both fixed and re-synced (`cp llms.txt llm.txt`); removed the redirect-only `/create-with-ai` from llms.txt; changed stale "50 roles/professions" copy to 51 on 7 marketing pages (ats-guide, resume-maker, resume-generator, cover-letter-generator, in-demand-skills, two comparison pages). Reminder: keep llm.txt == llms.txt.
 ---
 
 ## KNOWN ISSUES / TECH DEBT
