@@ -190,6 +190,7 @@ Columns added post-init:
 - [ ] NEXT_PUBLIC_POSTHOG_KEY
 - [ ] NEXT_PUBLIC_APP_URL
 - Resume-tips cluster extended with 4 data-driven pages (`/resume-tips/photo-on-resume`, `hobbies-and-interests`, `resume-font-and-layout`, `projects-section`) via `lib/resumeTipsMore.ts` + `app/(marketing)/resume-tips/[tip]/page.tsx` (static sibling routes still take precedence; unknown slugs 404). Added to hub, sitemap and robots.
+- 2026-12-19: Added `/resume-summary-examples` hub + 50 role pages (`lib/summaryData.ts`); templates use [bracket] placeholders instead of invented metrics. Linked from resume-examples pages, sitemap, llms.txt.
 
 ---
 
