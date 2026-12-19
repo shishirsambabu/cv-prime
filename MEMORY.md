@@ -232,3 +232,5 @@ resend: 3.x
 razorpay: 2.x
 pdf-parse: 2.x
 mammoth: 1.x
+
+- Growth OS (2026-12-19): corrected stale role counts (35/50 → 51, the real `roleData.ts` size) in `/linkedin-headline` meta description, `/ats-guide` meta/OG/schema, `/resume-maker`, `/resume-generator`, `/cover-letter-generator` link blurbs, and `public/llms.txt`/`llm.txt` role-coverage sections. Left `/salary` hub copy and the competitor-comparison pages (`cv-prime-vs-resumelab`, `-visualcv`) untouched. Next: salary pages still cover only 36 roles (needs sourced data); consider `tell me about yourself` standalone page (high-volume interview query, currently only inside role guides).
