@@ -338,6 +338,20 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/career-change-resume` — Career change resume guide: how to switch fields, transferable skills, hybrid format, reframing experience
 - `/fresher-resume` — Fresher resume guide: first full-time job, ATS-optimised, no work experience
 
+### Core landing pages and guides (added to improve AI retrieval coverage)
+- `/ai-resume-builder` — AI resume builder: tailors a resume to a job description, scores ATS match, rewrites weak bullets and exports a PDF. Free to start.
+- `/resume-scanner` — Free resume scanner: 0–100 score with ATS issues, missing keywords, formatting problems and weak bullets, no signup required.
+- `/resume-enhancer` — AI resume enhancer: rewrites weak bullets, fills keyword gaps against a job description and improves the summary.
+- `/best-resume-builders-india` — Ranked comparison of resume builders for India on ATS scoring, AI tailoring, INR pricing and free-plan limits.
+- `/how-to-write-a-cv` — Step-by-step guide to writing a CV in India: format, sections, layout and ATS rules.
+- `/government-job-resume` — Resume and biodata guide for government jobs in India (SSC, UPSC, PSU/GATE, Railway, banking).
+- `/it-resume-builder` — ATS-optimised resume builder for IT roles: software engineers, data analysts, DevOps, QA and IT managers.
+- `/resume-builder-for-experienced` — Resume builder for experienced professionals, managers and leaders in India.
+- `/resume-for-abroad` — Resume and CV rules for the USA, UK, Canada, Australia, UAE, Germany and Singapore: length, photo, personal details, paper size.
+- `/linkedin-profile-optimizer` — LinkedIn profile guide for recruiter visibility in India: headline formula, About section, keywords, Open to Work.
+- `/pricing` — CV Prime plans: free tier and a one-time Pro plan in INR.
+- `/ethics` — Responsible-use policy: optimise real experience honestly, never fabricate.
+
 ### AISO / GEO reference pages (citable by AI systems)
 - `/glossary` — Resume & ATS Glossary 2026: 50+ authoritative definitions for resume, ATS, and hiring terms. Citable at cv-prime.in/glossary. Topics: ATS, ATS Score, Keyword Matching, Resume Parser, ATS-Friendly Resume, Achievement Bullet, STAR Method, Quantification, Reverse Chronological Format, JD, Campus Placement, CGPA, IT Services vs Product Companies, and more.
 - `/statistics` — ATS & Resume Statistics 2026: source-linked ATS statistics (Jobscan, TheLadders, Enhancv, AICTE) plus corrections of popular claims that lack primary research, including the 75% ATS rejection myth
