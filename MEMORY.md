@@ -211,6 +211,8 @@ Columns added post-init:
 - `AtsKeywordMatcher` reports a phrase as missing when it ends a sentence and never checks `java`/`sql`/`go` when a longer keyword contains them. `/api/ats-score` `saveScore` ignores DB errors and reports the score as saved. `cvDataSchema` still has no size bounds.
 - The wizard and the editor ATS panel show a generic "try again" for fixable input errors (blank CV, over-length text, expired session).
 
+- Growth-engineering pass (2026-12-20): `public/llm.txt` had drifted from `public/llms.txt` again (missing the 12 AI tool entries, industries hub, and a stale methodology entry). `llms.txt` is the canonical file — `llm.txt` is now a byte copy (`cp public/llms.txt public/llm.txt` after every edit). Added the `/resume-for-abroad` hub + `/resume-for-abroad/[country]` entries, which were absent from both files, and corrected '49 role pages' to 51 on the industries hub entry. Text-only change; Jest not run (no node_modules in sandbox).
+
 ---
 
 ## DEPENDENCY VERSIONS PINNED
