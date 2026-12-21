@@ -191,6 +191,8 @@ Columns added post-init:
 - [ ] NEXT_PUBLIC_APP_URL
 - Resume-tips cluster extended with 4 data-driven pages (`/resume-tips/photo-on-resume`, `hobbies-and-interests`, `resume-font-and-layout`, `projects-section`) via `lib/resumeTipsMore.ts` + `app/(marketing)/resume-tips/[tip]/page.tsx` (static sibling routes still take precedence; unknown slugs 404). Added to hub, sitemap and robots.
 
+- Growth-engineering pass (2026-12-21): audited the marketing tree. Tool pages already get BreadcrumbList/WebApplication/FAQPage JSON-LD via the shared `AiToolLayout` (don't re-add per page). Corrected stale role counts (50 → 51; salary data is 36+15 = 51 roles) in `public/llms.txt`, `public/llm.txt` and the ResumeLab comparison page. Remaining high-leverage gap: `/resume-tips/resume-objective-examples`-style pages still carry unsourced stats (e.g. 'recruiters spend 6 seconds') that the 2026-11 GEO cleanup removed elsewhere — audit and source or remove.
+
 ---
 
 ## KNOWN ISSUES / TECH DEBT

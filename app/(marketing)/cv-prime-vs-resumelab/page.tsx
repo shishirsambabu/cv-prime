@@ -127,7 +127,7 @@ const features = [
     note: 'CV Prime parses your uploaded PDF or DOCX. ResumeLab allows manual building from scratch.',
   },
   {
-    feature: 'India-specific role guides (50 roles)',
+    feature: 'India-specific role guides (51 roles)',
     cvPrime: 'yes',
     resumelab: 'no',
     note: 'CV Prime has dedicated guides for 50 Indian job roles. ResumeLab has no India-specific content.',

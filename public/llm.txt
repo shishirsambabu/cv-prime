@@ -340,7 +340,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/interview-questions/[role]` — Role-specific interview questions with model answers
 - `/linkedin-headline` — LinkedIn headline examples hub (51 roles)
 - `/linkedin-headline/[role]` — Role-specific LinkedIn headline formulas and examples
-- `/salary` — India salary guide hub (50 roles)
+- `/salary` — India salary guide hub (51 roles)
 - `/salary/[role]` — Detailed salary data: by experience level, company type (startup/MNC/FAANG), and city (Bangalore/Mumbai/Delhi/Hyderabad/Chennai/Pune/Kolkata/Ahmedabad) — all 51 roles
 - `/ats-guide` — ATS guide hub (51 roles)
 - `/ats-guide/[role]` — Role-specific ATS keywords, formatting rules, and must-have CV sections
@@ -817,7 +817,7 @@ CV Prime publishes free career and resume guides at cv-prime.in/blog. Current ar
 
 ---
 
-## Interview preparation content (50 roles)
+## Interview preparation content (51 roles)
 
 CV Prime provides full interview question guides with model answers for 50 job roles in India at cv-prime.in/interview-questions/[role]. Each guide includes 6+ questions (technical, behavioural, situational), detailed model answers calibrated for Indian hiring practices, and 5 role-specific interview tips. Roles covered include:
 
