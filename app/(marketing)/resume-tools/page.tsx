@@ -96,6 +96,7 @@ const groups: Group[] = [
       { href: '/resume-tips/resume-bullet-points', label: 'Resume bullet points' },
       { href: '/resume-tips/ats-keywords', label: 'ATS keywords' },
       { href: '/resume-summary-vs-objective', label: 'Summary vs objective' },
+      { href: '/photo-on-resume-india', label: 'Photo on resume (India)' },
       { href: '/fresher-resume', label: 'Fresher resume' },
       { href: '/engineering-fresher-resume', label: 'Engineering fresher resume' },
       { href: '/campus-placement-resume', label: 'Campus placement resume' },

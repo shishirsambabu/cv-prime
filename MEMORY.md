@@ -232,3 +232,5 @@ resend: 3.x
 razorpay: 2.x
 pdf-parse: 2.x
 mammoth: 1.x
+
+- 2026-12-21 (growth run): added `/photo-on-resume-india` (rule table by job type, ATS note, FAQ/Article/Breadcrumb schema); registered in sitemap + robots allowlist; linked from resume-tools hub, references-on-resume and resume-format-for-indian-companies. No new env vars. No unsourced statistics used.

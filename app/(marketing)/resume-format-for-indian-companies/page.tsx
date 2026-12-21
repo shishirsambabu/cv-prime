@@ -236,6 +236,7 @@ export default function ResumeFormatIndianCompaniesPage(): JSX.Element {
               { href: '/fresher-resume', label: 'Fresher resume' },
               { href: '/professional-cv-template-india', label: 'Professional CV template' },
               { href: '/templates', label: 'ATS-ready templates' },
+              { href: '/photo-on-resume-india', label: 'Should you put a photo on your resume?' },
               { href: '/ats-score-checker', label: 'Free ATS score checker' },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-brand hover:text-brand">

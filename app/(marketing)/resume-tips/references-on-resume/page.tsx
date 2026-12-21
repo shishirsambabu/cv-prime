@@ -339,6 +339,7 @@ export default function ReferencesOnResumePage(): JSX.Element {
               { href: '/resume-tips', label: '← All resume tips' },
               { href: '/resume-tips/resume-length', label: 'How long should a resume be?' },
               { href: '/resume-tips/work-experience', label: 'Work experience section guide' },
+              { href: '/photo-on-resume-india', label: 'Should you put a photo on your resume?' },
               { href: '/ats-checker', label: 'Free ATS checker' },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 hover:border-brand hover:text-brand transition">{l.label}</Link>
