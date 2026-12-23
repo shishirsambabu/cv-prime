@@ -130,6 +130,7 @@ const toRun =
         'editor-preview-pages.mjs',
         'editor-touch-reorder.mjs',
         'editor-ai-rewrite.mjs',
+        'modal-viewports.mjs',
       ];
 let failures = 0;
 
