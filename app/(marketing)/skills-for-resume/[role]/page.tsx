@@ -62,6 +62,7 @@ export default function SkillsForRolePage({ params }: { params: { role: string }
     { href: `/ats-guide/${params.role}`, title: `${t} ATS guide`, sub: 'Keywords, sections and formatting rules' },
     { href: `/interview-questions/${params.role}`, title: `${t} interview questions`, sub: 'Prepare once the skills get you shortlisted' },
     { href: `/linkedin-headline/${params.role}`, title: `${t} LinkedIn headlines`, sub: 'Put your top skills in your headline' },
+    { href: `/resume-summary-examples/${params.role}`, title: `${t} summary examples`, sub: 'Lead your resume with these skills' },
     ...(params.role in salaryDataMap
       ? [{ href: `/salary/${params.role}`, title: `${t} salary in India`, sub: 'How skills move your pay band' }]
       : []),

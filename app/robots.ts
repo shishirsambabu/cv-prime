@@ -28,6 +28,10 @@ const publicPaths = [
   '/cover-letter-generator',
   '/resume-vs-cv',
   '/fresher-resume',
+  '/resignation-letter',
+  '/relieving-letter-format',
+  '/job-application-email',
+  '/thank-you-email-after-interview',
   '/biodata-format',
   '/one-page-resume',
   '/software-engineer-resume',
@@ -84,6 +88,9 @@ const publicPaths = [
   '/mnc-resume-format-india',
   '/engineering-fresher-resume',
   '/resume-summary-vs-objective',
+  '/photo-on-resume-india',
+  '/declaration-in-resume',
+  '/resume-after-career-break',
   '/job-application-tracker',
   // Comparison & alternatives
   '/naukri-resume-builder-alternative',
@@ -133,6 +140,7 @@ const publicPaths = [
   '/blog',
   // New content pages
   '/skills-for-resume',
+  '/resume-summary-examples',
   '/resume-objective-examples',
   '/how-to-write-a-cv',
   // Previously missing pages (in sitemap but not robots)
@@ -177,6 +185,7 @@ const dynamicPatterns = [
   '/ats-guide/',
   '/cover-letter-examples/',
   '/skills-for-resume/',
+  '/resume-summary-examples/',
   '/resume-builder/',
   '/blog/',
   '/tools/',
