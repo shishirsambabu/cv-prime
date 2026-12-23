@@ -29,6 +29,8 @@ const publicPaths = [
   '/resume-vs-cv',
   '/fresher-resume',
   '/resignation-letter',
+  '/relieving-letter-format',
+  '/job-application-email',
   '/thank-you-email-after-interview',
   '/biodata-format',
   '/one-page-resume',
