@@ -87,6 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/resignation-letter`, changeFrequency: 'monthly', priority: 0.8, lastModified: today },
     { url: `${baseUrl}/relieving-letter-format`, changeFrequency: 'monthly', priority: 0.8, lastModified: today },
     { url: `${baseUrl}/thank-you-email-after-interview`, changeFrequency: 'monthly', priority: 0.8, lastModified: today },
+    { url: `${baseUrl}/job-application-email`, changeFrequency: 'monthly', priority: 0.8, lastModified: today },
     // Existing keyword cluster landing pages
     { url: `${baseUrl}/online-cv-maker`, changeFrequency: 'monthly', priority: 0.9, lastModified: today },
     { url: `${baseUrl}/ai-cv-builder`, changeFrequency: 'monthly', priority: 0.9, lastModified: today },

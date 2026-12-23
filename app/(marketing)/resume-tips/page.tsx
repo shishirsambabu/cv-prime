@@ -165,6 +165,10 @@ const subTopics = [
     title: 'Thank you email after interview (9 samples)',
     desc: 'Thank-you emails for HR, technical and final rounds, plus follow-ups when you hear nothing back.',
     keywords: 'Interview follow-up',
+    href: '/job-application-email',
+    title: 'Job application email format (8 samples)',
+    desc: 'Subject lines and copy-ready emails for sending your resume to HR, recruiters and referrals.',
+    keywords: 'Applying by email',
   },
 ];
 

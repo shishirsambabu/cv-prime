@@ -77,6 +77,7 @@ const footerColumns: Array<{ title: string; links: Array<{ label: string; href: 
       { label: 'Resignation letter format', href: '/resignation-letter' },
       { label: 'Relieving letter format', href: '/relieving-letter-format' },
       { label: 'Thank you email after interview', href: '/thank-you-email-after-interview' },
+      { label: 'Job application email', href: '/job-application-email' },
     ],
   },
   {
