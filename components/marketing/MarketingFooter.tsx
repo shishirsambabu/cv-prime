@@ -74,6 +74,7 @@ const footerColumns: Array<{ title: string; links: Array<{ label: string; href: 
       { label: 'Resume vs CV', href: '/resume-vs-cv' },
       { label: 'Resume for jobs abroad', href: '/resume-for-abroad' },
       { label: 'Resignation letter format', href: '/resignation-letter' },
+      { label: 'Relieving letter format', href: '/relieving-letter-format' },
     ],
   },
   {
