@@ -98,6 +98,7 @@ const groups: Group[] = [
       { href: '/resume-summary-vs-objective', label: 'Summary vs objective' },
       { href: '/photo-on-resume-india', label: 'Photo on resume (India)' },
       { href: '/declaration-in-resume', label: 'Declaration in resume' },
+      { href: '/resume-after-career-break', label: 'Resume after a career break' },
       { href: '/fresher-resume', label: 'Fresher resume' },
       { href: '/engineering-fresher-resume', label: 'Engineering fresher resume' },
       { href: '/campus-placement-resume', label: 'Campus placement resume' },

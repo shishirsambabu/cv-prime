@@ -88,6 +88,7 @@ const publicPaths = [
   '/resume-summary-vs-objective',
   '/photo-on-resume-india',
   '/declaration-in-resume',
+  '/resume-after-career-break',
   '/job-application-tracker',
   // Comparison & alternatives
   '/naukri-resume-builder-alternative',
