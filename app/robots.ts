@@ -28,6 +28,8 @@ const publicPaths = [
   '/cover-letter-generator',
   '/resume-vs-cv',
   '/fresher-resume',
+  '/resignation-letter',
+  '/thank-you-email-after-interview',
   '/biodata-format',
   '/one-page-resume',
   '/software-engineer-resume',

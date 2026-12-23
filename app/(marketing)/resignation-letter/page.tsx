@@ -482,6 +482,7 @@ export default function ResignationLetterPage(): JSX.Element {
               { href: '/tools/notice-period-calculator', label: 'Notice period calculator' },
               { href: '/resume-checker', label: 'Free resume checker' },
               { href: '/interview-questions', label: 'Interview questions by role' },
+              { href: '/thank-you-email-after-interview', label: 'Thank you email after interview' },
               { href: '/salary', label: 'Salary guide India' },
               { href: '/linkedin-headline', label: 'LinkedIn headline examples' },
               { href: '/resume-tips/gap-in-resume', label: 'Explaining a gap in your resume' },

@@ -76,6 +76,7 @@ const footerColumns: Array<{ title: string; links: Array<{ label: string; href: 
       { label: 'Resume for jobs abroad', href: '/resume-for-abroad' },
       { label: 'Resignation letter format', href: '/resignation-letter' },
       { label: 'Relieving letter format', href: '/relieving-letter-format' },
+      { label: 'Thank you email after interview', href: '/thank-you-email-after-interview' },
     ],
   },
   {
