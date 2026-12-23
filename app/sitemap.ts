@@ -10,6 +10,7 @@ import { industrySlugs } from '@/lib/industryData';
 import { abroadCountrySlugs } from '@/lib/abroadResumeData';
 import { countryResumeSlugs } from '@/lib/countryResumeData';
 import { skillsRoleSlugs } from '@/lib/skillsData';
+import { summaryRoleSlugs } from '@/lib/summaryData';
 import { indexableInterviewSlugs } from '@/lib/interviewData';
 
 // These three role-detail routes only exist for roles present in their data maps
@@ -186,6 +187,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/resume-summary-vs-objective`, changeFrequency: 'monthly', priority: 0.84, lastModified: today },
     { url: `${baseUrl}/photo-on-resume-india`, changeFrequency: 'monthly', priority: 0.84, lastModified: today },
     { url: `${baseUrl}/declaration-in-resume`, changeFrequency: 'monthly', priority: 0.82, lastModified: today },
+    { url: `${baseUrl}/resume-summary-examples`, changeFrequency: 'monthly', priority: 0.9, lastModified: today },
     { url: `${baseUrl}/job-application-tracker`, changeFrequency: 'monthly', priority: 0.86, lastModified: today },
     { url: `${baseUrl}/free-ats-checker-vs-paid`, changeFrequency: 'monthly', priority: 0.84, lastModified: today },
     { url: `${baseUrl}/pdf-resume-builder-india`, changeFrequency: 'monthly', priority: 0.86, lastModified: today },
@@ -291,6 +293,13 @@ const resumeExampleRoutes: MetadataRoute.Sitemap = roleSlugs.map((slug) => ({
     lastModified: today,
   }));
 
+  const summaryRoleRoutes: MetadataRoute.Sitemap = summaryRoleSlugs.map((slug) => ({
+    url: `${baseUrl}/resume-summary-examples/${slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+    lastModified: today,
+  }));
+
   const skillsRoleRoutes: MetadataRoute.Sitemap = skillsRoleSlugs.map((slug) => ({
     url: `${baseUrl}/skills-for-resume/${slug}`,
     changeFrequency: 'monthly' as const,
@@ -340,6 +349,7 @@ const resumeExampleRoutes: MetadataRoute.Sitemap = roleSlugs.map((slug) => ({
     ...resumeBuilderRoleRoutes,
     ...industryRoutes,
     ...skillsRoleRoutes,
+    ...summaryRoleRoutes,
     ...blogRoutes,
     ...roleCityRoutes,
   ];
