@@ -192,6 +192,7 @@
 - [x] Job-switch content cluster: resignation letter, relieving/experience letter format, notice period calculator (cross-linked, sitemapped, FAQ + HowTo schema)
 - [x] Programmatic resume-summary-examples cluster (hub + 51 role pages × 4 experience levels, Article + ItemList + FAQPage + Breadcrumb schema, sitemapped)
 - [x] Interview thank-you / follow-up email templates page (FAQ + HowTo schema, sitemapped)
+- [x] /compare hub for all 18 cv-prime-vs-* pages (ItemList + FAQ + Breadcrumb schema); every comparison breadcrumb points to it
 - [ ] Google Search Console submitted
 
 ### Mobile
