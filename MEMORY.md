@@ -210,6 +210,7 @@ Columns added post-init:
 ## KNOWN ISSUES / TECH DEBT
 (agents log problems they discovered but didn't fix)
 
+- **SITE DOWN (checked 2026-12-22 12:33 UTC): needs the owner.** `cv-prime.in`, `www`, `/robots.txt`, `/sitemap.xml` and `cv-prime.vercel.app` return HTTP 402 `DEPLOYMENT_DISABLED`; the GitHub `Vercel` commit status reads "Account is blocked" (seen on `237f794`, 2026-12-10, and PR #134, 2026-12-21). Fix is in the Vercel dashboard (billing/usage or support), then redeploy `main`; the last Production deployment GitHub records is `1f8a920` (2026-11-01). Until the site serves again, growth runs should check it first and not add more pages. When reviewing open PRs: #127 and #132 both add resume summary examples; #129 and #134 both touch `/photo-on-resume-india`, and `main` already has `/resume-tips/photo-on-resume`.
 - Production build passes, but Next.js emits a Supabase Edge Runtime warning from `@supabase/ssr` because middleware imports the server client path. This is a warning, not a TypeScript/build failure, and should be reviewed before deployment hardening.
 - Next.js dev/build logs can emit webpack cache-size warnings from large serialized strings during template-heavy page compilation.
 - (Updated 2026-12-20) All 50 roles now have cover-letter and ATS-guide data; only `pharmacist` is still missing from `lib/salaryData*.ts` (needs reviewed INR figures, not auto-generated ones). `public/llms.txt` and `llm.txt` now list the 12 core landing pages that were missing.
