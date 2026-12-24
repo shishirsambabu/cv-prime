@@ -26,6 +26,8 @@ const nextConfig = {
       { source: '/resume-builder/hyderabad', destination: '/resume-builder-hyderabad', permanent: true },
       { source: '/resume-builder/mumbai', destination: '/resume-builder-mumbai', permanent: true },
       { source: '/resume-builder/pune', destination: '/resume-builder-pune', permanent: true },
+      // Duplicate project-manager blog post (same title/keywords) merged into the original.
+      { source: '/blog/project-manager-resume-guide-india-2026', destination: '/blog/project-manager-resume-india-2026', permanent: true },
       // Cover-letter tool consolidated onto the keyword-rich generator URL.
       { source: '/cover-letter', destination: '/cover-letter-generator', permanent: true },
       // References article consolidated onto the exact-match keyword URL.
