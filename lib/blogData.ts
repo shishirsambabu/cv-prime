@@ -4524,7 +4524,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: '10 min read',
     publishDate: '2026-06-27',
     lastUpdated: '2026-06-27',
-    metaTitle: 'Government Job Resume & Biodata Format India 2026 — SSC, UPSC, PSU, Railway, Bank PO',
+    metaTitle: 'How to Write a Government Job Resume in India (2026 Guide)',
     metaDescription:
       'Complete guide to writing a resume and biodata for government jobs in India 2026. Covers SSC, UPSC, PSU (GATE), Railway, and bank applications. Biodata format vs resume explained. Free template guidance.',
     keywords: [
