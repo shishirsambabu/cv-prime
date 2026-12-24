@@ -285,6 +285,7 @@ export default function NoticePeriodCalculatorPage(): JSX.Element {
           <div className="mt-5 flex flex-wrap gap-3">
             {[
               { href: '/tools', label: 'All free tools' },
+              { href: '/relieving-letter-format', label: 'Relieving & experience letter format' },
               { href: '/tools/ai-salary-negotiation', label: 'AI salary negotiation' },
               { href: '/tools/ats-keyword-matcher', label: 'ATS keyword matcher' },
               { href: '/tailor-resume-to-job-description', label: 'Tailor your resume to a JD' },

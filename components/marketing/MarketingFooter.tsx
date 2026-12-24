@@ -57,6 +57,7 @@ const footerColumns: Array<{ title: string; links: Array<{ label: string; href: 
       { label: 'Career blog', href: '/blog' },
       { label: 'CV examples by role', href: '/cv-examples' },
       { label: 'Resume examples by role', href: '/resume-examples' },
+      { label: 'Resume summary examples', href: '/resume-summary-examples' },
       { label: 'Resume examples by industry', href: '/industries' },
       { label: 'Interview questions', href: '/interview-questions' },
       { label: 'LinkedIn headlines', href: '/linkedin-headline' },
@@ -74,6 +75,9 @@ const footerColumns: Array<{ title: string; links: Array<{ label: string; href: 
       { label: 'Resume vs CV', href: '/resume-vs-cv' },
       { label: 'Resume for jobs abroad', href: '/resume-for-abroad' },
       { label: 'Resignation letter format', href: '/resignation-letter' },
+      { label: 'Relieving letter format', href: '/relieving-letter-format' },
+      { label: 'Thank you email after interview', href: '/thank-you-email-after-interview' },
+      { label: 'Job application email', href: '/job-application-email' },
     ],
   },
   {

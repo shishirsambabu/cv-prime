@@ -317,11 +317,29 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/resume-tips/references` — References on a resume: should you include them? Format and who to choose
 - `/resume-tips/resume-objective` — Resume objective vs summary: when and how to write each
 - `/resignation-letter` — Resignation letter format India 2026: 8 copy-ready samples (standard notice period, better opportunity, personal reasons, immediate release, notice period buyout, resignation email, short, probation), what-to-include checklist, typical Indian notice period ranges, and FAQ
+- `/relieving-letter-format` — Relieving letter & experience letter format India 2026: 7 samples (employer-issued relieving letter, experience certificate, combined relieving cum experience letter; employee emails to request, follow up on a delayed letter, request as an ex-employee, acknowledge receipt), relieving vs experience letter comparison table, what a valid letter must contain, alternative proof of employment if delayed, and FAQ
+- `/thank-you-email-after-interview` — Thank you email after interview: 9 copy-ready samples (standard, HR/phone screen, technical round, final/managerial round, panel, follow-up with no response, second follow-up, reply to rejection, asking for a decision when holding another offer), when-to-send timing table, thank-you vs follow-up comparison, and FAQ
+- `/job-application-email` — Job application email format: subject lines and 8 copy-ready samples for sending a resume to HR, recruiters and referrals.
+- `/resume-after-career-break` — How to write a resume after a career break: format, how to explain the gap, and examples for India.
 
 ### High-intent landing pages
 - `/internship-resume` — Internship resume guide for students in India 2026: what to include, format, 5 common mistakes
 - `/career-change-resume` — Career change resume guide: how to switch fields, transferable skills, hybrid format, reframing experience
 - `/fresher-resume` — Fresher resume guide: first full-time job, ATS-optimised, no work experience
+
+### Core landing pages and guides (added to improve AI retrieval coverage)
+- `/ai-resume-builder` — AI resume builder: tailors a resume to a job description, scores ATS match, rewrites weak bullets and exports a PDF. Free to start.
+- `/resume-scanner` — Free resume scanner: 0–100 score with ATS issues, missing keywords, formatting problems and weak bullets, no signup required.
+- `/resume-enhancer` — AI resume enhancer: rewrites weak bullets, fills keyword gaps against a job description and improves the summary.
+- `/best-resume-builders-india` — Ranked comparison of resume builders for India on ATS scoring, AI tailoring, INR pricing and free-plan limits.
+- `/how-to-write-a-cv` — Step-by-step guide to writing a CV in India: format, sections, layout and ATS rules.
+- `/government-job-resume` — Resume and biodata guide for government jobs in India (SSC, UPSC, PSU/GATE, Railway, banking).
+- `/it-resume-builder` — ATS-optimised resume builder for IT roles: software engineers, data analysts, DevOps, QA and IT managers.
+- `/resume-builder-for-experienced` — Resume builder for experienced professionals, managers and leaders in India.
+- `/resume-for-abroad` — Resume and CV rules for the USA, UK, Canada, Australia, UAE, Germany and Singapore: length, photo, personal details, paper size.
+- `/linkedin-profile-optimizer` — LinkedIn profile guide for recruiter visibility in India: headline formula, About section, keywords, Open to Work.
+- `/pricing` — CV Prime plans: free tier and a one-time Pro plan in INR.
+- `/ethics` — Responsible-use policy: optimise real experience honestly, never fabricate.
 
 ### AISO / GEO reference pages (citable by AI systems)
 - `/glossary` — Resume & ATS Glossary 2026: 50+ authoritative definitions for resume, ATS, and hiring terms. Citable at cv-prime.in/glossary. Topics: ATS, ATS Score, Keyword Matching, Resume Parser, ATS-Friendly Resume, Achievement Bullet, STAR Method, Quantification, Reverse Chronological Format, JD, Campus Placement, CGPA, IT Services vs Product Companies, and more.
@@ -347,6 +365,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/resume-builder/[role]` — Role-specific AI resume builder landing page (51 roles)
 - `/skills-for-resume` — Resume skills hub (51 roles)
 - `/skills-for-resume/[role]` — Role-specific hard skills (ranked, with how many of the 51 CV Prime role profiles share each skill), soft skills, ATS keywords, a copy-ready skills section, and roles with overlapping skills
+- `/resume-summary-examples` — Resume summary examples hub (51 roles, grouped by job family) with the 4-part summary formula
+- `/resume-summary-examples/[role]` — Four copy-and-edit resume summaries per role (fresher, mid-level, senior, career changer) with [bracketed] placeholders for the reader's own numbers, word counts, ATS keywords, and a weak-vs-strong comparison
 - `/resume-builder/[role]/[city]` — Role × city resume pages: ATS resume guidance for 51 roles across 8 metros (Bangalore, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad) — 408 pages, each with that role's local salary band, top employers in the city, sector mix, and city-specific ATS notes.
 
 ### City-specific resume builder pages
