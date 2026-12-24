@@ -170,7 +170,7 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
             { stat: 'GIFT City', label: 'India\'s only IFSC — new frontier for finance careers' },
             { stat: '₹3L–₹40L', label: 'software engineer salary range in Ahmedabad' },
             { stat: 'Top 5', label: 'pharma manufacturing hub in India' },
-            { stat: '75%', label: 'of resumes rejected by ATS before human review' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

@@ -166,9 +166,9 @@ export default function ResumeEnhancerPage(): JSX.Element {
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {[
               { stat: '40%', label: 'average ATS score improvement after AI enhancement' },
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
               { stat: '55%', label: 'of ATS rejections due to missing keywords — not missing skills' },
-              { stat: '6s', label: 'average recruiter time on CV after it passes ATS screening' },
+              { stat: '7.4 sec', label: 'average recruiter time on CV after it passes ATS screening (TheLadders, 2018)' },
             ].map((item) => (
               <div key={item.stat} className="text-center">
                 <p className="font-display text-4xl font-bold text-brand">{item.stat}</p>

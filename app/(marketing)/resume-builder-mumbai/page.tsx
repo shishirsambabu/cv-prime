@@ -172,7 +172,7 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
             { stat: '₹1.5Cr Cr+', label: 'handled through Mumbai\'s financial markets daily' },
             { stat: '5', label: 'of India\'s top 10 banks headquartered in Mumbai' },
             { stat: '₹8L+', label: 'average BFSI professional salary in Mumbai' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 
 const placementStats = [
   { stat: '2.5M+', label: 'engineering graduates compete in campus placements in India every year' },
-  { stat: '75%', label: 'of campus placement resumes are rejected by ATS before a recruiter reads them' },
-  { stat: '6 sec', label: 'average time a recruiter spends on first screening of a placement resume' },
+  { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+  { stat: '7.4 sec', label: 'average time a recruiter spends on first screening of a placement resume (TheLadders, 2018)' },
   { stat: '10x', label: 'higher callback rate for ATS-optimised placement resumes vs generic templates' },
 ];
 

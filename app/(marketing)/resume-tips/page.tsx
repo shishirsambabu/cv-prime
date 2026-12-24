@@ -285,8 +285,8 @@ export default function ResumeTipsHubPage(): JSX.Element {
           <h2 className="font-display text-2xl font-bold">Why resume quality matters so much in India</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { stat: '75%', label: 'of resumes are rejected by ATS before a human reads them' },
-              { stat: '6 sec', label: 'is all recruiters spend on an initial resume scan' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+              { stat: '7.4 sec', label: 'is all recruiters spend on an initial resume scan (TheLadders, 2018)' },
               { stat: '40%', label: 'higher callback rate after ATS keyword optimisation' },
               { stat: '68%', label: 'of Indian job seekers send the same resume to every role — the #1 callback killer' },
             ].map((item) => (

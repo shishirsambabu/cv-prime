@@ -186,7 +186,7 @@ export default function ResumeOptimizerPage(): JSX.Element {
             <span className="text-cyan-400">Any Job Description in Minutes</span>
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-300">
-            75% of resumes never reach a recruiter. CV Prime&apos;s resume optimizer scores your ATS match,
+            Recruiters search the ATS by keyword — miss the JD&apos;s terms and you never surface. CV Prime&apos;s resume optimizer scores your ATS match,
             identifies missing keywords, and rewrites weak bullets — so your resume gets through the filter.
             Free to try.
           </p>
@@ -212,7 +212,7 @@ export default function ResumeOptimizerPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them', source: 'Jobscan, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
               { stat: '40%', label: 'average ATS score improvement after CV Prime optimisation', source: 'CV Prime data, 2025' },
               { stat: '2–4×', label: 'higher callback rate for ATS-optimised resumes vs. generic', source: 'LinkedIn India, 2024' },
             ].map((item) => (

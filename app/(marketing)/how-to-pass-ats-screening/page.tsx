@@ -75,7 +75,7 @@ const faqs = [
   },
   {
     q: 'Do ATS systems really reject most resumes?',
-    a: 'Yes. Around 75% of resumes are filtered out by ATS software before a human recruiter ever reads them, and over 90% of large companies in India use an ATS to pre-screen applications. With the average corporate role in India receiving 250+ applications, recruiters rely on the ATS to rank and shortlist, which is why getting past it is the single biggest hurdle for qualified candidates.',
+    a: 'Yes. 97.8% of Fortune 500 companies use an ATS (Jobscan, 2025), as do most large employers in India. The ATS rarely auto-deletes a resume, but recruiters search and rank applicants inside it by keyword, so a resume that is missing the job description\'s terms or that parses badly is effectively invisible. With the average corporate role in India receiving 250+ applications, recruiters rely on the ATS to rank and shortlist, which is why getting past it is the single biggest hurdle for qualified candidates.',
   },
   {
     q: 'Does keyword stuffing help me pass the ATS?',
@@ -134,7 +134,7 @@ export default function HowToPassATSPage(): JSX.Element {
             How to pass ATS screening — every rule that matters
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Around 75% of resumes are filtered out by software before a human reads them. This guide covers exactly how to get past the ATS: keyword matching, format, sections, file types, and the elements that auto-reject you — plus a free score check to confirm you pass.
+            Almost every large employer screens applications through an ATS, and recruiters search it by keyword — a resume that parses badly or misses the JD&apos;s terms is never seen. This guide covers exactly how to get past the ATS: keyword matching, format, sections, file types, and the elements that auto-reject you — plus a free score check to confirm you pass.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/signup?next=/ai-cv" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-base font-bold text-brand-foreground transition hover:bg-brand-strong">
@@ -152,7 +152,7 @@ export default function HowToPassATSPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '75%', label: 'of resumes filtered by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '90%+', label: 'of large Indian companies screen with an ATS' },
             { stat: '250+', label: 'applications the average Indian corporate role receives' },
             { stat: '80+', label: 'ATS score to aim for before you apply' },

@@ -143,7 +143,7 @@ export default function ATSScoreCheckerPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '75%', label: 'of resumes are filtered by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '90%+', label: 'of large Indian companies screen with an ATS' },
             { stat: '0–100', label: 'instant score with keyword, format, and section breakdown' },
             { stat: '70+', label: 'the threshold most Indian employers set for human review' },

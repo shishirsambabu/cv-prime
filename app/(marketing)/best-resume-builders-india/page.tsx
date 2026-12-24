@@ -465,7 +465,7 @@ export default function BestResumeBuilderIndiaPage(): JSX.Element {
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {[
               { stat: '90%+', label: 'of large Indian companies use ATS to screen resumes — including TCS, Infosys, Amazon, Flipkart, and HDFC Bank' },
-              { stat: '75%', label: 'of resumes are rejected by ATS before a human recruiter ever reads them (Jobscan research, 2024)' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
               { stat: '55%', label: 'of ATS rejections are caused by missing keywords — not lack of qualifications' },
             ].map((item) => (
               <div key={item.label} className="rounded-xl bg-white p-5 shadow-sm">
