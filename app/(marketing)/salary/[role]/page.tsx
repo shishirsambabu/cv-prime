@@ -92,9 +92,9 @@ export default function SalaryRolePage({ params }: { params: { role: string } })
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
             Indicative salary ranges for {role.displayTitle.toLowerCase()}s in India. Covers fresher to leadership pay, city-wise differences, company-type comparison, and negotiation tactics.
           </p>
-          <div className="mt-6 inline-block rounded-2xl border border-cyan-400/30 bg-cyan-400/10 px-6 py-3">
+          <div className="mt-6 inline-block max-w-full break-words rounded-2xl border border-cyan-400/30 bg-cyan-400/10 px-6 py-3">
             <p className="text-sm font-semibold text-cyan-300">Broad range</p>
-            <p className="font-display text-2xl font-bold text-white">{role.salaryRange}</p>
+            <p className="font-display text-xl font-bold text-white sm:text-2xl">{role.salaryRange}</p>
           </div>
         </div>
       </section>
