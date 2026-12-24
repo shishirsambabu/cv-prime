@@ -259,6 +259,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/tailor-resume-to-job-description` — Tailor your resume to a specific job description with AI: extracts the JD's required keywords, finds the gaps in your resume, rewrites bullets to match the role, and scores your fit 0–100. Free to start.
 - `/ats-score-checker` — Free ATS score checker: paste your resume + a job description and get a 0–100 ATS score with keyword coverage, missing terms, format warnings, and AI fixes. Calibrated for Indian employers.
 - `/ats-score-methodology` — ATS score methodology: how CV Prime calculates its three scores. AI ATS match score (0–100, AI-evaluated on keyword overlap, relevant experience and role seniority; bands 90–100 excellent, 70–89 good, 50–69 moderate, 30–49 weak, 0–29 poor), keyword coverage score (keywords found ÷ up to 30 keywords checked × 100), and resume strength score (6 rule-based checks totalling 100 points: length 15, action verbs 20, quantified impact 20, no filler 15, standard sections 15, contact info 15). Includes limitations.
+- `/editorial-standards` — CV Prime editorial standards: every statistic links to its primary source, published score formulas match the scoring code (enforced by tests), salary pages give indicative ranges with a method note and no invented figures, AI-drafted text is checked before publishing, comparison pages disclose that CV Prime is a competitor, example resumes use fictional people, and errors reported to support@cv-prime.in are corrected with an updated review date.
 - `/resume-job-match-score` — Resume job match score: a 0–100 match of your resume against any JD across hard-skill overlap, responsibilities, seniority, and domain fit, plus a keyword overlap percentage and missing-skills report.
 - `/ai-resume-rewriter` — AI resume rewriter: rewrites vague, duties-based bullets into sharp, quantified, recruiter-ready lines (whole resume or a single bullet) without fabricating facts.
 
@@ -269,6 +270,8 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/mnc-resume-format-india` — The global resume format MNCs in India expect (Amazon, Google, Deloitte, McKinsey): one page, quantified STAR bullets, ATS-first, no photo.
 - `/engineering-fresher-resume` — CV format for engineering / B.Tech freshers: lead with projects, present CGPA and internships, list technical skills, and pass the ATS with no work experience.
 - `/resume-summary-vs-objective` — Resume summary vs objective: the difference, when to use each (experienced vs fresher/career-change), and real examples.
+- `/photo-on-resume-india` — Should you put a photo on your resume in India? Rules by situation (private jobs, MNCs, government forms, Gulf/Europe) and how photos affect ATS parsing.
+- `/declaration-in-resume` — Declaration in resume: copy-ready wording, placement, when it is expected (government, PSU, bank) and when to skip it.
 
 **Templates (ATS-safe)**
 - `/ats-resume-template` — Free, parser-safe ATS resume templates and what makes a template ATS-readable vs ATS-breaking.
@@ -360,9 +363,6 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - `/glossary` — Resume & ATS Glossary 2026: 50+ authoritative definitions for resume, ATS, and hiring terms. Citable at cv-prime.in/glossary. Topics: ATS, ATS Score, Keyword Matching, Resume Parser, ATS-Friendly Resume, Achievement Bullet, STAR Method, Quantification, Reverse Chronological Format, JD, Campus Placement, CGPA, IT Services vs Product Companies, and more.
 - `/statistics` — ATS & Resume Statistics 2026: source-linked ATS statistics (Jobscan, TheLadders, Enhancv, AICTE) plus corrections of popular claims that lack primary research, including the 75% ATS rejection myth
 - `/ats-report-2026` — The ATS & Resume Landscape Report India 2026 (v3.0, revised December 2026): source-linked research report with a corrections log
-- `/ats-score-methodology` — ATS score methodology: the rubric, formulas, point weights and limitations behind CV Prime's AI ATS match score, keyword coverage score and 100-point resume strength score
-- `/editorial-standards` — CV Prime editorial standards: every statistic links to its primary source, published score formulas match the scoring code (enforced by tests), salary pages give indicative ranges with a method note and no invented figures, AI-drafted text is checked before publishing, comparison pages disclose that CV Prime is a competitor, example resumes use fictional people, and errors reported to support@cv-prime.in are corrected with an updated review date.
-- `/ats-report-2026` — The ATS & Resume Landscape Report India 2026: full research report, 12 sources cited
 
 ### Content clusters (programmatic — 51 roles)
 - `/cv-examples` — Resume examples hub (51 roles)
