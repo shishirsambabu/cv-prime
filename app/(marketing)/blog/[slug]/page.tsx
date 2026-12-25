@@ -208,7 +208,7 @@ export default async function BlogPostPage({
                     {section.items.map((item, itemIdx) => (
                       <li key={itemIdx} className="flex items-start gap-3">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
-                        <span className="leading-7 text-slate-300">{item}</span>
+                        <span className="min-w-0 break-words leading-7 text-slate-300">{item}</span>
                       </li>
                     ))}
                   </ul>
