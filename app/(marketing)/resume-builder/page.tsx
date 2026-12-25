@@ -199,7 +199,6 @@ export default function ResumeBuilderPage(): JSX.Element {
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '5 min', label: 'average time to tailor a resume with CV Prime AI' },
-            { stat: '40%', label: 'average improvement in ATS score after CV Prime tailoring' },
             { stat: '8', label: 'professional resume templates, all ATS-readable' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">

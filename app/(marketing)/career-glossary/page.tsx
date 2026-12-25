@@ -60,7 +60,7 @@ const atsTerms: GlossaryTerm[] = [
   {
     term: 'ATS Keywords',
     definition:
-      'Specific words and phrases from a job description that ATS systems scan for. Missing keywords is the #1 cause of ATS rejection, accounting for approximately 55% of cases.',
+      'Specific words and phrases from a job description that ATS systems scan for. If a required keyword is missing, your resume may not appear when a recruiter searches for it.',
   },
   {
     term: 'ATS-Friendly Resume',
@@ -138,7 +138,7 @@ const resumeTerms: GlossaryTerm[] = [
   {
     term: 'Tailor (verb)',
     definition:
-      'To customise your resume for a specific job by adjusting keywords, skills, and bullet points to match the job description. Tailoring improves callback rates by 2–4x.',
+      'To customise your resume for a specific job by adjusting keywords, skills, and bullet points to match the job description. Tailoring makes your resume easier for recruiters to find and assess.',
   },
   {
     term: 'Hard Skills',
@@ -171,7 +171,7 @@ const hiringTerms: GlossaryTerm[] = [
   {
     term: 'Shortlisting',
     definition:
-      'The process of reducing a pool of applicants to a smaller group for interviews, typically after ATS filtering and recruiter review. In India, this may reduce 250+ applicants to 5–10.',
+      'The process of reducing a pool of applicants to a smaller group for interviews, typically after ATS filtering and recruiter review. In India, this may reduce hundreds of applicants to a handful.',
   },
   {
     term: 'Interview Pipeline',
@@ -225,7 +225,7 @@ const careerTerms: GlossaryTerm[] = [
   {
     term: 'Fresher',
     definition:
-      'A candidate with no professional work experience, typically a recent graduate. A key segment in India\'s job market given 8M+ graduates entering the workforce each year.',
+      'A candidate with no professional work experience, typically a recent graduate. A key segment in India\'s job market given the large number of graduates entering the workforce each year.',
   },
   {
     term: 'Lateral',
@@ -339,7 +339,7 @@ const faqs = [
   },
   {
     q: 'What is JD tailoring and why does it matter?',
-    a: 'JD tailoring means customising your resume to match a specific job description — adjusting your professional summary, adding role-relevant keywords, reordering skills, and rewriting bullets to mirror the language the employer uses. Research shows that tailored resumes receive 2–4x more interview callbacks than generic ones, primarily because they score significantly higher on ATS keyword matching.',
+    a: 'JD tailoring means customising your resume to match a specific job description — adjusting your professional summary, adding role-relevant keywords, reordering skills, and rewriting bullets to mirror the language the employer uses. A tailored resume matches the job description\'s keywords, so it is easier for a recruiter to find and assess.',
   },
 ];
 

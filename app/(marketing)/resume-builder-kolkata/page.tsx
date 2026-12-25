@@ -169,7 +169,6 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
           {[
             { stat: '2,000+', label: 'IT/ITES companies in Salt Lake & New Town' },
             { stat: '₹4L–₹40L', label: 'software engineer salary range in Kolkata' },
-            { stat: '90%+', label: 'of MNCs in Kolkata use ATS screening' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">

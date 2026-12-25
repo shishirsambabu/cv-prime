@@ -161,7 +161,7 @@ const faqs = [
   },
   {
     q: 'Is ResumeLab worth it for Indian job seekers?',
-    a: "ResumeLab's strong template library is genuinely useful. However, for the Indian job market — where 90%+ of large companies use ATS, where resume conventions differ (CGPA, photo rules, campus placement formats), and where INR pricing matters — CV Prime provides more targeted value: ATS scoring per JD, keyword gap analysis, India-specific guides for 50 roles, and a ₹999 one-time price with no subscription.",
+    a: "ResumeLab's strong template library is genuinely useful. However, for the Indian job market — where most large companies use ATS, where resume conventions differ (CGPA, photo rules, campus placement formats), and where INR pricing matters — CV Prime provides more targeted value: ATS scoring per JD, keyword gap analysis, India-specific guides for 50 roles, and a ₹999 one-time price with no subscription.",
   },
   {
     q: 'How does ResumeLab pricing compare to CV Prime?',

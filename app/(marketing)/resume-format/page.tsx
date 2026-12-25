@@ -320,7 +320,7 @@ export default function ResumeFormatPage(): JSX.Element {
               <div>
                 <p className="font-bold text-white">The biggest ATS formatting mistake in India</p>
                 <p className="mt-2 text-sm leading-6 text-slate-300">
-                  Using a graphic-heavy template (Canva, Novoresume, Kickresume) with columns, icons, and text boxes. 38% of visually designed resumes fail ATS parsing entirely — the system reads your skills section as part of your education, or skips sections completely. CV Prime&apos;s templates are specifically tested for ATS compatibility.
+                  Using a graphic-heavy template (Canva, Novoresume, Kickresume) with columns, icons, and text boxes. Visually designed layouts can fail ATS parsing — the system may read your skills section as part of your education, or skips sections completely. CV Prime&apos;s templates are specifically tested for ATS compatibility.
                 </p>
               </div>
             </div>

@@ -48,7 +48,7 @@ const faqSchema = {
       name: 'How much can a resume optimizer improve my callback rate?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Research and CV Prime's internal data show that tailored, ATS-optimised resumes receive 2–4x higher callback rates than generic resumes. The average CV Prime user sees a 40% improvement in ATS score after optimisation. Higher ATS scores mean more resumes reaching human recruiters, which directly increases interview callback rates.",
+        text: "Optimisation matches your resume to the wording of a specific job description, so recruiters who search their ATS by skill and job title are more likely to find it. It cannot guarantee interviews: your experience and the competition for the role still decide that.",
       },
     },
     {
@@ -137,7 +137,7 @@ const faqs = [
   },
   {
     q: 'How much can a resume optimizer improve my callback rate?',
-    a: "Research and CV Prime's internal data show that tailored, ATS-optimised resumes receive 2–4x higher callback rates than generic resumes. The average CV Prime user sees a 40% improvement in ATS score after optimisation. Higher ATS scores mean more resumes reaching human recruiters, which directly increases interview callback rates.",
+    a: "Optimisation matches your resume to the wording of a specific job description, so recruiters who search their ATS by skill and job title are more likely to find it. It cannot guarantee interviews: your experience and the competition for the role still decide that.",
   },
   {
     q: 'How is a resume optimizer different from a resume builder?',
@@ -213,8 +213,6 @@ export default function ResumeOptimizerPage(): JSX.Element {
           <div className="grid gap-6 md:grid-cols-3">
             {[
               { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
-              { stat: '40%', label: 'average ATS score improvement after CV Prime optimisation', source: 'CV Prime data, 2025' },
-              { stat: '2–4×', label: 'higher callback rate for ATS-optimised resumes vs. generic', source: 'LinkedIn India, 2024' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
                 <p className="mb-1 text-4xl font-bold text-cyan-600">{item.stat}</p>

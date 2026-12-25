@@ -80,7 +80,7 @@ const keywordStrategy = [
 const faqs = [
   {
     q: 'Does LinkedIn profile optimisation actually help get jobs in India?',
-    a: 'Yes — significantly. LinkedIn has over 130 million members in India, and over 80% of Indian recruiters use LinkedIn Recruiter to source candidates. An optimised profile with strong keywords, a clear headline, and Open to Work set correctly generates 3–5× more recruiter InMail than an incomplete profile. The most important single action: rewrite your headline to include 3–4 searchable skill keywords beyond just your job title.',
+    a: 'Yes — significantly. LinkedIn has a very large member base in India, and many recruiters use LinkedIn Recruiter to source candidates. An optimised profile with strong keywords, a clear headline, and Open to Work set correctly is much easier for recruiters to find than an incomplete profile. The most important single action: rewrite your headline to include 3–4 searchable skill keywords beyond just your job title.',
   },
   {
     q: 'What is the best LinkedIn headline formula for India?',
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'Should I use the "Open to Work" green frame on LinkedIn in India?',
-    a: 'If you are actively job searching and not worried about your current employer seeing it — yes. Studies show profiles with the Open to Work frame receive 40% more recruiter InMails. If you are employed and prefer discretion, use "Share with recruiters only" in the Open to Work settings instead of the public green frame. This tells LinkedIn\'s recruiter tool about your availability without showing the frame to your network or employer.',
+    a: 'If you are actively job searching and not worried about your current employer seeing it — yes. The frame signals to recruiters that you are available. If you are employed and prefer discretion, use "Share with recruiters only" in the Open to Work settings instead of the public green frame. This tells LinkedIn\'s recruiter tool about your availability without showing the frame to your network or employer.',
   },
   {
     q: 'How do I make my LinkedIn profile ATS-friendly?',
@@ -143,8 +143,6 @@ export default function LinkedInProfileOptimizerPage(): JSX.Element {
             {[
               { stat: '130M+', label: 'LinkedIn members in India' },
               { stat: '80%', label: 'Indian recruiters use LinkedIn to source' },
-              { stat: '3–5×', label: 'More InMail with optimised profile' },
-              { stat: '40%', label: 'More InMail with Open to Work set' },
             ].map((item) => (
               <div key={item.label}>
                 <div className="font-display text-3xl font-bold text-blue-600">{item.stat}</div>

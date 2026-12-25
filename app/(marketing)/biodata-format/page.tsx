@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: 'Is a simple biodata format enough for job applications in 2026?',
-    a: 'No — not for most jobs in India. Simple biodata formats lack ATS compatibility (no keyword optimisation), do not showcase your professional achievements, and will be automatically rejected by most corporate ATS systems. For any modern employer using Naukri, LinkedIn, or an ATS (which includes 90%+ of large Indian companies), you need an ATS-optimised resume, not a biodata.',
+    a: 'No — not for most jobs in India. Simple biodata formats lack ATS compatibility (no keyword optimisation), do not showcase your professional achievements, and will be automatically rejected by most corporate ATS systems. For any modern employer using Naukri, LinkedIn, or an ATS (which includes most large Indian companies), you need an ATS-optimised resume, not a biodata.',
   },
   {
     q: 'What personal information should NOT be on an Indian resume in 2026?',

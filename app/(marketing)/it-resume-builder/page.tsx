@@ -183,8 +183,6 @@ export default function ITResumeBuilderPage(): JSX.Element {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
             { stat: '5M+', label: 'IT professionals employed in India' },
-            { stat: '78%', label: 'of IT JDs in India use ATS pre-screening' },
-            { stat: '40%', label: 'average ATS score improvement with CV Prime' },
             { stat: '8', label: 'IT-optimised resume templates to choose from' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">

@@ -194,8 +194,6 @@ export default function ResumBuilderIndiaPage(): JSX.Element {
           <div className="grid gap-6 md:grid-cols-3">
             {[
               { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
-              { stat: '250+', label: 'average applications per corporate role at Indian companies', source: 'Naukri data, 2025' },
-              { stat: '8M+', label: 'engineers graduating in India annually — the competition is real', source: 'AICTE, 2025' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
                 <p className="mb-1 text-4xl font-bold text-orange-500">{item.stat}</p>

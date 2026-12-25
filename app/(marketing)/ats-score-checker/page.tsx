@@ -65,7 +65,7 @@ const fixes = [
 const faqs = [
   {
     q: 'What is an ATS score?',
-    a: 'An ATS score is a 0–100 measure of how well your resume matches a specific job description in the eyes of an Applicant Tracking System — the software 90%+ of large Indian companies use to pre-screen applications. The score combines keyword coverage (how many of the JD\'s required skills appear in your resume), section completeness, and format compliance. A higher score means you are more likely to clear the automated filter and reach a human recruiter.',
+    a: 'An ATS score is a 0–100 measure of how well your resume matches a specific job description in the eyes of an Applicant Tracking System — the software most large Indian companies use to pre-screen applications. The score combines keyword coverage (how many of the JD\'s required skills appear in your resume), section completeness, and format compliance. A higher score means you are more likely to clear the automated filter and reach a human recruiter.',
   },
   {
     q: 'How do I check my resume\'s ATS score for free?',
@@ -144,7 +144,6 @@ export default function ATSScoreCheckerPage(): JSX.Element {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
-            { stat: '90%+', label: 'of large Indian companies screen with an ATS' },
             { stat: '0–100', label: 'instant score with keyword, format, and section breakdown' },
             { stat: '70+', label: 'the threshold most Indian employers set for human review' },
           ].map((item) => (

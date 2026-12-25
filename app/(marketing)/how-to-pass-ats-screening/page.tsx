@@ -75,7 +75,7 @@ const faqs = [
   },
   {
     q: 'Do ATS systems really reject most resumes?',
-    a: 'Yes. 97.8% of Fortune 500 companies use an ATS (Jobscan, 2025), as do most large employers in India. The ATS rarely auto-deletes a resume, but recruiters search and rank applicants inside it by keyword, so a resume that is missing the job description\'s terms or that parses badly is effectively invisible. With the average corporate role in India receiving 250+ applications, recruiters rely on the ATS to rank and shortlist, which is why getting past it is the single biggest hurdle for qualified candidates.',
+    a: 'Yes. 97.8% of Fortune 500 companies use an ATS (Jobscan, 2025), as do most large employers in India. The ATS rarely auto-deletes a resume, but recruiters search and rank applicants inside it by keyword, so a resume that is missing the job description\'s terms or that parses badly is effectively invisible. When a role attracts many applications, recruiters rely on the ATS to rank and shortlist, which is why getting past it is the single biggest hurdle for qualified candidates.',
   },
   {
     q: 'Does keyword stuffing help me pass the ATS?',
@@ -153,8 +153,6 @@ export default function HowToPassATSPage(): JSX.Element {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
-            { stat: '90%+', label: 'of large Indian companies screen with an ATS' },
-            { stat: '250+', label: 'applications the average Indian corporate role receives' },
             { stat: '80+', label: 'ATS score to aim for before you apply' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">

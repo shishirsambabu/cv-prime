@@ -225,7 +225,6 @@ export default function SoftwareEngineerResumePage(): JSX.Element {
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '500+', label: 'applications per software engineer role at top companies' },
             { stat: '7.4 sec', label: 'time recruiters spend on initial SWE resume scan (TheLadders, 2018)' },
-            { stat: '40%', label: 'improvement in interview rate after ATS keyword optimisation' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

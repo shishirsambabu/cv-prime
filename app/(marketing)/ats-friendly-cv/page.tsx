@@ -52,7 +52,7 @@ const atsGreenFlags = [
 const faqs = [
   {
     q: 'What is an ATS and why does it matter?',
-    a: 'ATS stands for Applicant Tracking System — software used by recruiters to automatically screen CVs before a human sees them. Over 90% of large Indian companies and MNCs use ATS. If your CV fails the automated scan, it never reaches the recruiter\'s desk.',
+    a: 'ATS stands for Applicant Tracking System — software used by recruiters to automatically screen CVs before a human sees them. Most large Indian companies and MNCs use an ATS. If your CV fails the automated scan, it never reaches the recruiter\'s desk.',
   },
   {
     q: 'How does CV Prime make my CV ATS-friendly?',
@@ -87,7 +87,7 @@ export default function ATSFriendlyCVPage(): JSX.Element {
             Build an ATS-friendly CV that actually gets read by humans
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            90% of large companies use ATS software to filter CVs before a recruiter sees them. CV Prime builds ATS-safe CVs and scores your keyword match so you pass the filter every time.
+            Most large companies use ATS software to filter CVs before a recruiter sees them. CV Prime builds ATS-safe CVs and scores your keyword match so you pass the filter every time.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link

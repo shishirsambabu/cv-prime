@@ -274,8 +274,6 @@ export default function HowToWriteACVPage(): JSX.Element {
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '7.4 sec', label: 'average time a recruiter spends on initial CV review after ATS pass (TheLadders, 2018)' },
-            { stat: '55%', label: 'of ATS rejections are due to missing keywords — not lack of qualification' },
-            { stat: '40%', label: 'average ATS score improvement after keyword optimisation with CV Prime' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

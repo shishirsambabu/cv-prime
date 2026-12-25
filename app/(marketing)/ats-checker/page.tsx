@@ -125,8 +125,6 @@ export default function ATSCheckerPage(): JSX.Element {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-8 text-center">
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
-            { stat: '40%', label: 'average improvement in ATS score after CV Prime tailoring' },
-            { stat: '90%+', label: 'of MNCs in India use ATS to screen applicants' },
             { stat: '5 min', label: 'to go from score to a fully fixed CV with AI' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">

@@ -63,7 +63,7 @@ const sections: Array<{ heading: string; terms: GlossaryTerm[] }> = [
     terms: [
       {
         term: 'ATS (Applicant Tracking System)',
-        definition: 'Software used by employers to receive, parse, rank, and filter job applications before a human recruiter reviews them. ATS systems extract structured data from resumes — name, work history, education, skills — and compare candidates against the job requirements. Approximately 98% of Fortune 500 companies and 90%+ of large Indian companies use an ATS. The two most widely used ATS platforms globally are Workday and Greenhouse; in India, Naukri-integrated and Oracle HCM systems are also common.',
+        definition: 'Software used by employers to receive, parse, rank, and filter job applications before a human recruiter reviews them. ATS systems extract structured data from resumes — name, work history, education, skills — and compare candidates against the job requirements. 97.8% of Fortune 500 companies (Jobscan, 2025) and most large Indian companies use an ATS. The two most widely used ATS platforms globally are Workday and Greenhouse; in India, Naukri-integrated and Oracle HCM systems are also common.',
         importance: 'critical',
         relatedTerms: ['Keyword matching', 'ATS score', 'Resume parser'],
       },
@@ -166,7 +166,7 @@ const sections: Array<{ heading: string; terms: GlossaryTerm[] }> = [
       },
       {
         term: 'Quantification',
-        definition: 'The practice of adding numbers, percentages, and scales to resume bullets to demonstrate the magnitude of your contributions. Quantified bullets are 3x more impactful than duty descriptions, according to employer research. Every resume bullet should answer: how much? how many? how fast? at what scale? Common quantifiers: revenue generated (₹ or $), percentage improvement, team size managed, user count, time saved, and conversion rate.',
+        definition: 'The practice of adding numbers, percentages, and scales to resume bullets to demonstrate the magnitude of your contributions. Quantified bullets are more convincing than duty descriptions. Every resume bullet should answer: how much? how many? how fast? at what scale? Common quantifiers: revenue generated (₹ or $), percentage improvement, team size managed, user count, time saved, and conversion rate.',
         importance: 'critical',
         relatedTerms: ['Achievement bullet', 'STAR method', 'Resume bullet points'],
       },

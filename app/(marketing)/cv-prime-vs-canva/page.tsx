@@ -102,7 +102,7 @@ const features = [
 const faqs = [
   {
     q: 'Does Canva resume pass ATS?',
-    a: "Most Canva resumes don't pass ATS because they use columns, text boxes, and graphic elements that ATS parsers cannot read. Studies show 38% of visually designed resumes — like those made in Canva — fail ATS parsing entirely. If you're applying to companies that use ATS screening (90%+ of large Indian corporates), a Canva resume puts you at a significant disadvantage before a human ever sees your application.",
+    a: "Most Canva resumes don't pass ATS because they use columns, text boxes, and graphic elements that ATS parsers cannot read. Visually designed layouts can be parsed out of order or with sections missing. If you're applying to companies that use ATS screening (most large Indian corporates), a Canva resume puts you at a significant disadvantage before a human ever sees your application.",
   },
   {
     q: 'Is Canva good for resumes in India?',
@@ -323,7 +323,7 @@ export default function CvPrimeVsCanvaPage(): JSX.Element {
           <div className="mt-8 rounded-2xl border border-amber-400/20 bg-amber-500/10 p-6">
             <p className="font-display font-bold text-white">Our verdict</p>
             <p className="mt-2 text-sm leading-7 text-slate-300">
-              Use CV Prime if you&apos;re applying to companies that use ATS — which includes 90%+ of large Indian employers. Use Canva only for creative and design roles where visual portfolio presentation matters more than ATS pass rate. When in doubt, choose ATS safety first: a beautiful resume that gets filtered out never reaches a human.
+              Use CV Prime if you&apos;re applying to companies that use ATS — which includes most large Indian employers. Use Canva only for creative and design roles where visual portfolio presentation matters more than ATS pass rate. When in doubt, choose ATS safety first: a beautiful resume that gets filtered out never reaches a human.
             </p>
           </div>
         </div>

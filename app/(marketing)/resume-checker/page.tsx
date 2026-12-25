@@ -193,9 +193,7 @@ export default function ResumeCheckerPage(): JSX.Element {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
-            { stat: '55%', label: 'of ATS rejections are due to missing keywords, not missing qualifications' },
             { stat: '60 sec', label: 'to get your full resume check and fix plan' },
-            { stat: '40%', label: 'average improvement in ATS score after CV Prime tailoring' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-cyan-600">{item.stat}</p>

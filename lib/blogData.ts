@@ -100,7 +100,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Does every Indian company use ATS?',
-        a: "90%+ of large Indian companies — IT majors like TCS, Infosys, Wipro, Accenture India, and all major MNCs — use ATS screening. Smaller startups (under 50 employees) and early-stage companies may use manual screening via email, in which case ATS optimisation matters less. For any company with a formal application portal, assume ATS is in use.",
+        a: "Most large Indian companies — IT majors like TCS, Infosys, Wipro, Accenture India, and all major MNCs — use ATS screening. Smaller startups (under 50 employees) and early-stage companies may use manual screening via email, in which case ATS optimisation matters less. For any company with a formal application portal, assume ATS is in use.",
       },
       {
         q: 'Can I use a Canva resume template in India?',
@@ -487,7 +487,7 @@ export const blogPosts: BlogPost[] = [
     lastUpdated: '2026-06-19',
     metaTitle: 'LinkedIn Profile India 2026: How to Make Recruiters Come to You',
     metaDescription:
-      'How to optimise your LinkedIn profile for Indian recruiters in 2026. Headline, About section, Experience, and Open to Work settings that increase recruiter contact by 40%.',
+      'How to optimise your LinkedIn profile for Indian recruiters in 2026. Headline, About section, Experience, and Open to Work settings that help recruiters find and contact you.',
     keywords: [
       'linkedin profile india 2026',
       'linkedin optimization india',
@@ -498,11 +498,11 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: 'LinkedIn Profile Guide India 2026: Make Recruiters Come to You',
     heroSubheading:
-      'An optimised LinkedIn profile gets 3x more recruiter views than an average one. Here\'s exactly what to fill, what to say, and how to set up the Open to Work feature correctly.',
+      'An optimised LinkedIn profile is easier for recruiters to find than an average one. Here\'s exactly what to fill, what to say, and how to set up the Open to Work feature correctly.',
     sections: [
       {
         heading: 'Why LinkedIn Matters More Than Ever for Indian Job Seekers',
-        body: "LinkedIn's role in Indian hiring has grown dramatically over the past three years. In 2026, LinkedIn is no longer just a supplementary platform — it is often the primary sourcing tool for Indian recruiters filling mid to senior level roles, and increasingly for fresher hiring at tech companies and startups. According to LinkedIn India Talent Insights (2024), Indian recruiters send 2.5x more InMails than recruiters in any other Asian market. 90%+ of corporate recruiters at large Indian companies — including all major IT firms, MNCs, BFSI companies, and tech startups — actively use LinkedIn Recruiter to source candidates. The platform's algorithm surfaces candidates based on profile completeness, keyword density, endorsements, and activity. An unoptimised profile is effectively invisible. Naukri.com remains important for volume applications in India, particularly for manufacturing, non-tech, and mid-market roles. But for tech, fintech, e-commerce, consulting, and all MNC roles, LinkedIn is where recruiters look first. The two platforms serve different purposes: Naukri for active job applications, LinkedIn for passive discovery. This guide focuses on optimising for LinkedIn's passive discovery — making recruiters come to you.",
+        body: "LinkedIn's role in Indian hiring has grown dramatically over the past three years. In 2026, LinkedIn is no longer just a supplementary platform — it is often the primary sourcing tool for Indian recruiters filling mid to senior level roles, and increasingly for fresher hiring at tech companies and startups. Most corporate recruiters at large Indian companies — including all major IT firms, MNCs, BFSI companies, and tech startups — actively use LinkedIn Recruiter to source candidates. The platform's algorithm surfaces candidates based on profile completeness, keyword density, endorsements, and activity. An unoptimised profile is effectively invisible. Naukri.com remains important for volume applications in India, particularly for manufacturing, non-tech, and mid-market roles. But for tech, fintech, e-commerce, consulting, and all MNC roles, LinkedIn is where recruiters look first. The two platforms serve different purposes: Naukri for active job applications, LinkedIn for passive discovery. This guide focuses on optimising for LinkedIn's passive discovery — making recruiters come to you.",
         tip: "Check your LinkedIn SSI (Social Selling Index) score at linkedin.com/sales/ssi — it gives you a 0–100 score across profile completeness, network, content, and relationships. Scores above 70 correlate with significantly higher recruiter contact rates.",
       },
       {
@@ -577,7 +577,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Should I post content on LinkedIn to get job offers in India?',
-        a: "Posting content is not required to receive recruiter interest, but it dramatically amplifies visibility. A single well-received post (a project walkthrough, a career lesson, a technical insight) can generate 10x your normal profile views for 2–3 days. Indian professionals who post consistently receive 3–5x more recruiter InMails than those who are passive. If writing content feels forced, start with commenting on others' posts — it is indexed by the algorithm and builds visibility with less effort.",
+        a: "Posting content is not required to receive recruiter interest, but it dramatically amplifies visibility. A single well-received post (a project walkthrough, a career lesson, a technical insight) can generate 10x your normal profile views for 2–3 days. Professionals who post consistently tend to be more visible to recruiters than those who are passive. If writing content feels forced, start with commenting on others' posts — it is indexed by the algorithm and builds visibility with less effort.",
       },
       {
         q: 'Does having LinkedIn Premium help you get more recruiter contact in India?',
@@ -972,7 +972,7 @@ export const blogPosts: BlogPost[] = [
           'AI CV tailoring: Upload your existing resume (PDF or DOCX) + paste a JD. AI rewrites your experience section using exact keywords from the JD. Does not fabricate facts — only uses information you provided.',
           'Templates: 8 ATS-safe templates (Modern, Classic, Minimal, Executive, Creative, Technical, Academic, Premium). All pass ATS parsers — no tables, text boxes, or graphics that break parsing.',
           'Pricing: Free plan includes 3 PDF exports, full ATS scoring, AI rewrites, and all templates. Pro plan at ₹249/month (INR, UPI accepted). Cheapest paid plan of any tool in this list.',
-          'Best for: Freshers, engineers, business professionals, and anyone applying to companies that use ATS screening (which is 90%+ of large Indian companies).',
+          'Best for: Freshers, engineers, business professionals, and anyone applying to companies that use ATS screening (which is most large Indian companies).',
         ],
       },
       {
@@ -1048,7 +1048,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Do AI resume builders actually improve interview callback rates?',
-        a: "Yes, significantly, but only when the AI is actually improving ATS keyword match — not just generating generic text. Research shows that tailored resumes (those with job-description-matched keywords) receive 2–4x higher callback rates than generic resumes. CV Prime's internal data shows an average 40% improvement in ATS score after AI tailoring, which correlates with meaningfully higher callback rates.",
+        a: "Yes, significantly, but only when the AI is actually improving ATS keyword match — not just generating generic text. A tailored resume (one that matches the job description's keywords) is easier for recruiters to find and assess than a generic one, though no tool can guarantee callbacks.",
       },
       {
         q: 'Can I use an AI resume builder for Naukri.com?',
@@ -1470,7 +1470,7 @@ export const blogPosts: BlogPost[] = [
         body: "In India, employee referrals significantly improve interview callback rates at product companies. A referred candidate at Flipkart, Swiggy, or CRED goes into a different screening pool than a cold application. Building a network before you need it is the highest-leverage long-term strategy.",
         items: [
           'Optimise your LinkedIn profile: Professional headshot (not your college photo), headline that targets your next role ("Backend Engineer | Python, Go, Distributed Systems | Seeking SDE-2 role at product companies"), detailed skills section, and featured section with your best project or GitHub. Your LinkedIn profile is the recruiter\'s first impression if they find you through search.',
-          'Connect strategically: Connect with engineers and PMs at your target companies. Do not send connection requests with no note — they get ignored. A personalised note ("I saw your talk on Swiggy\'s ML infra at PyCon — I am exploring backend roles and would love to connect") gets accepted 3–5x more often.',
+          'Connect strategically: Connect with engineers and PMs at your target companies. Do not send connection requests with no note — they get ignored. A personalised note ("I saw your talk on Swiggy\'s ML infra at PyCon — I am exploring backend roles and would love to connect") is far more likely to be accepted.',
           'Post once a week: Share one technical insight, project update, or career lesson per week. Content that performs well for Indian tech professionals: problem-solution posts from your work ("I reduced our database query time from 3s to 80ms — here is how"), open-source contributions, and honest career stories. Consistent posting builds visibility with recruiters who source passively.',
           'DM for referrals: Once you have a connection at a target company, ask for a 15-minute coffee chat to learn about the team — not a referral. Ask about their experience, what they look for in candidates, and what problems the team is solving. After the conversation, if there is mutual interest, the referral request is natural and the person is more likely to advocate for you.',
           'Alumni networks: IIT, NIT, and IIM alumni are extremely helpful in India. Alumni are far more likely to refer someone from their college network. Use your college alumni group on LinkedIn or WhatsApp proactively.',
@@ -1898,7 +1898,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           'Apply within the first 48 hours of a job posting. Recruiters review applications roughly chronologically — early applicants get more attention. On Naukri, you can sort jobs by date posted — filter to last 24 hours or 48 hours and apply immediately to relevant roles.',
           'Write a specific cover note (not the generic default). When applying on Naukri, you have the option to add a cover note. Most candidates skip this or use the default "I am interested in this role." A 3-sentence custom note ("I noticed your JD mentions X — I have done X at [Company] with Y result. I believe my [specific skill] is directly relevant to [specific problem in JD]. I look forward to discussing this further.") significantly improves response rates for selective applications.',
-          'Do not apply to 200 jobs per day. Naukri may flag mass-applying behaviour. More importantly, quality applications to matched roles outperform spray-and-pray applications by 3–5x in response rate. Set a target of 10–20 well-matched applications per day.',
+          'Do not apply to 200 jobs per day. Naukri may flag mass-applying behaviour. More importantly, quality applications to matched roles outperform spray-and-pray applications. Set a target of 10–20 well-matched applications per day.',
           "Verify the recruiter's activity on the listing. Naukri shows when a job was last viewed by the recruiter. If the listing was last viewed 6 weeks ago, the role may be filled or paused — deprioritise it in favour of actively managed listings.",
           "Check the 'Resume Match' score Naukri shows when you apply. This score reflects how well your profile matches the JD. If it is below 60%, consider revising your profile before applying — or use CV Prime to tailor your resume to this specific JD first.",
         ],
@@ -2125,7 +2125,7 @@ export const blogPosts: BlogPost[] = [
         body: "Building a great engineering resume is step one. Getting it in front of the right people is step two. Here are the most effective application channels for engineering roles in India in 2026.",
         items: [
           "Campus drives (freshers): For BTech/BE freshers, campus placement drives at your college are the primary hiring channel for IT services companies (TCS, Infosys, Wipro). Supplement campus drives with off-campus applications on Naukri, LinkedIn, company career pages, and HireVue-based applications.",
-          "LinkedIn (all levels): For all experienced engineering roles, LinkedIn is the primary sourcing tool. An optimised LinkedIn profile with the correct headline and skills gets 3–5x more recruiter InMails than an unoptimised one. See cv-prime.in/blog/how-to-crack-linkedin-india-2026.",
+          "LinkedIn (all levels): For all experienced engineering roles, LinkedIn is the primary sourcing tool. An optimised LinkedIn profile with the correct headline and skills is far easier for recruiters to find than an unoptimised one. See cv-prime.in/blog/how-to-crack-linkedin-india-2026.",
           "Naukri.com: Still the dominant job portal for engineering roles in non-tech sectors (manufacturing, infrastructure, pharma, oil & gas, BFSI). Keep your Naukri profile updated with a fresh resume every 2 weeks.",
           "Direct company applications: For product companies (Flipkart, Amazon, Google, Microsoft, Swiggy, Razorpay), apply directly through their career portals. These companies source significantly from direct applications and LinkedIn referrals — not Naukri.",
           "Referrals: At large IT companies and MNCs in India, employee referrals have 2–3x higher interview conversion rates than cold applications. Connect with alumni from your college at target companies and request referrals — most companies have internal referral programmes with ₹10,000–50,000 bonuses for the referring employee, which motivates active referral support.",
@@ -3817,11 +3817,10 @@ export const blogPosts: BlogPost[] = [
         heading: 'Why Resume Tailoring Matters (The Data)',
         body: 'A generic resume sent to 50 companies outperforms a tailored resume sent to 10 companies in almost no scenario. The data consistently shows that tailoring — even basic tailoring — dramatically improves both ATS pass rates and recruiter response rates.',
         items: [
-          '68% of Indian job seekers send the same resume to every role — making tailoring an immediate competitive advantage.',
-          'Tailored resumes receive 40% more callbacks than generic resumes submitted to the same roles (CV Prime internal data, 2026).',
-          'ATS keyword match rate jumps from an average of 38% (generic resume) to 71% (tailored resume) when targeted against the specific JD.',
+          'Many applicants send the same resume to every role, so tailoring is a practical way to stand out.',
+          'A tailored resume uses the wording of the job description, so recruiters searching by skill or title are more likely to find it.',
+          'Compare your resume with the specific job description to see which required keywords are missing.',
           'Recruiters spend 6–8 seconds on an initial resume scan. A tailored summary and relevant skills headline instantly signal fit — generic resumes fail this scan.',
-          'CV Prime users who tailor their resume using AI see their ATS scores improve from an average of 44 to 78 in a single tailoring session.',
         ],
         tip: 'Tailoring takes 15–25 minutes per application. For roles you care about, this is always worth the investment. Use AI tools to cut this to 5 minutes.',
       },
@@ -4101,7 +4100,7 @@ export const blogPosts: BlogPost[] = [
           'Stage 4 — Filtering & Ranking: Resumes below a threshold score are filtered out automatically. The remaining resumes are ranked by score. In high-volume postings, only the top 10–20% advance to recruiter review.',
           'Stage 5 — Recruiter Review: A human recruiter reviews the shortlisted resumes in the ATS interface. They see your parsed profile alongside the original document and can move candidates through pipeline stages.',
         ],
-        tip: 'The most critical stage is Stage 3 — keyword matching. 90% of ATS rejections happen because critical job description keywords are absent from the resume, not because the candidate is unqualified.',
+        tip: 'The most critical stage is Stage 3 — keyword matching. A qualified candidate can be missed when critical job description keywords are absent from the resume.',
       },
       {
         heading: 'Why ATS Rejects Resumes: The 5 Main Causes',
@@ -4123,7 +4122,7 @@ export const blogPosts: BlogPost[] = [
           '98% of Fortune 500 companies and the vast majority of large Indian enterprises use ATS software for hiring.',
           'The average corporate job opening in India receives 250–500 applications through online portals — most processed by ATS.',
           'Only 2% of applicants who apply online receive an interview invitation — ATS filtering is the primary bottleneck.',
-          'A 40% improvement in callback rate has been observed when resumes are ATS-optimised with targeted keyword matching (CV Prime internal data, 2026).',
+          'Matching your keywords to the job description helps your resume surface when recruiters search their ATS.',
           'ATS software market size globally is projected to reach $3.2 billion by 2026, reflecting how embedded it is in hiring infrastructure.',
         ],
         tip: 'These statistics explain why two candidates with identical qualifications can have dramatically different application outcomes — one with an ATS-optimised resume, one without.',

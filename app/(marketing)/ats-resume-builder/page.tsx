@@ -194,8 +194,6 @@ export default function ATSResumeBuilderPage(): JSX.Element {
           <div className="grid gap-6 text-center sm:grid-cols-3">
             {[
               { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', sub: 'Jobscan Fortune 500 audit, 2025' },
-              { stat: '55%', label: 'of ATS rejections are due to missing keywords', sub: 'Jobscan, 2023' },
-              { stat: '40%', label: 'interview rate improvement after ATS optimisation', sub: 'Jobscan internal, 2024' },
             ].map((item) => (
               <div key={item.stat} className="px-4">
                 <p className="font-display text-4xl font-bold text-cyan-600">{item.stat}</p>

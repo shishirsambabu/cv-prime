@@ -309,14 +309,14 @@ const tools = [
       'Good design flexibility',
     ],
     cons: [
-      '38% of visually designed Canva resumes fail ATS parsing entirely — due to columns, text boxes, and graphics',
+      'Visually designed Canva resumes can fail ATS parsing due to columns, text boxes, and graphics',
       'No ATS scoring or keyword analysis',
       'No AI tailoring',
       'ATS-unsafe by default — multi-column layouts break most resume parsers',
       'Not built for job applications — it is a design tool',
     ],
     verdict:
-      'Canva resumes look great but frequently fail ATS. Research shows 38% of visually designed resumes fail ATS parsing. For any company that uses ATS (90%+ of large Indian companies), a Canva resume is a liability. Use CV Prime for ATS-safe templates with real scoring.',
+      'Canva resumes look great but frequently fail ATS. Columns, text boxes and graphics can scramble parsed text. For any company that uses ATS (most large Indian companies), a Canva resume is a liability. Use CV Prime for ATS-safe templates with real scoring.',
   },
 ];
 
@@ -346,7 +346,7 @@ const faqItems = [
   },
   {
     q: 'Is Canva good for making a resume in India?',
-    a: 'No — not for ATS-heavy markets like India. Research shows 38% of visually designed resumes (including Canva templates with columns, icons, and graphics) fail ATS parsing entirely. 90%+ of large Indian companies use ATS. While Canva creates attractive-looking resumes, they frequently fail to be parsed correctly by automated screening systems. Use an ATS-safe template from CV Prime instead.',
+    a: 'No — not for ATS-heavy markets like India. Visually designed resumes (including Canva templates with columns, icons, and graphics) are often parsed incorrectly. Most large Indian companies use ATS. While Canva creates attractive-looking resumes, they frequently fail to be parsed correctly by automated screening systems. Use an ATS-safe template from CV Prime instead.',
   },
   {
     q: 'What is the best AI resume builder for freshers in India?',
@@ -358,7 +358,7 @@ const faqItems = [
   },
   {
     q: 'Do Indian companies use ATS to screen resumes?',
-    a: 'Yes. Over 90% of large companies in India — including TCS, Infosys, Wipro, HCL, Amazon India, Flipkart, Zomato, HDFC Bank, Accenture India, and Deloitte India — use ATS to pre-screen resumes. This means resumes that are not keyword-optimised and ATS-formatted are rejected automatically before a recruiter ever reads them. ATS scoring is not optional for competitive roles in India.',
+    a: 'Yes. Large companies in India — including TCS, Infosys, Wipro, HCL, Amazon India, Flipkart, Zomato, HDFC Bank, Accenture India, and Deloitte India — use ATS to pre-screen resumes. This means resumes that are not keyword-optimised and ATS-formatted are rejected automatically before a recruiter ever reads them. ATS scoring is not optional for competitive roles in India.',
   },
   {
     q: 'Which is better for India: CV Prime or Zety?',
@@ -464,9 +464,7 @@ export default function BestResumeBuilderIndiaPage(): JSX.Element {
           <h2 className="font-display text-xl font-bold text-slate-900">Why choosing the right resume builder matters for India</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {[
-              { stat: '90%+', label: 'of large Indian companies use ATS to screen resumes — including TCS, Infosys, Amazon, Flipkart, and HDFC Bank' },
               { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
-              { stat: '55%', label: 'of ATS rejections are caused by missing keywords — not lack of qualifications' },
             ].map((item) => (
               <div key={item.label} className="rounded-xl bg-white p-5 shadow-sm">
                 <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
