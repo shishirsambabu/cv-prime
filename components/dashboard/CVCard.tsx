@@ -137,7 +137,7 @@ function scoreClassName(score: number | null): string {
 
 function UpgradeGate({ onClose }: { onClose: () => void }): JSX.Element {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm">
       <div className="relative w-full max-w-xl rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8">
         <button
           type="button"
