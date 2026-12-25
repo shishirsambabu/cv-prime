@@ -1,3 +1,4 @@
+import { createDefaultCVData } from '@/lib/cv';
 import { getKnownVersion, saveCv, setKnownVersion } from '@/lib/saveCv';
 
 // Regression coverage: autosave and export-triggered saves used to fire raw,
@@ -122,5 +123,76 @@ describe('saveCv', () => {
     expect(sent[0]?.baseVersion).toBe('base');
     expect(sent[1]).not.toHaveProperty('baseVersion');
     expect(getKnownVersion('cv-c')).toBe('mine');
+  });
+
+  // Regression: a save that reached the database but whose response was lost
+  // (flaky mobile network, 504) made the retry look like a conflict with
+  // "another tab", which stopped autosave until the user picked a version.
+  describe('after a save whose response was lost', () => {
+    function named(name: string) {
+      const data = createDefaultCVData();
+      data.personal.name = name;
+      return data;
+    }
+
+    // Applies PATCHes like the real route; `loseNext` drops one response.
+    function fakeServer(cvId: string) {
+      const row = { data: named('original') as unknown, template_id: 'classic', version: 1 };
+      const state = { row, loseNext: null as null | 'network' | 504, gets: 0 };
+      setKnownVersion(cvId, 'v1');
+      global.fetch = jest.fn(async (_url, init) => {
+        if (init?.method !== 'PATCH') {
+          state.gets += 1;
+          return jsonResponse({ cv: { ...row }, version: `v${row.version}` }, 200);
+        }
+        const body = JSON.parse(String(init.body)) as Record<string, unknown>;
+        if (body.baseVersion && body.baseVersion !== `v${row.version}`) {
+          return jsonResponse({ error: 'CONFLICT' }, 409);
+        }
+        row.data = body.data;
+        row.template_id = String(body.templateId);
+        row.version += 1;
+        const lose = state.loseNext;
+        state.loseNext = null;
+        if (lose === 'network') throw new TypeError('Failed to fetch');
+        if (lose === 504) return jsonResponse({}, 504);
+        return jsonResponse({ ok: true, version: `v${row.version}` }, 200);
+      }) as unknown as typeof fetch;
+      return state;
+    }
+
+    it.each(['network', 504] as const)('recognises its own save and goes through (%s)', async (kind) => {
+      const cvId = `cv-lost-${kind}`;
+      const server = fakeServer(cvId);
+      server.loseNext = kind;
+      await saveCv(cvId, { data: named('first'), templateId: 'classic' }).catch(() => undefined);
+
+      const retry = await saveCv(cvId, { data: named('second'), templateId: 'classic' });
+
+      expect(retry.status).toBe(200);
+      expect(server.row.data).toEqual(named('second'));
+      expect(getKnownVersion(cvId)).toBe('v3');
+    });
+
+    it('still refuses when another tab changed the CV after the lost save', async () => {
+      const server = fakeServer('cv-lost-other');
+      server.loseNext = 'network';
+      await saveCv('cv-lost-other', { data: named('first'), templateId: 'classic' }).catch(() => undefined);
+      server.row.data = named('from another tab');
+      server.row.version += 1;
+
+      const retry = await saveCv('cv-lost-other', { data: named('second'), templateId: 'classic' });
+
+      expect(retry.status).toBe(409);
+      expect(server.row.data).toEqual(named('from another tab'));
+    });
+
+    it('does not re-check an ordinary conflict', async () => {
+      const server = fakeServer('cv-plain-conflict');
+      server.row.version += 1;
+      const refused = await saveCv('cv-plain-conflict', { data: named('mine'), templateId: 'classic' });
+      expect(refused.status).toBe(409);
+      expect(server.gets).toBe(0);
+    });
   });
 });

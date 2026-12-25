@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { canonicalJson } from '@/lib/canonicalJson';
 
 /**
  * A fingerprint of the parts of a CV row the editor writes (`data` and
@@ -25,23 +26,4 @@ export function computeCvVersion(data: unknown, templateId: unknown): string {
     .update(canonicalJson({ data: data ?? null, templateId: templateId ?? null }))
     .digest('hex')
     .slice(0, 32);
-}
-
-function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== 'object') {
-    // undefined (and functions/symbols) inside arrays become null, as in JSON.
-    const encoded = JSON.stringify(value);
-    return encoded === undefined ? 'null' : encoded;
-  }
-
-  if (Array.isArray(value)) {
-    return `[${value.map((item) => canonicalJson(item)).join(',')}]`;
-  }
-
-  const record = value as Record<string, unknown>;
-  const entries = Object.keys(record)
-    .filter((key) => record[key] !== undefined)
-    .sort()
-    .map((key) => `${JSON.stringify(key)}:${canonicalJson(record[key])}`);
-  return `{${entries.join(',')}}`;
 }
