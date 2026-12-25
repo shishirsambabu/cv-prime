@@ -124,7 +124,7 @@ export default function ATSCheckerPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-8">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-8 text-center">
           {[
-            { stat: '75%', label: 'of CVs are rejected by ATS before a human sees them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '40%', label: 'average improvement in ATS score after CV Prime tailoring' },
             { stat: '90%+', label: 'of MNCs in India use ATS to screen applicants' },
             { stat: '5 min', label: 'to go from score to a fully fixed CV with AI' },
@@ -270,7 +270,7 @@ export default function ATSCheckerPage(): JSX.Element {
         </div>
       </section>
 
-      <StickyCTA label="Check my ATS score free" message="75% of CVs are rejected by ATS — check yours in 60 seconds" />
+      <StickyCTA label="Check my ATS score free" message="Recruiters search the ATS by keyword — check your CV matches in 60 seconds" />
 
       <script
         type="application/ld+json"

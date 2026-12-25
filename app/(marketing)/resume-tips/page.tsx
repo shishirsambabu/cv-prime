@@ -156,6 +156,24 @@ const subTopics = [
     desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
     keywords: 'Job switch guide',
   },
+  {
+    href: '/relieving-letter-format',
+    title: 'Relieving & experience letter format (7 samples)',
+    desc: 'Relieving letter, experience certificate and HR request emails — plus what to do if the letter is delayed.',
+    keywords: 'Job switch guide',
+  },
+  {
+    href: '/thank-you-email-after-interview',
+    title: 'Thank you email after interview (9 samples)',
+    desc: 'Thank-you emails for HR, technical and final rounds, plus follow-ups when you hear nothing back.',
+    keywords: 'Interview follow-up',
+  },
+  {
+    href: '/job-application-email',
+    title: 'Job application email format (8 samples)',
+    desc: 'Subject lines and copy-ready emails for sending your resume to HR, recruiters and referrals.',
+    keywords: 'Applying by email',
+  },
 ];
 
 const quickTips = [
@@ -267,8 +285,8 @@ export default function ResumeTipsHubPage(): JSX.Element {
           <h2 className="font-display text-2xl font-bold">Why resume quality matters so much in India</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { stat: '75%', label: 'of resumes are rejected by ATS before a human reads them' },
-              { stat: '6 sec', label: 'is all recruiters spend on an initial resume scan' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+              { stat: '7.4 sec', label: 'is all recruiters spend on an initial resume scan (TheLadders, 2018)' },
               { stat: '40%', label: 'higher callback rate after ATS keyword optimisation' },
               { stat: '68%', label: 'of Indian job seekers send the same resume to every role — the #1 callback killer' },
             ].map((item) => (

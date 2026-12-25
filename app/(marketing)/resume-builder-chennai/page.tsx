@@ -172,7 +172,7 @@ export default function ResumeBuilderChennaiPage(): JSX.Element {
             { stat: '300+', label: 'IT companies on OMR alone' },
             { stat: '#3', label: 'largest automotive manufacturing hub in India' },
             { stat: '₹6L+', label: 'average IT services salary in Chennai' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

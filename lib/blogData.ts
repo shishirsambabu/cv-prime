@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: '15 ATS Resume Mistakes Getting You Rejected in India (2026)',
     heroSubheading:
-      '75% of resumes never reach a human recruiter. Here are the 15 mistakes that cause ATS rejections — and exactly how to fix them.',
+      'Most rejected resumes were never seen because they parsed badly or missed the job\'s keywords. Here are the 15 mistakes that cause ATS rejections — and exactly how to fix them.',
     sections: [
       {
         heading: 'Formatting Mistakes That Break ATS Parsers',
@@ -1444,7 +1444,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Building the Resume That Gets Through ATS',
-        body: "75% of tech resumes never reach a human recruiter at Indian companies that use ATS. Getting past ATS is step zero — before any other part of your job search strategy matters.",
+        body: "Indian tech employers screen through an ATS, and recruiters search it by keyword — a resume that misses the JD's terms never surfaces. Getting past ATS is step zero — before any other part of your job search strategy matters.",
         items: [
           'Format: Single-column, plain text, no tables or text boxes. Use standard section headings: Work Experience, Education, Skills, Projects. Export as PDF (text-based, not scanned image). For freshers applying to IT services companies, .docx is sometimes preferred — check the specific company\'s application instructions.',
           'Skills section: List all technical skills explicitly — languages (Python, Java, C++), frameworks (React, Spring Boot), databases (MySQL, MongoDB), tools (Git, Docker, JIRA), cloud (AWS, GCP). This is the ATS keyword extraction zone.',
@@ -3696,7 +3696,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Why You Need an ATS Checklist',
         body: 'Most resume mistakes are invisible to the person who wrote the resume. You know what you meant to say — so formatting that breaks ATS parsing or keywords you think you included but missed will not be obvious without a systematic check. This checklist is the equivalent of a pre-flight check: it catches the mistakes that cause silent rejections before you submit, when it is too late to fix them.',
         items: [
-          '75% of resumes are rejected by ATS before a human reads them — most of these rejections are preventable.',
+          'Most ATS "rejections" are really resumes that never surfaced in a recruiter\'s keyword search — and that is preventable.',
           'The average job seeker in India submits 30–50 applications before a callback. A single checklist review that adds 10 minutes per application can cut this to 10–15 applications.',
           'ATS systems cannot tell you what went wrong. Without a checklist, you may repeat the same mistake across dozens of applications without realising it.',
         ],
@@ -4077,7 +4077,7 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: 'What is ATS? How Applicant Tracking Systems Work — Complete Guide (2026)',
     heroSubheading:
-      '75% of resumes are rejected by ATS before a human reads them. Here is exactly what ATS is, how it works, and why it matters for every job application you send.',
+      '97.8% of Fortune 500 companies use an ATS (Jobscan, 2025). Here is exactly what ATS is, how it works, and why it matters for every job application you send.',
     sections: [
       {
         heading: 'What is ATS? (Applicant Tracking System — Definition)',
@@ -4119,7 +4119,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'ATS Statistics: The Data Behind Resume Rejection',
         body: 'Research consistently shows that ATS-related rejection is one of the largest structural problems in the modern hiring process — especially in India where application volumes are exceptionally high.',
         items: [
-          '75% of resumes are rejected by ATS before a human recruiter ever reads them (source: HR technology research, 2024).',
+          'The widely quoted "75% of resumes are rejected by ATS" has no published study behind it; it traces to a 2012 sales claim. The real risk is a resume that parses badly or lacks the JD keywords recruiters search for (see cv-prime.in/statistics).',
           '98% of Fortune 500 companies and the vast majority of large Indian enterprises use ATS software for hiring.',
           'The average corporate job opening in India receives 250–500 applications through online portals — most processed by ATS.',
           'Only 2% of applicants who apply online receive an interview invitation — ATS filtering is the primary bottleneck.',
@@ -4524,7 +4524,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: '10 min read',
     publishDate: '2026-06-27',
     lastUpdated: '2026-06-27',
-    metaTitle: 'Government Job Resume & Biodata Format India 2026 — SSC, UPSC, PSU, Railway, Bank PO',
+    metaTitle: 'How to Write a Government Job Resume in India (2026 Guide)',
     metaDescription:
       'Complete guide to writing a resume and biodata for government jobs in India 2026. Covers SSC, UPSC, PSU (GATE), Railway, and bank applications. Biodata format vs resume explained. Free template guidance.',
     keywords: [
@@ -5245,13 +5245,13 @@ export const blogPosts: BlogPost[] = [
     metaDescription: 'Complete ATS keywords list for 2026. Find the right resume keywords by role, industry and function — software engineers, MBAs, freshers, marketing, finance, HR and more.',
     keywords: ['ATS keywords list', 'resume keywords', 'what keywords to use in resume', 'ATS resume keywords India', 'keywords for resume 2026'],
     heroHeading: 'ATS Keywords List 2026 — By Role, Industry & Career Stage',
-    heroSubheading: '75% of resumes are rejected by ATS before a human ever reads them — usually because the right keywords are missing. Use this list to match your resume to what the algorithm (and hiring manager) is scanning for.',
+    heroSubheading: 'Recruiters search and rank ATS applicants by keyword — if the right terms are missing, your resume does not surface. Use this list to match your resume to what the algorithm (and hiring manager) is scanning for.',
     sections: [
       {
         heading: 'Why ATS Keywords Matter More Than You Think',
         body: 'Applicant Tracking Systems parse your resume and score it against a keyword checklist extracted from the job description. A resume that scores below the threshold — typically 60–70% keyword match — is filtered out automatically. Adding the right keywords is not keyword-stuffing; it is making sure your genuine skills are expressed in the vocabulary the system recognises.',
         items: [
-          '75% of resumes are rejected by ATS before reaching a recruiter (Jobscan 2025)',
+          '97.8% of Fortune 500 companies use an ATS (Jobscan Fortune 500 audit, 2025)',
           'Resumes with a 70%+ keyword match are 3× more likely to get a callback',
           'Missing even 2–3 critical role-specific keywords can drop your score below the threshold',
           'Synonyms matter: "led" vs "managed" vs "oversaw" — ATS may not equate them',
@@ -5374,127 +5374,6 @@ export const blogPosts: BlogPost[] = [
     ctaHeading: 'Find your missing ATS keywords — free, 30 seconds',
     ctaBody: 'Paste any job description into CV Prime\'s ATS Keyword Matcher. It instantly shows which keywords are in your resume and which are missing — so you can add them before submitting.',
     relatedSlugs: ['ats-resume-mistakes', 'what-is-ats-guide-india-2026', 'how-to-write-skills-section-resume-2026', 'resume-format-india-2026'],
-  },
-  {
-    slug: 'project-manager-resume-guide-india-2026',
-    category: 'Role-Specific Guides',
-    readingTime: '9 min read',
-    publishDate: '2026-06-30',
-    lastUpdated: '2026-06-30',
-    metaTitle: 'Project Manager Resume India 2026 — PMP, Agile & IT PM Guide',
-    metaDescription: 'Write a project manager resume that passes ATS and impresses Indian hiring managers. Includes PMP, Agile, IT PM, and construction PM formats with examples and keyword lists.',
-    keywords: ['project manager resume India', 'PMP resume India', 'project manager resume 2026', 'IT project manager resume India', 'agile project manager resume'],
-    heroHeading: 'Project Manager Resume India 2026 — PMP, Agile & IT PM Guide',
-    heroSubheading: 'Project management roles in India are booming — IT PM, delivery manager, scrum master, and construction PM are all high-demand. Here\'s how to write a resume that gets past ATS and lands you interviews at TCS, Infosys, Wipro, Deloitte, and product companies.',
-    sections: [
-      {
-        heading: 'What Indian Employers Look for in a PM Resume',
-        body: 'Project management hiring in India splits across two tracks: IT/software PM roles (product companies, consulting, BFSI IT) and functional PM roles (construction, manufacturing, infrastructure). Both require a resume that demonstrates delivery track record, not just process knowledge.',
-        items: [
-          'Quantified delivery outcomes: budget saved, timelines met, scope delivered on schedule',
-          'Methodology clarity: Agile/Scrum, PMP (Waterfall), PRINCE2, SAFe, or hybrid',
-          'Stakeholder management evidence: cross-functional teams, client-facing delivery, C-suite reporting',
-          'Tools proficiency: Jira, MS Project, Asana, Trello, Confluence, Monday.com',
-          'Scale indicators: team size, budget managed, number of concurrent projects',
-          'Certifications: PMP, CAPM, CSM, PMI-ACP, PRINCE2, SAFe',
-        ],
-      },
-      {
-        heading: 'Resume Format for Project Managers in India',
-        body: 'Use a reverse-chronological format with a strong 3–4 line professional summary at the top. Most Indian PM roles at the 5–15 year experience level expect a 2-page resume.',
-        items: [
-          'Section order: Summary → Core Competencies → Work Experience → Certifications → Education',
-          'Summary: state your years of experience, domain (IT/infra/product), methodology expertise, and one headline outcome',
-          'Core Competencies: 12–16 keywords in a 2–3 column grid (ATS-critical section)',
-          'Work Experience: 4–6 bullets per role, each starting with a strong verb + metric',
-          'Certifications: list PMP, CSM, etc. with issuing body and validity year',
-          'Education: MBA/B.Tech/B.E. — list CGPA only if above 7.5 or asked',
-        ],
-        tip: 'Avoid listing project phases as separate jobs. If you managed multiple projects at one company, group them under the employer with subheadings or a project table.',
-      },
-      {
-        heading: 'Strong PM Bullet Point Examples',
-        body: 'Transform vague duties into measurable impact using the CAR format (Context → Action → Result).',
-        items: [
-          'Weak: "Managed a digital transformation project" → Strong: "Led ₹4.2Cr digital transformation of ERP systems across 3 business units, delivered 3 months ahead of schedule, reducing manual processing time by 40%"',
-          'Weak: "Worked with cross-functional teams" → Strong: "Coordinated 18-member cross-functional team (Engineering, QA, Design, Legal) to deliver mobile banking app; achieved 98% sprint velocity across 8 sprints"',
-          'Weak: "Responsible for stakeholder communication" → Strong: "Produced weekly C-suite status reports and chaired monthly steering committee for ₹12Cr infrastructure programme; zero escalations across 18-month delivery"',
-          'Weak: "Managed project budget" → Strong: "Managed ₹7.8Cr capex budget with 2.1% underspend; reallocated savings to accelerate Phase 2 delivery by 6 weeks"',
-        ],
-      },
-      {
-        heading: 'Must-Have Keywords for ATS — Project Management',
-        body: 'Include these across your Core Competencies section, summary, and bullet points.',
-        items: [
-          'Methodologies: Agile, Scrum, Waterfall, PRINCE2, SAFe, Kanban, hybrid delivery',
-          'Tools: Jira, MS Project, Confluence, Asana, Trello, Smartsheet, Monday.com, Miro',
-          'Competencies: stakeholder management, risk management, change management, resource planning, scope management',
-          'Certifications (text): PMP, CAPM, CSM (Certified Scrum Master), PMI-ACP, PRINCE2 Practitioner, SAFe Agilist',
-          'IT-specific: SDLC, sprint planning, velocity, release management, SLA, cloud migration, vendor management',
-          'Metrics: on-time delivery, budget variance, earned value management (EVM), NPS, CSAT',
-        ],
-      },
-      {
-        heading: 'PMP Certification on Your Resume',
-        body: 'If you hold a PMP, place it prominently — in your resume headline, summary, and certifications section. Indian IT companies specifically filter for PMP on Naukri and LinkedIn.',
-        items: [
-          'Headline example: "PMP-Certified IT Project Manager | Agile | Digital Transformation | 9 Years"',
-          'Summary mention: "PMP-certified project manager with 9 years delivering IT transformation projects..."',
-          'Certifications section: "Project Management Professional (PMP) — PMI, 2023–2026 (Renewal)"',
-          'If pursuing PMP: "PMI PMP — In Progress, Exam Scheduled Q3 2026" is acceptable for senior roles',
-          'CSM + PMP together is a strong combination for Agile-heavy companies like product startups',
-        ],
-        tip: 'If you do not have a PMP yet, a CSM (Certified Scrum Master) or PMI-ACP is accepted for Agile PM and delivery manager roles at most Indian IT and product companies.',
-      },
-      {
-        heading: 'Salary Expectations for Project Managers in India (2026)',
-        body: 'Compensation varies significantly by domain, company type, and whether you have a PMP.',
-        items: [
-          'Junior PM / Associate PM (2–4 yrs): ₹6L–₹14L (IT services), ₹10L–₹20L (product companies)',
-          'Mid PM (5–8 yrs): ₹14L–₹28L (IT services), ₹22L–₹45L (product/consulting)',
-          'Senior PM / Delivery Manager (9–15 yrs): ₹28L–₹55L (IT services), ₹45L–₹90L (MNC/product)',
-          'Programme Manager / Director (15+ yrs): ₹60L–₹1.5Cr at tier-1 companies',
-          'PMP-certified PMs typically command 15–25% premium over non-certified peers at same experience level',
-        ],
-      },
-      {
-        heading: 'Common Mistakes on Project Manager Resumes in India',
-        body: 'These are the patterns that tank good PM resumes in ATS screening and recruiter review.',
-        items: [
-          'Listing activities instead of outcomes ("Conducted stand-ups" has zero weight; "Maintained 94% sprint goal achievement across 12 sprints" does)',
-          'Omitting team and budget scale — two of the first filters recruiters apply',
-          'Using "PM" abbreviation without spelling out "Project Manager" at least once (ATS may not equate them)',
-          'One-page resume at 8+ years of experience — Indian PM roles expect 2 pages at this level',
-          'Not specifying methodology — "managed projects" tells a recruiter nothing about whether you fit their Agile vs Waterfall environment',
-          'Listing PMP in Education instead of a dedicated Certifications section',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: 'Should I use a functional or chronological resume format as a project manager in India?',
-        a: 'Chronological (reverse-chronological) is strongly preferred by Indian recruiters and ATS systems. Functional resumes that group skills without clear employment timelines raise red flags. If you have gaps to address, add a brief explanation in your cover letter or summary rather than switching format.',
-      },
-      {
-        q: 'How do I show project management experience if I do not have a PM title yet?',
-        a: 'Focus on PM activities in your bullet points: led a team, managed a deadline, coordinated stakeholders, tracked budget. Add a Core Competencies section with PM keywords. Pursue a CSM or PMI-ACP to signal intent. Many Indian companies hire developers or BAs into PM roles based on demonstrated PM activities rather than title.',
-      },
-      {
-        q: 'Is PMP certification mandatory for project manager jobs in India?',
-        a: 'Not mandatory, but increasingly expected above 7–8 years of experience at MNCs, consulting firms, and large IT services companies. For product startups, CSM or PMI-ACP is often preferred. For government/PSU projects, PRINCE2 is sometimes specified. For early-career roles (under 5 years), no certification is expected — outcomes matter more.',
-      },
-      {
-        q: 'Should I include all projects I have managed or only the most important ones?',
-        a: 'Include the 2–3 most impactful projects per employer, not an exhaustive list. Recruiters spend 6–10 seconds on initial screening — a tight, high-impact selection lands better than a comprehensive log. Prioritise projects with the largest budget, team, complexity, or outcome.',
-      },
-      {
-        q: 'What is the best resume format for an IT project manager resume in India?',
-        a: 'Use a clean, single-column ATS-safe format. No tables, text boxes, or graphics. Font size 10–12pt, margins 0.75–1 inch. The preferred structure is: Headline → Summary (3–4 lines) → Core Competencies (2-column grid) → Work Experience (reverse-chronological) → Certifications → Education. Save as PDF unless the JD specifies Word.',
-      },
-    ],
-    ctaHeading: 'Build your project manager resume with CV Prime — free',
-    ctaBody: 'CV Prime\'s AI tailors your project manager resume to the specific JD — adding missing PM keywords, strengthening bullet points, and generating an ATS score so you know exactly where you stand before you apply.',
-    relatedSlugs: ['ats-resume-mistakes', 'how-to-write-resume-summary-2026', 'how-to-write-skills-section-resume-2026', 'business-analyst-resume-india-2026'],
   },
   {
     slug: 'consultant-resume-india-2026',

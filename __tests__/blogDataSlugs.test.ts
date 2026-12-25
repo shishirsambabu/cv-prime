@@ -19,3 +19,11 @@ describe('blogPosts', () => {
     expect(duplicates).toEqual([]);
   });
 });
+
+describe('blogPosts cannibalization', () => {
+  it('has no two posts sharing the same metaTitle', () => {
+    const titles = blogPosts.map((p) => p.metaTitle.trim().toLowerCase());
+    const dupes = titles.filter((t, i) => titles.indexOf(t) !== i);
+    expect(dupes).toEqual([]);
+  });
+});

@@ -163,7 +163,7 @@ export default function ATSResumeBuilderPage(): JSX.Element {
             The ATS resume builder that gets you through screening
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            75% of resumes are rejected by ATS before a human sees them. CV Prime builds your resume with ATS compliance built in — real-time keyword matching, ATS-safe formatting, and a live score from 0–100.
+            97.8% of Fortune 500 companies screen applicants with an ATS, and recruiters search it by keyword. CV Prime builds your resume with ATS compliance built in — real-time keyword matching, ATS-safe formatting, and a live score from 0–100.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
@@ -193,7 +193,7 @@ export default function ATSResumeBuilderPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 text-center sm:grid-cols-3">
             {[
-              { stat: '75%', label: 'of resumes rejected by ATS before human review', sub: 'Jobscan, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', sub: 'Jobscan Fortune 500 audit, 2025' },
               { stat: '55%', label: 'of ATS rejections are due to missing keywords', sub: 'Jobscan, 2023' },
               { stat: '40%', label: 'interview rate improvement after ATS optimisation', sub: 'Jobscan internal, 2024' },
             ].map((item) => (

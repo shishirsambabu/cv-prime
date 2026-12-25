@@ -433,7 +433,13 @@ export default function ResignationLetterPage(): JSX.Element {
               <li>Tell your manager in person or on a call before you send the letter.</li>
               <li>Put the resignation and the last working day in the first two sentences.</li>
               <li>Keep a copy of the email and the HRMS submission acknowledgement.</li>
-              <li>Ask for the relieving letter and experience letter in writing.</li>
+              <li>
+                Ask for the relieving letter and experience letter in writing —{' '}
+                <Link href="/relieving-letter-format" className="font-semibold text-brand underline">
+                  request email samples
+                </Link>
+                .
+              </li>
               <li>Update your resume while your achievements and numbers are fresh.</li>
             </ul>
           </div>
@@ -472,8 +478,11 @@ export default function ResignationLetterPage(): JSX.Element {
               { href: '/tailor-resume-to-job-description', label: 'Tailor your resume to a job description' },
               { href: '/cover-letter-generator', label: 'Cover letter generator' },
               { href: '/cover-letter-examples', label: 'Cover letter examples' },
+              { href: '/relieving-letter-format', label: 'Relieving & experience letter format' },
+              { href: '/tools/notice-period-calculator', label: 'Notice period calculator' },
               { href: '/resume-checker', label: 'Free resume checker' },
               { href: '/interview-questions', label: 'Interview questions by role' },
+              { href: '/thank-you-email-after-interview', label: 'Thank you email after interview' },
               { href: '/salary', label: 'Salary guide India' },
               { href: '/linkedin-headline', label: 'LinkedIn headline examples' },
               { href: '/resume-tips/gap-in-resume', label: 'Explaining a gap in your resume' },

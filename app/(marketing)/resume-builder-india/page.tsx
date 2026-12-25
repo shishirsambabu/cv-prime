@@ -193,7 +193,7 @@ export default function ResumBuilderIndiaPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of Indian resumes rejected by ATS before a recruiter reads them', source: 'Jobscan, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
               { stat: '250+', label: 'average applications per corporate role at Indian companies', source: 'Naukri data, 2025' },
               { stat: '8M+', label: 'engineers graduating in India annually — the competition is real', source: 'AICTE, 2025' },
             ].map((item) => (

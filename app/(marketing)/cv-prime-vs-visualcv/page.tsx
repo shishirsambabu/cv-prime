@@ -26,6 +26,16 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
+    { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
+    { '@type': 'ListItem', position: 3, name: 'CV Prime vs VisualCV', item: 'https://cv-prime.in/cv-prime-vs-visualcv' },
+  ],
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -166,6 +176,10 @@ export default function CvPrimeVsVisualCVPage(): JSX.Element {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       {/* Hero */}
       <section className="bg-slate-950 px-5 py-20 text-white">
@@ -282,7 +296,7 @@ export default function CvPrimeVsVisualCVPage(): JSX.Element {
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them', source: 'Jobscan, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
               { stat: '55%', label: 'of ATS rejections caused by missing keywords — not missing qualifications', source: 'Jobscan, 2023' },
               { stat: '90%+', label: 'of large Indian companies (TCS, Infosys, Amazon, BFSI) use ATS screening', source: 'LinkedIn India Talent Insights, 2024' },
             ].map((item) => (

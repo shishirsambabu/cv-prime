@@ -68,6 +68,9 @@ tests), so CI still catches the logic even though it does not open a browser.
 
 ## The mock backend
 
+- `modal-viewports.mjs` — the upgrade and "Tailor for role" dialogs on a
+  360x640 phone and in landscape: every button must stay reachable.
+
 `mock-supabase.mjs` answers the handful of GoTrue and PostgREST calls the app
 makes: `GET|PUT /auth/v1/user`, `/auth/v1/token`, `/auth/v1/signup`,
 `/auth/v1/otp`, `/auth/v1/recover`, `GET|PATCH /rest/v1/cvs`,
