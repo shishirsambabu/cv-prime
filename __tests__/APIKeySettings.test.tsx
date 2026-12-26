@@ -4,6 +4,7 @@ import { APIKeySettings } from '@/components/settings/APIKeySettings';
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
     push: jest.fn(),
+    refresh: jest.fn(),
   }),
 }));
 

@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { hasUnsavedLetter } from '@/lib/coverLetterDraft';
 import { useCVStore } from '@/store/cvStore';
 
 // Next.js App Router client-side navigation (a <Link> click) never unloads
@@ -7,12 +8,15 @@ import { useCVStore } from '@/store/cvStore';
 // persistent nav link (Dashboard, Settings, ...) while the 30s autosave
 // timer hasn't fired yet silently discarded the in-flight edit.
 export function confirmLeaveIfDirty(event: MouseEvent<HTMLAnchorElement>): void {
-  if (!useCVStore.getState().isDirty) {
+  const cvIsDirty = useCVStore.getState().isDirty;
+  if (!cvIsDirty && !hasUnsavedLetter()) {
     return;
   }
 
   const shouldLeave = window.confirm(
-    'You have unsaved CV changes that have not finished saving yet. Leave this page anyway?'
+    cvIsDirty
+      ? 'You have unsaved CV changes that have not finished saving yet. Leave this page anyway?'
+      : 'You have cover letter changes that have not been saved yet. Leave this page anyway?'
   );
 
   if (!shouldLeave) {

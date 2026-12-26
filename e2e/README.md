@@ -70,6 +70,9 @@ tests), so CI still catches the logic even though it does not open a browser.
 
 - `modal-viewports.mjs` — the upgrade and "Tailor for role" dialogs on a
   360x640 phone and in landscape: every button must stay reachable.
+- `fresh-navigation.mjs` — a moved or deleted job and a newly saved API key are
+  shown correctly after visiting another page and after browser Back, instead of
+  the router's copy from before the change.
 
 `mock-supabase.mjs` answers the handful of GoTrue and PostgREST calls the app
 makes: `GET|PUT /auth/v1/user`, `/auth/v1/token`, `/auth/v1/signup`,

@@ -1,18 +1,34 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { CoverLetterEditor } from '@/components/cover-letter/CoverLetterEditor';
+import { hasUnsavedLetter } from '@/lib/coverLetterDraft';
 
-const LETTER_ID = '44444444-4444-4444-8444-444444444444';
+// A new id per test: edits left unsaved by one test are kept for that letter.
+let letterCount = 0;
+let LETTER_ID = '';
 const fetchMock = jest.fn();
 
 beforeEach(() => {
   jest.clearAllMocks();
+  letterCount += 1;
+  LETTER_ID = `44444444-4444-4444-8444-${String(letterCount).padStart(12, '0')}`;
   global.fetch = fetchMock as unknown as typeof fetch;
   fetchMock.mockResolvedValue({ ok: true, status: 200 });
 });
 
-function renderEditor(): HTMLTextAreaElement {
-  render(<CoverLetterEditor coverLetterId={LETTER_ID} initialContent="Dear team," />);
+function renderEditor(initialContent = 'Dear team,', loadedAt = 1000): HTMLTextAreaElement {
+  render(
+    <CoverLetterEditor
+      coverLetterId={LETTER_ID}
+      initialContent={initialContent}
+      loadedAt={loadedAt}
+    />,
+  );
   return screen.getByLabelText('Editable draft') as HTMLTextAreaElement;
+}
+
+function savedResponse(savedAt: number): unknown {
+  return { ok: true, status: 200, json: async () => ({ ok: true, savedAt }) };
 }
 
 describe('CoverLetterEditor', () => {
@@ -105,5 +121,57 @@ describe('CoverLetterEditor', () => {
 
     expect(writeText).toHaveBeenCalledWith('copy me');
     expect(screen.getByRole('button', { name: /copied/i })).toBeInTheDocument();
+  });
+
+  // Leaving inside the app never unloads the document, so beforeunload does
+  // not run and these edits used to be dropped without a word.
+  it('saves unsaved edits when the page is left inside the app', async () => {
+    fetchMock.mockResolvedValue(savedResponse(2000));
+    fireEvent.change(renderEditor(), { target: { value: 'left behind' } });
+    expect(hasUnsavedLetter()).toBe(true);
+
+    await act(async () => cleanup());
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ content: 'left behind' });
+    expect(hasUnsavedLetter()).toBe(false);
+  });
+
+  it('sends nothing on leaving when there is nothing unsaved', async () => {
+    renderEditor();
+    await act(async () => cleanup());
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('brings edits back as unsaved when the save on leaving failed', async () => {
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    fireEvent.change(renderEditor(), { target: { value: 'left behind' } });
+    await act(async () => cleanup());
+
+    // StrictMode, as in development, runs mount effects twice.
+    render(
+      <StrictMode>
+        <CoverLetterEditor coverLetterId={LETTER_ID} initialContent="Dear team," loadedAt={1000} />
+      </StrictMode>,
+    );
+    expect(screen.getByLabelText('Editable draft')).toHaveValue('left behind');
+    expect(screen.getByRole('status')).toHaveTextContent('Unsaved changes');
+  });
+
+  it('prefers its own save over a page read before it, but not over a newer one', async () => {
+    fetchMock.mockResolvedValue(savedResponse(2000));
+    fireEvent.change(renderEditor(), { target: { value: 'saved here' } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /save changes/i }));
+    });
+    cleanup();
+
+    // Browser Back: the router's cached page, read before the save.
+    expect(renderEditor('Dear team,', 1000).value).toBe('saved here');
+    expect(screen.getByRole('button', { name: /save changes/i })).toBeDisabled();
+    cleanup();
+
+    // Edited on another device since: a later read wins.
+    expect(renderEditor('edited elsewhere', 3000).value).toBe('edited elsewhere');
   });
 });
