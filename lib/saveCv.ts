@@ -1,3 +1,5 @@
+import { canonicalJson } from '@/lib/canonicalJson';
+import { readStoredCVData } from '@/lib/cv';
 import type { CVData, TemplateId } from '@/types/cv.types';
 
 interface SaveCvPayload {
@@ -47,6 +49,60 @@ export function getKnownVersion(cvId: string): string | undefined {
   return knownVersions.get(cvId);
 }
 
+// Content saves whose outcome this tab never learned: the request failed, timed
+// out, or came back 5xx (a gateway timeout, say). The server may well have
+// stored them, in which case the row has moved past `knownVersions` through
+// this tab's own doing. Without this record the retry was refused with 409 and
+// the user was told the CV "was changed in another tab" when it was not, with
+// autosave stopped until they picked a version.
+const unconfirmed = new Map<string, string[]>();
+const MAX_UNCONFIRMED = 5;
+
+function contentKey(data: unknown, templateId: unknown): string {
+  return canonicalJson({ data: readStoredCVData(data), templateId });
+}
+
+function rememberUnconfirmed(cvId: string, payload: SaveCvPayload): void {
+  // Only full saves can be recognised in the stored row; the editor always
+  // sends both.
+  if (payload.data === undefined || payload.templateId === undefined) return;
+  const key = contentKey(payload.data, payload.templateId);
+  const earlier = (unconfirmed.get(cvId) ?? []).filter((item) => item !== key);
+  unconfirmed.set(cvId, [...earlier, key].slice(-MAX_UNCONFIRMED));
+}
+
+/**
+ * After a 409: the stored row's version if its content is one of this tab's own
+ * unconfirmed saves, or null when someone else really did change the CV.
+ */
+async function findOwnUnconfirmedVersion(cvId: string): Promise<string | null> {
+  const candidates = unconfirmed.get(cvId);
+  if (!candidates) return null;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), SAVE_TIMEOUT_MS);
+  try {
+    const response = await fetch(`/api/cvs/${cvId}`, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+    const stored = (await response.json()) as {
+      cv?: { data?: unknown; template_id?: unknown };
+      version?: unknown;
+    };
+    if (!stored.cv || typeof stored.version !== 'string') return null;
+    return candidates.includes(contentKey(stored.cv.data, stored.cv.template_id))
+      ? stored.version
+      : null;
+  } catch {
+    // Could not check: keep the refusal, which never loses anyone's edits.
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 /** Resolves once every save queued so far for this CV has settled. */
 export function whenSavesSettle(cvId: string): Promise<void> {
   return (queues.get(cvId) ?? Promise.resolve()).then(() => undefined);
@@ -80,22 +136,46 @@ export function saveCv(
   writtenThisSession.add(cvId);
   const writesContent = payload.data !== undefined || payload.templateId !== undefined;
 
-  const run = previous.then(async () => {
+  async function send(): Promise<Response> {
     const baseVersion = writesContent && !options.force ? knownVersions.get(cvId) : undefined;
     const body = JSON.stringify(baseVersion ? { ...payload, baseVersion } : payload);
     const keepalive = options.keepalive === true && body.length * 3 <= KEEPALIVE_MAX_BYTES;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), SAVE_TIMEOUT_MS);
 
-    const response = await fetch(`/api/cvs/${cvId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body,
-      signal: controller.signal,
-      ...(keepalive ? { keepalive: true } : {}),
-    }).finally(() => clearTimeout(timeout));
+    try {
+      const response = await fetch(`/api/cvs/${cvId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: controller.signal,
+        ...(keepalive ? { keepalive: true } : {}),
+      });
+      if (response.status >= 500) rememberUnconfirmed(cvId, payload);
+      return response;
+    } catch (error) {
+      rememberUnconfirmed(cvId, payload);
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  const run = previous.then(async () => {
+    let response = await send();
+
+    if (response.status === 409 && writesContent) {
+      const ownVersion = await findOwnUnconfirmedVersion(cvId);
+      if (ownVersion) {
+        // Still sent with a base version, so an edit made elsewhere between
+        // the check and this request is refused as usual.
+        knownVersions.set(cvId, ownVersion);
+        response = await send();
+      }
+    }
 
     if (response.ok && writesContent) {
+      unconfirmed.delete(cvId);
       // Read from a clone: callers still read the original response. Never
       // allowed to fail the save itself.
       let result: { version?: unknown } | null = null;
