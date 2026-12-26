@@ -134,9 +134,9 @@ export default function RoleResumeBuilderPage({ params }: PageProps): JSX.Elemen
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {role.whatToInclude.map((item) => (
-              <div key={item} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <div key={item} className="flex min-w-0 items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />
-                <span className="leading-6 text-slate-300">{item}</span>
+                <span className="min-w-0 break-words leading-6 text-slate-300">{item}</span>
               </div>
             ))}
           </div>
@@ -191,7 +191,7 @@ export default function RoleResumeBuilderPage({ params }: PageProps): JSX.Elemen
             {role.commonMistakes.map((item) => (
               <li key={item} className="flex items-start gap-4 rounded-2xl border border-red-100 bg-red-500/10 p-5">
                 <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
-                <span className="leading-6 text-slate-300">{item}</span>
+                <span className="min-w-0 break-words leading-6 text-slate-300">{item}</span>
               </li>
             ))}
           </ul>

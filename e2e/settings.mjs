@@ -191,9 +191,9 @@ check('a failed preference save is reported', true);
 // --- setup guide toggle ---
 const guide = page.getByRole('button', { name: /How to get a safe OpenRouter key/ });
 await guide.click();
-check('the key guide can be hidden', (await page.getByText('Go to Keys and create a new API key for CV Prime.').count()) === 0);
+check('the key guide can be hidden', (await page.getByText('Open Settings -> Keys and click Create Key (optionally set a $2 spend cap).').count()) === 0);
 await guide.press('Enter');
-check('the key guide can be reopened from the keyboard', (await page.getByText('Go to Keys and create a new API key for CV Prime.').count()) === 1);
+check('the key guide can be reopened from the keyboard', (await page.getByText('Open Settings -> Keys and click Create Key (optionally set a $2 spend cap).').count()) === 1);
 
 // --- a failed preference load must not allow saving placeholders ---
 prefsLoadMode = 'fail';

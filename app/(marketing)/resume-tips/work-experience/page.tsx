@@ -174,7 +174,7 @@ export default function WorkExperiencePage(): JSX.Element {
             How to write work experience on a resume — format and examples
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-            The work experience section is 70% of your resume&apos;s weight with recruiters. Getting the format right, the bullet structure right, and knowing exactly how much to include per role separates interview-winning resumes from the ones ATS rejects.
+            For most experienced candidates, work experience is the section recruiters weigh most. Getting the format right, the bullet structure right, and knowing exactly how much to include per role separates interview-winning resumes from the ones ATS rejects.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-brand-foreground hover:bg-brand-strong transition">
             Rewrite my work experience with AI <ArrowRight className="h-4 w-4" />

@@ -90,6 +90,7 @@ export default function InterviewQuestionsIndexPage(): JSX.Element {
             {[
               { href: '/blog/job-interview-tips-india-2026', label: 'Interview tips guide India 2026' },
               { href: '/blog/salary-negotiation-tips-india-2026', label: 'Salary negotiation India 2026' },
+              { href: '/thank-you-email-after-interview', label: 'Thank you email after interview' },
               { href: '/resume-builder', label: 'AI resume builder' },
               { href: '/ats-checker', label: 'Free ATS checker' },
               { href: '/cv-examples', label: 'CV examples by role' },

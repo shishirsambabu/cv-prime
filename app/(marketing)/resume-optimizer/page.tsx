@@ -48,7 +48,7 @@ const faqSchema = {
       name: 'How much can a resume optimizer improve my callback rate?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Research and CV Prime's internal data show that tailored, ATS-optimised resumes receive 2–4x higher callback rates than generic resumes. The average CV Prime user sees a 40% improvement in ATS score after optimisation. Higher ATS scores mean more resumes reaching human recruiters, which directly increases interview callback rates.",
+        text: "Optimisation matches your resume to the wording of a specific job description, so recruiters who search their ATS by skill and job title are more likely to find it. It cannot guarantee interviews: your experience and the competition for the role still decide that.",
       },
     },
     {
@@ -106,25 +106,21 @@ const optimizationChecks = [
 const commonIssues = [
   {
     issue: 'Missing keywords',
-    frequency: '72% of resumes',
-    impact: "The single biggest cause of ATS rejection — your resume doesn't use the same words as the JD",
+    impact: "Recruiters search the ATS by keyword, so a resume that skips the JD's terms is harder to find",
     fix: 'CV Prime shows you exactly which JD keywords are missing and where to add them',
   },
   {
     issue: 'Vague bullets',
-    frequency: '65% of resumes',
     impact: 'Generic duties without metrics get low recruiter ratings even after passing ATS',
     fix: 'AI rewrites each weak bullet with a strong verb, specific output, and quantified result',
   },
   {
     issue: 'No skills section',
-    frequency: '38% of resumes',
     impact: 'ATS systems struggle to classify resumes without a dedicated, labelled Skills section',
     fix: 'CV Prime adds a keyword-matched skills section tailored to the JD automatically',
   },
   {
     issue: 'Table/column formatting',
-    frequency: '29% of resumes',
     impact: 'Two-column and table-based layouts corrupt ATS parsing — skills end up merged with dates',
     fix: 'All CV Prime templates use single-column, ATS-safe formatting by design',
   },
@@ -137,7 +133,7 @@ const faqs = [
   },
   {
     q: 'How much can a resume optimizer improve my callback rate?',
-    a: "Research and CV Prime's internal data show that tailored, ATS-optimised resumes receive 2–4x higher callback rates than generic resumes. The average CV Prime user sees a 40% improvement in ATS score after optimisation. Higher ATS scores mean more resumes reaching human recruiters, which directly increases interview callback rates.",
+    a: "Optimisation matches your resume to the wording of a specific job description, so recruiters who search their ATS by skill and job title are more likely to find it. It cannot guarantee interviews: your experience and the competition for the role still decide that.",
   },
   {
     q: 'How is a resume optimizer different from a resume builder?',
@@ -186,7 +182,7 @@ export default function ResumeOptimizerPage(): JSX.Element {
             <span className="text-cyan-400">Any Job Description in Minutes</span>
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-300">
-            75% of resumes never reach a recruiter. CV Prime&apos;s resume optimizer scores your ATS match,
+            Recruiters search the ATS by keyword — miss the JD&apos;s terms and you never surface. CV Prime&apos;s resume optimizer scores your ATS match,
             identifies missing keywords, and rewrites weak bullets — so your resume gets through the filter.
             Free to try.
           </p>
@@ -212,9 +208,7 @@ export default function ResumeOptimizerPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them', source: 'Jobscan, 2024' },
-              { stat: '40%', label: 'average ATS score improvement after CV Prime optimisation', source: 'CV Prime data, 2025' },
-              { stat: '2–4×', label: 'higher callback rate for ATS-optimised resumes vs. generic', source: 'LinkedIn India, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
                 <p className="mb-1 text-4xl font-bold text-cyan-600">{item.stat}</p>
@@ -258,9 +252,9 @@ export default function ResumeOptimizerPage(): JSX.Element {
       <section className="bg-white/[0.04] px-5 py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-12 text-center">
-            <h2 className="mb-3 text-3xl font-bold tracking-tight">The most common issues the optimizer finds</h2>
+            <h2 className="mb-3 text-3xl font-bold tracking-tight">Common issues to fix first</h2>
             <p className="text-lg text-slate-300">
-              These 4 issues cause the majority of ATS rejections at Indian companies in 2026.
+              These 4 issues make a resume harder for an ATS to parse and for a recruiter to find.
             </p>
           </div>
           <div className="overflow-x-auto">
@@ -268,7 +262,6 @@ export default function ResumeOptimizerPage(): JSX.Element {
               <thead>
                 <tr className="border-b border-white/10 text-left">
                   <th className="pb-4 pr-4 text-sm font-bold text-slate-400 uppercase tracking-wide">Issue</th>
-                  <th className="pb-4 pr-4 text-sm font-bold text-slate-400 uppercase tracking-wide">How common</th>
                   <th className="pb-4 pr-4 text-sm font-bold text-slate-400 uppercase tracking-wide">Impact</th>
                   <th className="pb-4 text-sm font-bold text-slate-400 uppercase tracking-wide">CV Prime fix</th>
                 </tr>
@@ -277,7 +270,6 @@ export default function ResumeOptimizerPage(): JSX.Element {
                 {commonIssues.map((row, i) => (
                   <tr key={row.issue} className={i < commonIssues.length - 1 ? 'border-b border-white/10' : ''}>
                     <td className="py-4 pr-4 font-bold text-white">{row.issue}</td>
-                    <td className="py-4 pr-4 text-sm font-medium text-red-600">{row.frequency}</td>
                     <td className="py-4 pr-4 text-sm text-slate-300">{row.impact}</td>
                     <td className="py-4 text-sm text-emerald-300">{row.fix}</td>
                   </tr>

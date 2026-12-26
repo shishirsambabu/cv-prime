@@ -89,12 +89,12 @@ export function TailorForRoleModal({ cvId, cvTitle, onClose }: TailorForRoleModa
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 px-4 py-4 backdrop-blur-sm">
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="tailor-title"
-        className="relative w-full max-w-md overflow-hidden rounded-[2rem] bg-white p-6 shadow-2xl shadow-slate-950/30 sm:p-8"
+        className="relative max-h-full w-full max-w-md overflow-y-auto rounded-[2rem] bg-white p-6 shadow-2xl shadow-slate-950/30 sm:p-8"
       >
         <button
           type="button"

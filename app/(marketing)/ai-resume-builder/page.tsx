@@ -140,7 +140,7 @@ const faqItems = [
   },
   {
     q: 'How much does an AI resume builder improve ATS scores?',
-    a: 'CV Prime users see an average 40% improvement in ATS score after AI tailoring. For a resume starting at 55 (likely ATS rejection territory), that typically means reaching 75+ — above the threshold most Indian companies set for human review. The biggest gains come from keyword injection (adding missing JD keywords) and bullet rewriting (improving the signal quality).',
+    a: 'It depends on how far your resume is from the job description to begin with. The biggest gains usually come from keyword injection (adding missing JD keywords) and bullet rewriting (improving the signal quality).',
   },
   {
     q: 'Which is the best AI resume builder for India?',
@@ -215,7 +215,6 @@ export default function AIResumeBuilderPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '40%', label: 'average ATS score improvement after AI tailoring' },
             { stat: '< 5 min', label: 'from paste to a tailored, scored, and exported resume' },
             { stat: '0', label: 'facts fabricated — AI only rewrites what you already have' },
             { stat: '35', label: 'role-specific resume examples with AI generation' },

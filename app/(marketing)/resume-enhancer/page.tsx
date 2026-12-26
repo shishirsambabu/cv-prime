@@ -32,6 +32,16 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
+    { '@type': 'ListItem', position: 2, name: 'Resume Tools', item: 'https://cv-prime.in/resume-tools' },
+    { '@type': 'ListItem', position: 3, name: 'Resume Enhancer', item: 'https://cv-prime.in/resume-enhancer' },
+  ],
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -65,7 +75,7 @@ const faqSchema = {
       name: 'How much can AI resume enhancement improve my ATS score?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Job seekers using CV Prime report an average 40% improvement in ATS score after AI enhancement. The improvement is most significant when the original resume has low keyword match (under 50%), vague experience bullets with no quantified outcomes, or a missing/generic professional summary.',
+        text: 'AI enhancement can raise your ATS score against a specific job description. The difference is most significant when the original resume has low keyword match (under 50%), vague experience bullets with no quantified outcomes, or a missing/generic professional summary.',
       },
     },
     {
@@ -131,6 +141,10 @@ export default function ResumeEnhancerPage(): JSX.Element {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       {/* Hero */}
       <section className="bg-slate-950 px-5 py-20 text-white">
@@ -165,10 +179,8 @@ export default function ResumeEnhancerPage(): JSX.Element {
         <div className="mx-auto max-w-5xl">
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {[
-              { stat: '40%', label: 'average ATS score improvement after AI enhancement' },
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
-              { stat: '55%', label: 'of ATS rejections due to missing keywords — not missing skills' },
-              { stat: '6s', label: 'average recruiter time on CV after it passes ATS screening' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+              { stat: '7.4 sec', label: 'average recruiter time on CV after it passes ATS screening (TheLadders, 2018)' },
             ].map((item) => (
               <div key={item.stat} className="text-center">
                 <p className="font-display text-4xl font-bold text-brand">{item.stat}</p>
@@ -340,7 +352,7 @@ export default function ResumeEnhancerPage(): JSX.Element {
               },
               {
                 q: 'How much can AI resume enhancement improve my ATS score?',
-                a: 'CV Prime users see an average 40% improvement in ATS score after enhancement. Biggest gains come from resumes with low keyword match (under 50%), duty-based bullets with no metrics, or missing professional summary.',
+                a: 'It depends on your starting resume. The biggest gains usually come from resumes with low keyword match (under 50%), duty-based bullets with no metrics, or missing professional summary.',
               },
               {
                 q: 'Will an enhanced resume sound artificial?',

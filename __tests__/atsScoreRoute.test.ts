@@ -6,8 +6,19 @@
 // quoted its score — after the user's own OpenRouter key had paid for it.
 
 const getUser = jest.fn();
+const readCv = jest.fn();
+const updateCv = jest.fn();
 jest.mock('../lib/supabase/server', () => ({
-  createClient: () => ({ auth: { getUser: () => getUser() } }),
+  createClient: () => ({
+    auth: { getUser: () => getUser() },
+    from: () => ({
+      select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => readCv() }) }) }),
+      update: (updates: unknown) => {
+        updateCv(updates);
+        return { eq: () => ({ eq: async () => ({ error: null }) }) };
+      },
+    }),
+  }),
 }));
 jest.mock('../lib/rateLimit', () => ({ rateLimit: jest.fn().mockResolvedValue(false) }));
 jest.mock('../lib/getUserOpenRouterKey', () => ({
@@ -23,11 +34,12 @@ import { POST } from '../app/api/ats-score/route';
 
 const CV_TEXT = 'Backend engineer with six years of Go, Kafka and Postgres experience in payments.';
 
-function request(cvText = CV_TEXT): Request {
+function request(cvText = CV_TEXT, cvId?: string): Request {
   return new Request('http://localhost/api/ats-score', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      cvId,
       cvText,
       jobDescription: 'We need a senior backend engineer with Go, Kafka, Postgres and AWS experience.',
     }),
@@ -85,5 +97,40 @@ describe('POST /api/ats-score', () => {
     const prompt = (callOpenRouter.mock.calls[0]?.[0] as { messages: Array<{ content: string }> })
       .messages[1]?.content ?? '';
     expect(prompt.length).toBeLessThan(25_000 + 1_000);
+  });
+
+  // Regression: a failed read was treated as "no history yet", so the update
+  // that followed replaced every stored score with the new one.
+  it('does not overwrite the stored score history when reading it fails', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    callOpenRouter.mockResolvedValue(
+      JSON.stringify({ score: 70, missingKeywords: [], presentKeywords: [], suggestions: [] })
+    );
+    readCv.mockReturnValue({ data: null, error: { message: 'connection reset' } });
+
+    const response = await POST(request(CV_TEXT, '22222222-2222-4222-8222-222222222222'));
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ score: 70, history: [{ score: 70 }] });
+    expect(updateCv).not.toHaveBeenCalled();
+  });
+
+  it('appends to the stored score history', async () => {
+    callOpenRouter.mockResolvedValue(
+      JSON.stringify({ score: 70, missingKeywords: [], presentKeywords: [], suggestions: [] })
+    );
+    readCv.mockReturnValue({
+      data: { ats_score_history: [{ score: 55, createdAt: '2026-01-01T00:00:00Z' }] },
+      error: null,
+    });
+
+    await POST(request(CV_TEXT, '22222222-2222-4222-8222-222222222222'));
+
+    expect(updateCv).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ats_score: 70,
+        ats_score_history: [expect.objectContaining({ score: 55 }), expect.objectContaining({ score: 70 })],
+      })
+    );
   });
 });

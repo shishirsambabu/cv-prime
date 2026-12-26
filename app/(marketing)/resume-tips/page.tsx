@@ -156,14 +156,32 @@ const subTopics = [
     desc: 'Copy-ready resignation letters for notice period, immediate release, buyout, personal reasons and email.',
     keywords: 'Job switch guide',
   },
+  {
+    href: '/relieving-letter-format',
+    title: 'Relieving & experience letter format (7 samples)',
+    desc: 'Relieving letter, experience certificate and HR request emails — plus what to do if the letter is delayed.',
+    keywords: 'Job switch guide',
+  },
+  {
+    href: '/thank-you-email-after-interview',
+    title: 'Thank you email after interview (9 samples)',
+    desc: 'Thank-you emails for HR, technical and final rounds, plus follow-ups when you hear nothing back.',
+    keywords: 'Interview follow-up',
+  },
+  {
+    href: '/job-application-email',
+    title: 'Job application email format (8 samples)',
+    desc: 'Subject lines and copy-ready emails for sending your resume to HR, recruiters and referrals.',
+    keywords: 'Applying by email',
+  },
 ];
 
 const quickTips = [
   { tip: 'Tailor your resume to every JD', detail: 'A single generic resume sent everywhere is the most common reason for low callback rates. Even 20 minutes of tailoring per application significantly improves your hit rate.' },
   { tip: 'Lead every bullet with an action verb', detail: 'Weak: "Was responsible for managing campaigns." Strong: "Led 8 performance marketing campaigns across Google and Meta, generating ₹2.4Cr in revenue at 3.2x ROAS."' },
-  { tip: 'Add a number to every achievement', detail: 'Quantified bullets are 3x more likely to pass ATS and catch recruiter attention. If you don\'t have exact numbers, use estimates: "~40%", "approximately 200 users", "₹5L+ ARR".' },
+  { tip: 'Add a number to every achievement', detail: 'Quantified bullets catch recruiter attention. If you don\'t have exact numbers, use estimates: "~40%", "approximately 200 users", "₹5L+ ARR".' },
   { tip: 'Match your skills section to the JD', detail: 'ATS scores your keyword match against the exact job description. Missing one critical keyword ("Python" vs "Python 3" vs "Python programming") can drop your score 10+ points.' },
-  { tip: 'Keep formatting ATS-readable', detail: 'No tables, text boxes, columns built with frames, photos, or graphic icons. 38% of visually designed resumes fail ATS parsing silently.' },
+  { tip: 'Keep formatting ATS-readable', detail: 'No tables, text boxes, columns built with frames, photos, or graphic icons. Visually designed layouts can scramble the text an ATS extracts.' },
   { tip: 'Write a role-specific summary', detail: 'Your summary should name the exact role you\'re applying for, your strongest credential, and your key impact — all in 3 lines. Generic summaries are ignored.' },
 ];
 
@@ -267,10 +285,8 @@ export default function ResumeTipsHubPage(): JSX.Element {
           <h2 className="font-display text-2xl font-bold">Why resume quality matters so much in India</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { stat: '75%', label: 'of resumes are rejected by ATS before a human reads them' },
-              { stat: '6 sec', label: 'is all recruiters spend on an initial resume scan' },
-              { stat: '40%', label: 'higher callback rate after ATS keyword optimisation' },
-              { stat: '68%', label: 'of Indian job seekers send the same resume to every role — the #1 callback killer' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+              { stat: '7.4 sec', label: 'is all recruiters spend on an initial resume scan (TheLadders, 2018)' },
             ].map((item) => (
               <div key={item.label} className="rounded-2xl bg-white/[0.04] p-5 shadow-sm text-center">
                 <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

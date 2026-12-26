@@ -69,9 +69,9 @@ export default function AtsGuidePage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-6">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-8 text-center">
           {[
-            { stat: '75%', label: 'of CVs rejected by ATS before a human sees them (JobScan, 2024)' },
+            { stat: '7.4 sec', label: 'average recruiter first-pass screen of a CV (TheLadders, 2018)' },
             { stat: '30', label: 'role-specific ATS guides covering keywords, formatting, and failures' },
-            { stat: '93%', label: 'of Fortune 500 companies use ATS (SHRM, 2023)' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label}>
               <p className="font-display text-2xl font-bold text-white">{item.stat}</p>
@@ -127,7 +127,7 @@ export default function AtsGuidePage(): JSX.Element {
             {[
               {
                 q: 'What is an ATS and why does it reject CVs?',
-                a: 'An Applicant Tracking System (ATS) is software used by companies to receive, sort, and filter job applications. ATS parses your CV into structured data (name, skills, experience, education) and ranks candidates based on keyword matches with the job description. CVs are rejected when the ATS cannot parse the content (formatting issues) or cannot find the required keywords (content issues). 75% of CVs never reach a human reviewer because of ATS rejection.',
+                a: 'An Applicant Tracking System (ATS) is software used by companies to receive, sort, and filter job applications. ATS parses your CV into structured data (name, skills, experience, education) and ranks candidates based on keyword matches with the job description. CVs are rejected when the ATS cannot parse the content (formatting issues) or cannot find the required keywords (content issues). Most ATS platforms rank rather than auto-reject, so the practical risk is a CV that never surfaces in a recruiter\'s keyword search.',
               },
               {
                 q: 'Which Indian companies use ATS?',
@@ -249,7 +249,7 @@ export default function AtsGuidePage(): JSX.Element {
                   name: 'What is an ATS and how does it work in India?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'An ATS (Applicant Tracking System) is software that receives and filters job applications. It parses your CV for keywords that match the job description and ranks candidates accordingly. Companies like TCS, Infosys, Amazon, Google, Swiggy, and Groww all use ATS. 75% of CVs are rejected by ATS before a human sees them — typically due to formatting issues or missing keywords.',
+                    text: 'An ATS (Applicant Tracking System) is software that receives and filters job applications. It parses your CV for keywords that match the job description and ranks candidates accordingly. Companies like TCS, Infosys, Amazon, Google, Swiggy, and Groww all use ATS. CVs that parse badly or miss the job description\'s keywords rank low and rarely reach a recruiter.',
                   },
                 },
                 {

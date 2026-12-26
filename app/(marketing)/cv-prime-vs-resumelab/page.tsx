@@ -26,6 +26,16 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
+    { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
+    { '@type': 'ListItem', position: 3, name: 'CV Prime vs ResumeLab', item: 'https://cv-prime.in/cv-prime-vs-resumelab' },
+  ],
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -151,7 +161,7 @@ const faqs = [
   },
   {
     q: 'Is ResumeLab worth it for Indian job seekers?',
-    a: "ResumeLab's strong template library is genuinely useful. However, for the Indian job market — where 90%+ of large companies use ATS, where resume conventions differ (CGPA, photo rules, campus placement formats), and where INR pricing matters — CV Prime provides more targeted value: ATS scoring per JD, keyword gap analysis, India-specific guides for 50 roles, and a ₹999 one-time price with no subscription.",
+    a: "ResumeLab's strong template library is genuinely useful. However, for the Indian job market — where most large companies use ATS, where resume conventions differ (CGPA, photo rules, campus placement formats), and where INR pricing matters — CV Prime provides more targeted value: ATS scoring per JD, keyword gap analysis, India-specific guides for 50 roles, and a ₹999 one-time price with no subscription.",
   },
   {
     q: 'How does ResumeLab pricing compare to CV Prime?',
@@ -165,6 +175,10 @@ export default function CvPrimeVsResumeLabPage(): JSX.Element {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* Hero */}

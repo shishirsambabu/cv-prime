@@ -180,6 +180,13 @@ export default function AboutPage(): JSX.Element {
               </div>
             ))}
           </dl>
+          <p className="mt-8 text-sm leading-7 text-slate-300">
+            How we source statistics, compile salary ranges, use AI and correct mistakes is set out in our{' '}
+            <Link href="/editorial-standards" className="font-semibold text-brand underline-offset-4 hover:underline">
+              editorial standards
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

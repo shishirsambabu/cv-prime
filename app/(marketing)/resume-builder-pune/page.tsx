@@ -172,7 +172,7 @@ export default function ResumeBuilderPunePage(): JSX.Element {
             { stat: '4th', label: 'largest IT hub in India by company count' },
             { stat: '200+', label: 'banking and financial services firms in Pune' },
             { stat: '₹7L+', label: 'average IT professional salary in Hinjewadi' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

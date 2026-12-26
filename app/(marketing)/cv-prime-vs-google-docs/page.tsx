@@ -110,7 +110,7 @@ const faqs = [
   },
   {
     q: 'Which is better for a job application — Google Docs or an AI resume builder?',
-    a: 'For basic resume creation, Google Docs works. But for tailoring your resume to each specific job description and checking your ATS match, an AI resume builder like CV Prime is significantly more effective. Studies show resumes tailored to the job description get 2–4x more callbacks. CV Prime automates this tailoring and scores your match before you apply — something Google Docs cannot do.',
+    a: 'For basic resume creation, Google Docs works. But for tailoring your resume to each specific job description and checking your ATS match, an AI resume builder like CV Prime is significantly more effective. Recruiters search their ATS by skill and job title, so a resume that uses the job description\'s terms is easier to find. CV Prime automates this tailoring and scores your match before you apply — something Google Docs cannot do.',
   },
   {
     q: 'Can I convert my Google Docs resume to CV Prime?',
@@ -395,7 +395,7 @@ export default function CvPrimeVsGoogleDocsPage(): JSX.Element {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
-                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/templates' },
+                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
                 { '@type': 'ListItem', position: 3, name: 'CV Prime vs Google Docs', item: 'https://cv-prime.in/cv-prime-vs-google-docs' },
               ],
             },

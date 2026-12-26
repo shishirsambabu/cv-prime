@@ -79,7 +79,7 @@ const dontList = [
   'Don\'t use a functional resume (skills-only, no timeline) — Indian recruiters distrust it and assume you\'re hiding something',
   'Don\'t apply to senior roles in the new field immediately — a lateral move is realistic, a vertical leap in a new industry rarely is',
   'Don\'t ignore ATS — career change resumes are already risky; a poorly formatted PDF that doesn\'t parse is doubly damaging',
-  'Don\'t send the same resume to 50 companies — targeted applications with personalised cover letters convert 3–4x better than mass applying',
+  'Don\'t send the same resume to 50 companies — targeted applications with personalised cover letters work better than mass applying',
 ];
 
 const faqs = [

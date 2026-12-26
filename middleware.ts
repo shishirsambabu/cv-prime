@@ -11,6 +11,21 @@ const protectedPrefixes = [
   '/settings',
 ];
 
+// Non-protected pages whose Server Components still call auth.getUser(). A
+// Server Component cannot write cookies, so if the access token has expired
+// there, supabase-js rotates the refresh token but the new pair is dropped and
+// the browser keeps the now-spent refresh token. The next request that
+// refreshes (any protected route, after Supabase's short reuse window) then
+// presents a revoked token and the user is signed out. Refreshing here, where
+// cookies *can* be written, keeps the rotated session.
+const sessionRefreshPrefixes = ['/pricing', '/print'];
+
+function isSessionRefreshRoute(pathname: string): boolean {
+  return sessionRefreshPrefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 export async function middleware(request: NextRequest): Promise<NextResponse> {
   const host = request.headers.get('host')?.toLowerCase();
   if (host === 'cv-prime.vercel.app') {
@@ -38,7 +53,8 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
   const isAuthPage = pathname === '/login' || pathname === '/signup';
-  if (!protectedRoute && !isAuthPage) {
+  const refreshOnly = isSessionRefreshRoute(pathname);
+  if (!protectedRoute && !isAuthPage && !refreshOnly) {
     return NextResponse.next({ request: { headers: request.headers } });
   }
 
@@ -98,6 +114,12 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     return response;
   }
 
+  // Public pages that read the session server-side only need the refreshed
+  // cookies written above; they must never be redirected.
+  if (refreshOnly) {
+    return response;
+  }
+
   if (!user && protectedRoute) {
     const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('next', `${pathname}${request.nextUrl.search}`);
@@ -135,5 +157,8 @@ export const config = {
     '/settings/:path*',
     '/login',
     '/signup',
+    // Session refresh only (see sessionRefreshPrefixes) - never redirected.
+    '/pricing',
+    '/print/:path*',
   ],
 };

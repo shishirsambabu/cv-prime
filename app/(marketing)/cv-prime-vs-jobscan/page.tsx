@@ -323,7 +323,7 @@ export default function CvPrimeVsJobscanPage(): JSX.Element {
             ))}
           </div>
           <p className="mt-8 text-sm text-slate-400">
-            According to our <Link href="/statistics" className="text-cyan-300 underline hover:text-cyan-200">resume statistics</Link>, Indian job seekers who tailor their CV per job description with keyword alignment see a 40–60% improvement in callback rates — the core outcome both tools aim for.
+            Both tools aim to help you tailor each CV to the job description. We have found no reliable published figure for how much tailoring lifts callbacks; see our <Link href="/statistics" className="text-cyan-300 underline hover:text-cyan-200">source-linked resume statistics</Link> for what is documented.
           </p>
         </div>
       </section>
@@ -474,7 +474,7 @@ export default function CvPrimeVsJobscanPage(): JSX.Element {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
-                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/templates' },
+                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
                 { '@type': 'ListItem', position: 3, name: 'CV Prime vs Jobscan', item: 'https://cv-prime.in/cv-prime-vs-jobscan' },
               ],
             },

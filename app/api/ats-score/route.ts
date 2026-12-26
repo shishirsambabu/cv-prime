@@ -72,12 +72,18 @@ async function saveScore(
   }
 
   const supabase = createClient();
-  const { data: rawCv } = await supabase
+  const { data: rawCv, error: readError } = await supabase
     .from('cvs')
     .select('ats_score_history')
     .eq('id', cvId)
     .eq('user_id', userId)
     .maybeSingle();
+  if (readError) {
+    // Without the stored history, the update below would replace it with this
+    // one score. Skip the write and still return the score the user paid for.
+    console.error('[ats-score] failed to read score history:', readError.message);
+    return [{ score: result.score, createdAt: new Date().toISOString() }];
+  }
   const cv = rawCv as CVScoreHistoryView | null;
 
   const history = [

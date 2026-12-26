@@ -208,7 +208,7 @@ export default function CoverLetterGeneratorPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { stat: '60s', label: 'Average time to generate a tailored cover letter', source: 'CV Prime data, 2025' },
+              { stat: '60s', label: 'Typical time to generate a tailored cover letter', source: 'CV Prime' },
               { stat: '3×', label: 'higher read rate for specific vs generic cover letters', source: 'LinkedIn research, 2024' },
               { stat: '100%', label: 'tailored to your resume + the specific JD — never a template', source: 'CV Prime guarantee' },
             ].map((item) => (

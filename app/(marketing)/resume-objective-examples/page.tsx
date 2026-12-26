@@ -45,7 +45,7 @@ const faqItems = [
   },
   {
     q: 'How long should a resume objective be?',
-    a: 'A resume objective should be 1–3 lines — approximately 30–60 words. Do not exceed 3 lines. Recruiters spend 6 seconds on an initial CV scan; an objective longer than 3 lines wastes space that should go to your experience or skills. For ATS purposes, the objective should include the exact job title you are targeting and 1–2 key skills from the job description.',
+    a: 'A resume objective should be 1–3 lines — approximately 30–60 words. Do not exceed 3 lines. Recruiters skim on the first pass; an objective longer than 3 lines wastes space that should go to your experience or skills. For ATS purposes, the objective should include the exact job title you are targeting and 1–2 key skills from the job description.',
   },
   {
     q: 'What should a fresher include in a resume objective?',

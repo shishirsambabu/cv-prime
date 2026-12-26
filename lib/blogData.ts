@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: '15 ATS Resume Mistakes Getting You Rejected in India (2026)',
     heroSubheading:
-      '75% of resumes never reach a human recruiter. Here are the 15 mistakes that cause ATS rejections — and exactly how to fix them.',
+      'Most rejected resumes were never seen because they parsed badly or missed the job\'s keywords. Here are the 15 mistakes that cause ATS rejections — and exactly how to fix them.',
     sections: [
       {
         heading: 'Formatting Mistakes That Break ATS Parsers',
@@ -100,7 +100,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Does every Indian company use ATS?',
-        a: "90%+ of large Indian companies — IT majors like TCS, Infosys, Wipro, Accenture India, and all major MNCs — use ATS screening. Smaller startups (under 50 employees) and early-stage companies may use manual screening via email, in which case ATS optimisation matters less. For any company with a formal application portal, assume ATS is in use.",
+        a: "Most large Indian companies — IT majors like TCS, Infosys, Wipro, Accenture India, and all major MNCs — use ATS screening. Smaller startups (under 50 employees) and early-stage companies may use manual screening via email, in which case ATS optimisation matters less. For any company with a formal application portal, assume ATS is in use.",
       },
       {
         q: 'Can I use a Canva resume template in India?',
@@ -278,7 +278,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         heading: 'Why Resume Format Matters More Than You Think',
-        body: "Most Indian job seekers treat resume format as an aesthetic choice — which template looks best. It is not. Format is a functional decision that determines whether your resume can be parsed by ATS, whether a recruiter can find what they are looking for in 6 seconds, and whether you are presenting your background in the most persuasive sequence. Research by TheLadders found that recruiters spend an average of 6 seconds on initial CV review — scanning for job title, company, dates, and education in a predictable visual pattern. ATS systems parse your resume into structured data fields: name, contact, current title, company, employment dates, skills, education. The format you choose determines how cleanly that data is extracted. A format that looks great on screen but confuses the ATS parser means your application enters the recruiter's system with missing or garbled data — and you never know it happened.",
+        body: "Most Indian job seekers treat resume format as an aesthetic choice — which template looks best. It is not. Format is a functional decision that determines whether your resume can be parsed by ATS, whether a recruiter can find what they are looking for in a quick skim, and whether you are presenting your background in the most persuasive sequence. A 2018 eye-tracking study by TheLadders measured an average of 7.4 seconds for the initial CV screen — scanning for job title, company, dates, and education in a predictable visual pattern. ATS systems parse your resume into structured data fields: name, contact, current title, company, employment dates, skills, education. The format you choose determines how cleanly that data is extracted. A format that looks great on screen but confuses the ATS parser means your application enters the recruiter's system with missing or garbled data — and you never know it happened.",
         tip: "Test your resume's ATS compatibility before every application: paste the resume text into Notepad or a plain text editor. The text that comes out is roughly what an ATS sees. If it looks like a jumbled mess, your format has a parsing problem.",
       },
       {
@@ -418,7 +418,7 @@ export const blogPosts: BlogPost[] = [
           "Check the role level and adjust tone accordingly. A cover letter for a fresher role should sound eager and specific about learning. A cover letter for a senior role should sound confident and specific about contribution.",
           "Do not mention salary. Unless the job application specifically asks you to state your expected CTC, do not bring it up in the cover letter.",
         ],
-        tip: "Budget 20 minutes per cover letter for tailoring. Most candidates send the same letter everywhere — a moderately tailored letter puts you immediately in the top 20% of applicants.",
+        tip: "Budget 20 minutes per cover letter for tailoring. Most candidates send the same letter everywhere — a moderately tailored letter stands out from the generic ones.",
       },
       {
         heading: 'Full Sample Cover Letter: Software Engineer Applying to a Startup',
@@ -487,7 +487,7 @@ export const blogPosts: BlogPost[] = [
     lastUpdated: '2026-06-19',
     metaTitle: 'LinkedIn Profile India 2026: How to Make Recruiters Come to You',
     metaDescription:
-      'How to optimise your LinkedIn profile for Indian recruiters in 2026. Headline, About section, Experience, and Open to Work settings that increase recruiter contact by 40%.',
+      'How to optimise your LinkedIn profile for Indian recruiters in 2026. Headline, About section, Experience, and Open to Work settings that help recruiters find and contact you.',
     keywords: [
       'linkedin profile india 2026',
       'linkedin optimization india',
@@ -498,11 +498,11 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: 'LinkedIn Profile Guide India 2026: Make Recruiters Come to You',
     heroSubheading:
-      'An optimised LinkedIn profile gets 3x more recruiter views than an average one. Here\'s exactly what to fill, what to say, and how to set up the Open to Work feature correctly.',
+      'An optimised LinkedIn profile is easier for recruiters to find than an average one. Here\'s exactly what to fill, what to say, and how to set up the Open to Work feature correctly.',
     sections: [
       {
         heading: 'Why LinkedIn Matters More Than Ever for Indian Job Seekers',
-        body: "LinkedIn's role in Indian hiring has grown dramatically over the past three years. In 2026, LinkedIn is no longer just a supplementary platform — it is often the primary sourcing tool for Indian recruiters filling mid to senior level roles, and increasingly for fresher hiring at tech companies and startups. According to LinkedIn India Talent Insights (2024), Indian recruiters send 2.5x more InMails than recruiters in any other Asian market. 90%+ of corporate recruiters at large Indian companies — including all major IT firms, MNCs, BFSI companies, and tech startups — actively use LinkedIn Recruiter to source candidates. The platform's algorithm surfaces candidates based on profile completeness, keyword density, endorsements, and activity. An unoptimised profile is effectively invisible. Naukri.com remains important for volume applications in India, particularly for manufacturing, non-tech, and mid-market roles. But for tech, fintech, e-commerce, consulting, and all MNC roles, LinkedIn is where recruiters look first. The two platforms serve different purposes: Naukri for active job applications, LinkedIn for passive discovery. This guide focuses on optimising for LinkedIn's passive discovery — making recruiters come to you.",
+        body: "LinkedIn's role in Indian hiring has grown dramatically over the past three years. In 2026, LinkedIn is no longer just a supplementary platform — it is often the primary sourcing tool for Indian recruiters filling mid to senior level roles, and increasingly for fresher hiring at tech companies and startups. Most corporate recruiters at large Indian companies — including all major IT firms, MNCs, BFSI companies, and tech startups — actively use LinkedIn Recruiter to source candidates. The platform's algorithm surfaces candidates based on profile completeness, keyword density, endorsements, and activity. An unoptimised profile is effectively invisible. Naukri.com remains important for volume applications in India, particularly for manufacturing, non-tech, and mid-market roles. But for tech, fintech, e-commerce, consulting, and all MNC roles, LinkedIn is where recruiters look first. The two platforms serve different purposes: Naukri for active job applications, LinkedIn for passive discovery. This guide focuses on optimising for LinkedIn's passive discovery — making recruiters come to you.",
         tip: "Check your LinkedIn SSI (Social Selling Index) score at linkedin.com/sales/ssi — it gives you a 0–100 score across profile completeness, network, content, and relationships. Scores above 70 correlate with significantly higher recruiter contact rates.",
       },
       {
@@ -537,7 +537,7 @@ export const blogPosts: BlogPost[] = [
           "Alignment: Job titles, company names, employment dates, and overall scope must match exactly between LinkedIn and your resume. Discrepancies in dates or titles are the first thing recruiters check when they see a discrepancy, and mismatches can raise red flags in background verification.",
           "LinkedIn is not length-constrained the way a resume is. Your resume gets 2 bullet points per role. LinkedIn can have 5–8. Use the extra space on LinkedIn to tell more of the story — the context, the team size, the impact beyond what fits on a one-page resume.",
           "LinkedIn is indexed by its search algorithm. Keywords in your Experience section are searchable. Include relevant technologies, methodologies, and role-specific terms in your LinkedIn bullets even if they do not fit in your resume.",
-          "Do not paste your resume bullets verbatim onto LinkedIn. LinkedIn's format and audience are slightly different. Your resume is scanned in 6 seconds; LinkedIn is read by a recruiter who has already decided to look at your profile. Use the space to tell a richer story.",
+          "Do not paste your resume bullets verbatim onto LinkedIn. LinkedIn's format and audience are slightly different. Your resume is skimmed quickly; LinkedIn is read by a recruiter who has already decided to look at your profile. Use the space to tell a richer story.",
           "Add media where possible. LinkedIn allows you to attach presentations, project links, published articles, and certificates to your Experience entries. A live demo link or a Behance portfolio link adds credibility that a resume cannot.",
         ],
         tip: "Run a keyword consistency check: after updating your resume, check that your LinkedIn job titles and dates match exactly. Mismatches between LinkedIn and your resume are a background verification concern that can affect offers at the late stages.",
@@ -577,7 +577,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Should I post content on LinkedIn to get job offers in India?',
-        a: "Posting content is not required to receive recruiter interest, but it dramatically amplifies visibility. A single well-received post (a project walkthrough, a career lesson, a technical insight) can generate 10x your normal profile views for 2–3 days. Indian professionals who post consistently receive 3–5x more recruiter InMails than those who are passive. If writing content feels forced, start with commenting on others' posts — it is indexed by the algorithm and builds visibility with less effort.",
+        a: "Posting content is not required to receive recruiter interest, but it dramatically amplifies visibility. A single well-received post (a project walkthrough, a career lesson, a technical insight) can lift your profile views for a few days. Professionals who post consistently tend to be more visible to recruiters than those who are passive. If writing content feels forced, start with commenting on others' posts — it is indexed by the algorithm and builds visibility with less effort.",
       },
       {
         q: 'Does having LinkedIn Premium help you get more recruiter contact in India?',
@@ -972,7 +972,7 @@ export const blogPosts: BlogPost[] = [
           'AI CV tailoring: Upload your existing resume (PDF or DOCX) + paste a JD. AI rewrites your experience section using exact keywords from the JD. Does not fabricate facts — only uses information you provided.',
           'Templates: 8 ATS-safe templates (Modern, Classic, Minimal, Executive, Creative, Technical, Academic, Premium). All pass ATS parsers — no tables, text boxes, or graphics that break parsing.',
           'Pricing: Free plan includes 3 PDF exports, full ATS scoring, AI rewrites, and all templates. Pro plan at ₹249/month (INR, UPI accepted). Cheapest paid plan of any tool in this list.',
-          'Best for: Freshers, engineers, business professionals, and anyone applying to companies that use ATS screening (which is 90%+ of large Indian companies).',
+          'Best for: Freshers, engineers, business professionals, and anyone applying to companies that use ATS screening (which is most large Indian companies).',
         ],
       },
       {
@@ -1048,7 +1048,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Do AI resume builders actually improve interview callback rates?',
-        a: "Yes, significantly, but only when the AI is actually improving ATS keyword match — not just generating generic text. Research shows that tailored resumes (those with job-description-matched keywords) receive 2–4x higher callback rates than generic resumes. CV Prime's internal data shows an average 40% improvement in ATS score after AI tailoring, which correlates with meaningfully higher callback rates.",
+        a: "Yes, significantly, but only when the AI is actually improving ATS keyword match — not just generating generic text. A tailored resume (one that matches the job description's keywords) is easier for recruiters to find and assess than a generic one, though no tool can guarantee callbacks.",
       },
       {
         q: 'Can I use an AI resume builder for Naukri.com?',
@@ -1152,7 +1152,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: 'How long should a resume summary be?',
-        a: "2–4 lines (50–80 words). Never longer. Recruiters spend 6 seconds on initial resume review — a 6-line summary means they read nothing except your summary before deciding to stop. Keep it tight: one line of professional identity, one line of your best achievement with a metric, one line of core expertise, one line of intent.",
+        a: "2–4 lines (50–80 words). Never longer. Recruiters skim on the first pass, and a 6-line summary uses up most of that attention. Keep it tight: one line of professional identity, one line of your best achievement with a metric, one line of core expertise, one line of intent.",
       },
       {
         q: 'Should I include a resume summary at all?',
@@ -1344,7 +1344,7 @@ export const blogPosts: BlogPost[] = [
           'Include — Technical skills: Programming languages (Python, Java, SQL), frameworks (React, Spring Boot, Django), tools (JIRA, Tableau, Salesforce), platforms (AWS, GCP, Azure), databases (PostgreSQL, MongoDB), methodologies (Agile, Scrum, PRINCE2).',
           'Include — Domain expertise: Relevant domain knowledge that appears in job descriptions. "BFSI domain experience," "B2B SaaS," "supply chain management," "regulatory compliance" — whatever signals you understand the industry context.',
           'Include — Certifications (as skills): AWS Certified Solutions Architect, PMP, CFA Level 1, Google Data Analytics, Six Sigma Black Belt — these are effectively skills that have been tested and certified.',
-          'Do not include — Generic soft skills: "Communication," "teamwork," "leadership," "time management," "problem-solving" without context. These appear on 90% of Indian resumes and signal nothing to a recruiter. If you want to communicate leadership, show it in your experience bullets.',
+          'Do not include — Generic soft skills: "Communication," "teamwork," "leadership," "time management," "problem-solving" without context. They are so common that they signal little to a recruiter. If you want to communicate leadership, show it in your experience bullets.',
           'Do not include — Skills you used once 8 years ago: Only list skills you can discuss competently in an interview today. Being asked "walk me through your experience with Kubernetes" when Kubernetes is on your skills list and you used it briefly in 2019 is an interview failure.',
           'Do not include — Fluency ratings or skill bars: "Python ●●●●○" rating systems are meaningless to recruiters and can confuse ATS parsers. List the skill or do not list it.',
         ],
@@ -1444,7 +1444,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Building the Resume That Gets Through ATS',
-        body: "75% of tech resumes never reach a human recruiter at Indian companies that use ATS. Getting past ATS is step zero — before any other part of your job search strategy matters.",
+        body: "Indian tech employers screen through an ATS, and recruiters search it by keyword — a resume that misses the JD's terms never surfaces. Getting past ATS is step zero — before any other part of your job search strategy matters.",
         items: [
           'Format: Single-column, plain text, no tables or text boxes. Use standard section headings: Work Experience, Education, Skills, Projects. Export as PDF (text-based, not scanned image). For freshers applying to IT services companies, .docx is sometimes preferred — check the specific company\'s application instructions.',
           'Skills section: List all technical skills explicitly — languages (Python, Java, C++), frameworks (React, Spring Boot), databases (MySQL, MongoDB), tools (Git, Docker, JIRA), cloud (AWS, GCP). This is the ATS keyword extraction zone.',
@@ -1470,7 +1470,7 @@ export const blogPosts: BlogPost[] = [
         body: "In India, employee referrals significantly improve interview callback rates at product companies. A referred candidate at Flipkart, Swiggy, or CRED goes into a different screening pool than a cold application. Building a network before you need it is the highest-leverage long-term strategy.",
         items: [
           'Optimise your LinkedIn profile: Professional headshot (not your college photo), headline that targets your next role ("Backend Engineer | Python, Go, Distributed Systems | Seeking SDE-2 role at product companies"), detailed skills section, and featured section with your best project or GitHub. Your LinkedIn profile is the recruiter\'s first impression if they find you through search.',
-          'Connect strategically: Connect with engineers and PMs at your target companies. Do not send connection requests with no note — they get ignored. A personalised note ("I saw your talk on Swiggy\'s ML infra at PyCon — I am exploring backend roles and would love to connect") gets accepted 3–5x more often.',
+          'Connect strategically: Connect with engineers and PMs at your target companies. Do not send connection requests with no note — they get ignored. A personalised note ("I saw your talk on Swiggy\'s ML infra at PyCon — I am exploring backend roles and would love to connect") is far more likely to be accepted.',
           'Post once a week: Share one technical insight, project update, or career lesson per week. Content that performs well for Indian tech professionals: problem-solution posts from your work ("I reduced our database query time from 3s to 80ms — here is how"), open-source contributions, and honest career stories. Consistent posting builds visibility with recruiters who source passively.',
           'DM for referrals: Once you have a connection at a target company, ask for a 15-minute coffee chat to learn about the team — not a referral. Ask about their experience, what they look for in candidates, and what problems the team is solving. After the conversation, if there is mutual interest, the referral request is natural and the person is more likely to advocate for you.',
           'Alumni networks: IIT, NIT, and IIM alumni are extremely helpful in India. Alumni are far more likely to refer someone from their college network. Use your college alumni group on LinkedIn or WhatsApp proactively.',
@@ -1711,7 +1711,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What photo should I use on my LinkedIn profile in India?',
-        a: "A professional headshot — well-lit, facing the camera, neutral or office background, business-casual or formal attire. Not your wedding photo, college farewell photo, or a heavily filtered selfie. LinkedIn profiles with professional photos get 14x more profile views (LinkedIn data, 2024). For Indian professionals: formal or smart casual attire is appropriate for most industries. Finance and legal: formal. Tech and creative: smart casual. A plain background (white, grey, or muted solid colour) works best.",
+        a: "A professional headshot — well-lit, facing the camera, neutral or office background, business-casual or formal attire. Not your wedding photo, college farewell photo, or a heavily filtered selfie. A clear photo makes your profile look complete and easier to recognise. For Indian professionals: formal or smart casual attire is appropriate for most industries. Finance and legal: formal. Tech and creative: smart casual. A plain background (white, grey, or muted solid colour) works best.",
       },
       {
         q: 'Should I add "Open to Work" on LinkedIn?',
@@ -1898,7 +1898,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           'Apply within the first 48 hours of a job posting. Recruiters review applications roughly chronologically — early applicants get more attention. On Naukri, you can sort jobs by date posted — filter to last 24 hours or 48 hours and apply immediately to relevant roles.',
           'Write a specific cover note (not the generic default). When applying on Naukri, you have the option to add a cover note. Most candidates skip this or use the default "I am interested in this role." A 3-sentence custom note ("I noticed your JD mentions X — I have done X at [Company] with Y result. I believe my [specific skill] is directly relevant to [specific problem in JD]. I look forward to discussing this further.") significantly improves response rates for selective applications.',
-          'Do not apply to 200 jobs per day. Naukri may flag mass-applying behaviour. More importantly, quality applications to matched roles outperform spray-and-pray applications by 3–5x in response rate. Set a target of 10–20 well-matched applications per day.',
+          'Do not apply to 200 jobs per day. Naukri may flag mass-applying behaviour. More importantly, quality applications to matched roles outperform spray-and-pray applications. Set a target of 10–20 well-matched applications per day.',
           "Verify the recruiter's activity on the listing. Naukri shows when a job was last viewed by the recruiter. If the listing was last viewed 6 weeks ago, the role may be filled or paused — deprioritise it in favour of actively managed listings.",
           "Check the 'Resume Match' score Naukri shows when you apply. This score reflects how well your profile matches the JD. If it is below 60%, consider revising your profile before applying — or use CV Prime to tailor your resume to this specific JD first.",
         ],
@@ -2125,10 +2125,10 @@ export const blogPosts: BlogPost[] = [
         body: "Building a great engineering resume is step one. Getting it in front of the right people is step two. Here are the most effective application channels for engineering roles in India in 2026.",
         items: [
           "Campus drives (freshers): For BTech/BE freshers, campus placement drives at your college are the primary hiring channel for IT services companies (TCS, Infosys, Wipro). Supplement campus drives with off-campus applications on Naukri, LinkedIn, company career pages, and HireVue-based applications.",
-          "LinkedIn (all levels): For all experienced engineering roles, LinkedIn is the primary sourcing tool. An optimised LinkedIn profile with the correct headline and skills gets 3–5x more recruiter InMails than an unoptimised one. See cv-prime.in/blog/how-to-crack-linkedin-india-2026.",
+          "LinkedIn (all levels): For all experienced engineering roles, LinkedIn is the primary sourcing tool. An optimised LinkedIn profile with the correct headline and skills is far easier for recruiters to find than an unoptimised one. See cv-prime.in/blog/how-to-crack-linkedin-india-2026.",
           "Naukri.com: Still the dominant job portal for engineering roles in non-tech sectors (manufacturing, infrastructure, pharma, oil & gas, BFSI). Keep your Naukri profile updated with a fresh resume every 2 weeks.",
           "Direct company applications: For product companies (Flipkart, Amazon, Google, Microsoft, Swiggy, Razorpay), apply directly through their career portals. These companies source significantly from direct applications and LinkedIn referrals — not Naukri.",
-          "Referrals: At large IT companies and MNCs in India, employee referrals have 2–3x higher interview conversion rates than cold applications. Connect with alumni from your college at target companies and request referrals — most companies have internal referral programmes with ₹10,000–50,000 bonuses for the referring employee, which motivates active referral support.",
+          "Referrals: At large IT companies and MNCs in India, an employee referral usually gets your application more attention than a cold application. Connect with alumni from your college at target companies and request referrals — most companies have internal referral programmes with ₹10,000–50,000 bonuses for the referring employee, which motivates active referral support.",
         ],
         tip: "For product companies in India (especially Bengaluru): Instahyre, Cutshort, and AngelList (Wellfound) are more effective than Naukri for roles at funded startups, SaaS companies, and new-age tech firms. Maintain a profile on these platforms in addition to Naukri and LinkedIn.",
       },
@@ -3696,7 +3696,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Why You Need an ATS Checklist',
         body: 'Most resume mistakes are invisible to the person who wrote the resume. You know what you meant to say — so formatting that breaks ATS parsing or keywords you think you included but missed will not be obvious without a systematic check. This checklist is the equivalent of a pre-flight check: it catches the mistakes that cause silent rejections before you submit, when it is too late to fix them.',
         items: [
-          '75% of resumes are rejected by ATS before a human reads them — most of these rejections are preventable.',
+          'Most ATS "rejections" are really resumes that never surfaced in a recruiter\'s keyword search — and that is preventable.',
           'The average job seeker in India submits 30–50 applications before a callback. A single checklist review that adds 10 minutes per application can cut this to 10–15 applications.',
           'ATS systems cannot tell you what went wrong. Without a checklist, you may repeat the same mistake across dozens of applications without realising it.',
         ],
@@ -3817,11 +3817,10 @@ export const blogPosts: BlogPost[] = [
         heading: 'Why Resume Tailoring Matters (The Data)',
         body: 'A generic resume sent to 50 companies outperforms a tailored resume sent to 10 companies in almost no scenario. The data consistently shows that tailoring — even basic tailoring — dramatically improves both ATS pass rates and recruiter response rates.',
         items: [
-          '68% of Indian job seekers send the same resume to every role — making tailoring an immediate competitive advantage.',
-          'Tailored resumes receive 40% more callbacks than generic resumes submitted to the same roles (CV Prime internal data, 2026).',
-          'ATS keyword match rate jumps from an average of 38% (generic resume) to 71% (tailored resume) when targeted against the specific JD.',
+          'Many applicants send the same resume to every role, so tailoring is a practical way to stand out.',
+          'A tailored resume uses the wording of the job description, so recruiters searching by skill or title are more likely to find it.',
+          'Compare your resume with the specific job description to see which required keywords are missing.',
           'Recruiters spend 6–8 seconds on an initial resume scan. A tailored summary and relevant skills headline instantly signal fit — generic resumes fail this scan.',
-          'CV Prime users who tailor their resume using AI see their ATS scores improve from an average of 44 to 78 in a single tailoring session.',
         ],
         tip: 'Tailoring takes 15–25 minutes per application. For roles you care about, this is always worth the investment. Use AI tools to cut this to 5 minutes.',
       },
@@ -4077,7 +4076,7 @@ export const blogPosts: BlogPost[] = [
     ],
     heroHeading: 'What is ATS? How Applicant Tracking Systems Work — Complete Guide (2026)',
     heroSubheading:
-      '75% of resumes are rejected by ATS before a human reads them. Here is exactly what ATS is, how it works, and why it matters for every job application you send.',
+      '97.8% of Fortune 500 companies use an ATS (Jobscan, 2025). Here is exactly what ATS is, how it works, and why it matters for every job application you send.',
     sections: [
       {
         heading: 'What is ATS? (Applicant Tracking System — Definition)',
@@ -4101,7 +4100,7 @@ export const blogPosts: BlogPost[] = [
           'Stage 4 — Filtering & Ranking: Resumes below a threshold score are filtered out automatically. The remaining resumes are ranked by score. In high-volume postings, only the top 10–20% advance to recruiter review.',
           'Stage 5 — Recruiter Review: A human recruiter reviews the shortlisted resumes in the ATS interface. They see your parsed profile alongside the original document and can move candidates through pipeline stages.',
         ],
-        tip: 'The most critical stage is Stage 3 — keyword matching. 90% of ATS rejections happen because critical job description keywords are absent from the resume, not because the candidate is unqualified.',
+        tip: 'The most critical stage is Stage 3 — keyword matching. A qualified candidate can be missed when critical job description keywords are absent from the resume.',
       },
       {
         heading: 'Why ATS Rejects Resumes: The 5 Main Causes',
@@ -4113,20 +4112,17 @@ export const blogPosts: BlogPost[] = [
           'File format issues: Scanned PDF resumes (photos of a printed document) cannot be parsed at all. Image-heavy PDFs where text is embedded inside graphics cause similar failures. Always submit text-based PDFs or DOCX files.',
           'Experience threshold mismatch: Some ATS systems are configured to filter resumes with fewer years of experience than specified. If the JD says "5+ years" and your resume shows 3 years, automated filtering may occur regardless of actual qualifications.',
         ],
-        tip: 'The single most powerful fix for ATS rejection is tailoring your resume keywords to each job description. A resume that matches 75%+ of the JD\'s critical keywords will pass ATS at virtually any company. Use CV Prime\'s ATS checker to measure your current match score.',
+        tip: 'The single most powerful fix for ATS rejection is tailoring your resume keywords to each job description. No match score guarantees a shortlist, but covering the JD\'s critical keywords makes your resume easier to find. Use CV Prime\'s ATS checker to measure your current match score.',
       },
       {
-        heading: 'ATS Statistics: The Data Behind Resume Rejection',
-        body: 'Research consistently shows that ATS-related rejection is one of the largest structural problems in the modern hiring process — especially in India where application volumes are exceptionally high.',
+        heading: 'ATS Statistics: What Is Sourced and What Is Not',
+        body: 'Many ATS figures repeated online have no study behind them. This is what can be sourced, and what cannot.',
         items: [
-          '75% of resumes are rejected by ATS before a human recruiter ever reads them (source: HR technology research, 2024).',
-          '98% of Fortune 500 companies and the vast majority of large Indian enterprises use ATS software for hiring.',
-          'The average corporate job opening in India receives 250–500 applications through online portals — most processed by ATS.',
-          'Only 2% of applicants who apply online receive an interview invitation — ATS filtering is the primary bottleneck.',
-          'A 40% improvement in callback rate has been observed when resumes are ATS-optimised with targeted keyword matching (CV Prime internal data, 2026).',
-          'ATS software market size globally is projected to reach $3.2 billion by 2026, reflecting how embedded it is in hiring infrastructure.',
+          'The widely quoted "75% of resumes are rejected by ATS" has no published study behind it; it traces to a 2012 sales claim. The real risk is a resume that parses badly or lacks the JD keywords recruiters search for (see cv-prime.in/statistics).',
+          'Jobscan detected an ATS at 97.8% of Fortune 500 companies in 2025. No equivalent audit has been published for Indian companies.',
+          'Matching your keywords to the job description helps your resume surface when recruiters search their ATS.',
         ],
-        tip: 'These statistics explain why two candidates with identical qualifications can have dramatically different application outcomes — one with an ATS-optimised resume, one without.',
+        tip: 'Treat any precise ATS rejection rate with caution unless it links to the original study.',
       },
       {
         heading: 'Which Indian Companies Use ATS?',
@@ -4524,7 +4520,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: '10 min read',
     publishDate: '2026-06-27',
     lastUpdated: '2026-06-27',
-    metaTitle: 'Government Job Resume & Biodata Format India 2026 — SSC, UPSC, PSU, Railway, Bank PO',
+    metaTitle: 'How to Write a Government Job Resume in India (2026 Guide)',
     metaDescription:
       'Complete guide to writing a resume and biodata for government jobs in India 2026. Covers SSC, UPSC, PSU (GATE), Railway, and bank applications. Biodata format vs resume explained. Free template guidance.',
     keywords: [
@@ -5245,13 +5241,13 @@ export const blogPosts: BlogPost[] = [
     metaDescription: 'Complete ATS keywords list for 2026. Find the right resume keywords by role, industry and function — software engineers, MBAs, freshers, marketing, finance, HR and more.',
     keywords: ['ATS keywords list', 'resume keywords', 'what keywords to use in resume', 'ATS resume keywords India', 'keywords for resume 2026'],
     heroHeading: 'ATS Keywords List 2026 — By Role, Industry & Career Stage',
-    heroSubheading: '75% of resumes are rejected by ATS before a human ever reads them — usually because the right keywords are missing. Use this list to match your resume to what the algorithm (and hiring manager) is scanning for.',
+    heroSubheading: 'Recruiters search and rank ATS applicants by keyword — if the right terms are missing, your resume does not surface. Use this list to match your resume to what the algorithm (and hiring manager) is scanning for.',
     sections: [
       {
         heading: 'Why ATS Keywords Matter More Than You Think',
         body: 'Applicant Tracking Systems parse your resume and score it against a keyword checklist extracted from the job description. A resume that scores below the threshold — typically 60–70% keyword match — is filtered out automatically. Adding the right keywords is not keyword-stuffing; it is making sure your genuine skills are expressed in the vocabulary the system recognises.',
         items: [
-          '75% of resumes are rejected by ATS before reaching a recruiter (Jobscan 2025)',
+          '97.8% of Fortune 500 companies use an ATS (Jobscan Fortune 500 audit, 2025)',
           'Resumes with a 70%+ keyword match are 3× more likely to get a callback',
           'Missing even 2–3 critical role-specific keywords can drop your score below the threshold',
           'Synonyms matter: "led" vs "managed" vs "oversaw" — ATS may not equate them',
@@ -5374,127 +5370,6 @@ export const blogPosts: BlogPost[] = [
     ctaHeading: 'Find your missing ATS keywords — free, 30 seconds',
     ctaBody: 'Paste any job description into CV Prime\'s ATS Keyword Matcher. It instantly shows which keywords are in your resume and which are missing — so you can add them before submitting.',
     relatedSlugs: ['ats-resume-mistakes', 'what-is-ats-guide-india-2026', 'how-to-write-skills-section-resume-2026', 'resume-format-india-2026'],
-  },
-  {
-    slug: 'project-manager-resume-guide-india-2026',
-    category: 'Role-Specific Guides',
-    readingTime: '9 min read',
-    publishDate: '2026-06-30',
-    lastUpdated: '2026-06-30',
-    metaTitle: 'Project Manager Resume India 2026 — PMP, Agile & IT PM Guide',
-    metaDescription: 'Write a project manager resume that passes ATS and impresses Indian hiring managers. Includes PMP, Agile, IT PM, and construction PM formats with examples and keyword lists.',
-    keywords: ['project manager resume India', 'PMP resume India', 'project manager resume 2026', 'IT project manager resume India', 'agile project manager resume'],
-    heroHeading: 'Project Manager Resume India 2026 — PMP, Agile & IT PM Guide',
-    heroSubheading: 'Project management roles in India are booming — IT PM, delivery manager, scrum master, and construction PM are all high-demand. Here\'s how to write a resume that gets past ATS and lands you interviews at TCS, Infosys, Wipro, Deloitte, and product companies.',
-    sections: [
-      {
-        heading: 'What Indian Employers Look for in a PM Resume',
-        body: 'Project management hiring in India splits across two tracks: IT/software PM roles (product companies, consulting, BFSI IT) and functional PM roles (construction, manufacturing, infrastructure). Both require a resume that demonstrates delivery track record, not just process knowledge.',
-        items: [
-          'Quantified delivery outcomes: budget saved, timelines met, scope delivered on schedule',
-          'Methodology clarity: Agile/Scrum, PMP (Waterfall), PRINCE2, SAFe, or hybrid',
-          'Stakeholder management evidence: cross-functional teams, client-facing delivery, C-suite reporting',
-          'Tools proficiency: Jira, MS Project, Asana, Trello, Confluence, Monday.com',
-          'Scale indicators: team size, budget managed, number of concurrent projects',
-          'Certifications: PMP, CAPM, CSM, PMI-ACP, PRINCE2, SAFe',
-        ],
-      },
-      {
-        heading: 'Resume Format for Project Managers in India',
-        body: 'Use a reverse-chronological format with a strong 3–4 line professional summary at the top. Most Indian PM roles at the 5–15 year experience level expect a 2-page resume.',
-        items: [
-          'Section order: Summary → Core Competencies → Work Experience → Certifications → Education',
-          'Summary: state your years of experience, domain (IT/infra/product), methodology expertise, and one headline outcome',
-          'Core Competencies: 12–16 keywords in a 2–3 column grid (ATS-critical section)',
-          'Work Experience: 4–6 bullets per role, each starting with a strong verb + metric',
-          'Certifications: list PMP, CSM, etc. with issuing body and validity year',
-          'Education: MBA/B.Tech/B.E. — list CGPA only if above 7.5 or asked',
-        ],
-        tip: 'Avoid listing project phases as separate jobs. If you managed multiple projects at one company, group them under the employer with subheadings or a project table.',
-      },
-      {
-        heading: 'Strong PM Bullet Point Examples',
-        body: 'Transform vague duties into measurable impact using the CAR format (Context → Action → Result).',
-        items: [
-          'Weak: "Managed a digital transformation project" → Strong: "Led ₹4.2Cr digital transformation of ERP systems across 3 business units, delivered 3 months ahead of schedule, reducing manual processing time by 40%"',
-          'Weak: "Worked with cross-functional teams" → Strong: "Coordinated 18-member cross-functional team (Engineering, QA, Design, Legal) to deliver mobile banking app; achieved 98% sprint velocity across 8 sprints"',
-          'Weak: "Responsible for stakeholder communication" → Strong: "Produced weekly C-suite status reports and chaired monthly steering committee for ₹12Cr infrastructure programme; zero escalations across 18-month delivery"',
-          'Weak: "Managed project budget" → Strong: "Managed ₹7.8Cr capex budget with 2.1% underspend; reallocated savings to accelerate Phase 2 delivery by 6 weeks"',
-        ],
-      },
-      {
-        heading: 'Must-Have Keywords for ATS — Project Management',
-        body: 'Include these across your Core Competencies section, summary, and bullet points.',
-        items: [
-          'Methodologies: Agile, Scrum, Waterfall, PRINCE2, SAFe, Kanban, hybrid delivery',
-          'Tools: Jira, MS Project, Confluence, Asana, Trello, Smartsheet, Monday.com, Miro',
-          'Competencies: stakeholder management, risk management, change management, resource planning, scope management',
-          'Certifications (text): PMP, CAPM, CSM (Certified Scrum Master), PMI-ACP, PRINCE2 Practitioner, SAFe Agilist',
-          'IT-specific: SDLC, sprint planning, velocity, release management, SLA, cloud migration, vendor management',
-          'Metrics: on-time delivery, budget variance, earned value management (EVM), NPS, CSAT',
-        ],
-      },
-      {
-        heading: 'PMP Certification on Your Resume',
-        body: 'If you hold a PMP, place it prominently — in your resume headline, summary, and certifications section. Indian IT companies specifically filter for PMP on Naukri and LinkedIn.',
-        items: [
-          'Headline example: "PMP-Certified IT Project Manager | Agile | Digital Transformation | 9 Years"',
-          'Summary mention: "PMP-certified project manager with 9 years delivering IT transformation projects..."',
-          'Certifications section: "Project Management Professional (PMP) — PMI, 2023–2026 (Renewal)"',
-          'If pursuing PMP: "PMI PMP — In Progress, Exam Scheduled Q3 2026" is acceptable for senior roles',
-          'CSM + PMP together is a strong combination for Agile-heavy companies like product startups',
-        ],
-        tip: 'If you do not have a PMP yet, a CSM (Certified Scrum Master) or PMI-ACP is accepted for Agile PM and delivery manager roles at most Indian IT and product companies.',
-      },
-      {
-        heading: 'Salary Expectations for Project Managers in India (2026)',
-        body: 'Compensation varies significantly by domain, company type, and whether you have a PMP.',
-        items: [
-          'Junior PM / Associate PM (2–4 yrs): ₹6L–₹14L (IT services), ₹10L–₹20L (product companies)',
-          'Mid PM (5–8 yrs): ₹14L–₹28L (IT services), ₹22L–₹45L (product/consulting)',
-          'Senior PM / Delivery Manager (9–15 yrs): ₹28L–₹55L (IT services), ₹45L–₹90L (MNC/product)',
-          'Programme Manager / Director (15+ yrs): ₹60L–₹1.5Cr at tier-1 companies',
-          'PMP-certified PMs typically command 15–25% premium over non-certified peers at same experience level',
-        ],
-      },
-      {
-        heading: 'Common Mistakes on Project Manager Resumes in India',
-        body: 'These are the patterns that tank good PM resumes in ATS screening and recruiter review.',
-        items: [
-          'Listing activities instead of outcomes ("Conducted stand-ups" has zero weight; "Maintained 94% sprint goal achievement across 12 sprints" does)',
-          'Omitting team and budget scale — two of the first filters recruiters apply',
-          'Using "PM" abbreviation without spelling out "Project Manager" at least once (ATS may not equate them)',
-          'One-page resume at 8+ years of experience — Indian PM roles expect 2 pages at this level',
-          'Not specifying methodology — "managed projects" tells a recruiter nothing about whether you fit their Agile vs Waterfall environment',
-          'Listing PMP in Education instead of a dedicated Certifications section',
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: 'Should I use a functional or chronological resume format as a project manager in India?',
-        a: 'Chronological (reverse-chronological) is strongly preferred by Indian recruiters and ATS systems. Functional resumes that group skills without clear employment timelines raise red flags. If you have gaps to address, add a brief explanation in your cover letter or summary rather than switching format.',
-      },
-      {
-        q: 'How do I show project management experience if I do not have a PM title yet?',
-        a: 'Focus on PM activities in your bullet points: led a team, managed a deadline, coordinated stakeholders, tracked budget. Add a Core Competencies section with PM keywords. Pursue a CSM or PMI-ACP to signal intent. Many Indian companies hire developers or BAs into PM roles based on demonstrated PM activities rather than title.',
-      },
-      {
-        q: 'Is PMP certification mandatory for project manager jobs in India?',
-        a: 'Not mandatory, but increasingly expected above 7–8 years of experience at MNCs, consulting firms, and large IT services companies. For product startups, CSM or PMI-ACP is often preferred. For government/PSU projects, PRINCE2 is sometimes specified. For early-career roles (under 5 years), no certification is expected — outcomes matter more.',
-      },
-      {
-        q: 'Should I include all projects I have managed or only the most important ones?',
-        a: 'Include the 2–3 most impactful projects per employer, not an exhaustive list. Recruiters spend 6–10 seconds on initial screening — a tight, high-impact selection lands better than a comprehensive log. Prioritise projects with the largest budget, team, complexity, or outcome.',
-      },
-      {
-        q: 'What is the best resume format for an IT project manager resume in India?',
-        a: 'Use a clean, single-column ATS-safe format. No tables, text boxes, or graphics. Font size 10–12pt, margins 0.75–1 inch. The preferred structure is: Headline → Summary (3–4 lines) → Core Competencies (2-column grid) → Work Experience (reverse-chronological) → Certifications → Education. Save as PDF unless the JD specifies Word.',
-      },
-    ],
-    ctaHeading: 'Build your project manager resume with CV Prime — free',
-    ctaBody: 'CV Prime\'s AI tailors your project manager resume to the specific JD — adding missing PM keywords, strengthening bullet points, and generating an ATS score so you know exactly where you stand before you apply.',
-    relatedSlugs: ['ats-resume-mistakes', 'how-to-write-resume-summary-2026', 'how-to-write-skills-section-resume-2026', 'business-analyst-resume-india-2026'],
   },
   {
     slug: 'consultant-resume-india-2026',
