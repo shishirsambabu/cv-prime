@@ -243,7 +243,7 @@ export default function ITResumeBuilderPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-4xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">6 rules for a strong IT resume in India</h2>
-          <p className="mt-3 text-slate-400">Follow these rules and your IT resume will outperform 80% of applications for the same role.</p>
+          <p className="mt-3 text-slate-400">Follow these rules to make your IT resume easier to parse, search and shortlist.</p>
           <div className="mt-8 space-y-5">
             {itResumeRules.map((r, i) => (
               <div key={r.rule} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">

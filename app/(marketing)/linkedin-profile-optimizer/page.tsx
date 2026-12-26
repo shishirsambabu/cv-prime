@@ -115,7 +115,7 @@ export default function LinkedInProfileOptimizerPage(): JSX.Element {
             Optimise your LinkedIn profile to get found by Indian recruiters
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            80% of Indian recruiters use LinkedIn to source candidates. The right headline, keywords, and settings can triple your recruiter InMail — without applying to a single job.
+            Recruiters search LinkedIn by job title, skill, and location. The right headline, keywords, and settings help you appear in those searches — without applying to a single job.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link

@@ -278,7 +278,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         heading: 'Why Resume Format Matters More Than You Think',
-        body: "Most Indian job seekers treat resume format as an aesthetic choice — which template looks best. It is not. Format is a functional decision that determines whether your resume can be parsed by ATS, whether a recruiter can find what they are looking for in 6 seconds, and whether you are presenting your background in the most persuasive sequence. Research by TheLadders found that recruiters spend an average of 6 seconds on initial CV review — scanning for job title, company, dates, and education in a predictable visual pattern. ATS systems parse your resume into structured data fields: name, contact, current title, company, employment dates, skills, education. The format you choose determines how cleanly that data is extracted. A format that looks great on screen but confuses the ATS parser means your application enters the recruiter's system with missing or garbled data — and you never know it happened.",
+        body: "Most Indian job seekers treat resume format as an aesthetic choice — which template looks best. It is not. Format is a functional decision that determines whether your resume can be parsed by ATS, whether a recruiter can find what they are looking for in a quick skim, and whether you are presenting your background in the most persuasive sequence. A 2018 eye-tracking study by TheLadders measured an average of 7.4 seconds for the initial CV screen — scanning for job title, company, dates, and education in a predictable visual pattern. ATS systems parse your resume into structured data fields: name, contact, current title, company, employment dates, skills, education. The format you choose determines how cleanly that data is extracted. A format that looks great on screen but confuses the ATS parser means your application enters the recruiter's system with missing or garbled data — and you never know it happened.",
         tip: "Test your resume's ATS compatibility before every application: paste the resume text into Notepad or a plain text editor. The text that comes out is roughly what an ATS sees. If it looks like a jumbled mess, your format has a parsing problem.",
       },
       {
@@ -418,7 +418,7 @@ export const blogPosts: BlogPost[] = [
           "Check the role level and adjust tone accordingly. A cover letter for a fresher role should sound eager and specific about learning. A cover letter for a senior role should sound confident and specific about contribution.",
           "Do not mention salary. Unless the job application specifically asks you to state your expected CTC, do not bring it up in the cover letter.",
         ],
-        tip: "Budget 20 minutes per cover letter for tailoring. Most candidates send the same letter everywhere — a moderately tailored letter puts you immediately in the top 20% of applicants.",
+        tip: "Budget 20 minutes per cover letter for tailoring. Most candidates send the same letter everywhere — a moderately tailored letter stands out from the generic ones.",
       },
       {
         heading: 'Full Sample Cover Letter: Software Engineer Applying to a Startup',
@@ -537,7 +537,7 @@ export const blogPosts: BlogPost[] = [
           "Alignment: Job titles, company names, employment dates, and overall scope must match exactly between LinkedIn and your resume. Discrepancies in dates or titles are the first thing recruiters check when they see a discrepancy, and mismatches can raise red flags in background verification.",
           "LinkedIn is not length-constrained the way a resume is. Your resume gets 2 bullet points per role. LinkedIn can have 5–8. Use the extra space on LinkedIn to tell more of the story — the context, the team size, the impact beyond what fits on a one-page resume.",
           "LinkedIn is indexed by its search algorithm. Keywords in your Experience section are searchable. Include relevant technologies, methodologies, and role-specific terms in your LinkedIn bullets even if they do not fit in your resume.",
-          "Do not paste your resume bullets verbatim onto LinkedIn. LinkedIn's format and audience are slightly different. Your resume is scanned in 6 seconds; LinkedIn is read by a recruiter who has already decided to look at your profile. Use the space to tell a richer story.",
+          "Do not paste your resume bullets verbatim onto LinkedIn. LinkedIn's format and audience are slightly different. Your resume is skimmed quickly; LinkedIn is read by a recruiter who has already decided to look at your profile. Use the space to tell a richer story.",
           "Add media where possible. LinkedIn allows you to attach presentations, project links, published articles, and certificates to your Experience entries. A live demo link or a Behance portfolio link adds credibility that a resume cannot.",
         ],
         tip: "Run a keyword consistency check: after updating your resume, check that your LinkedIn job titles and dates match exactly. Mismatches between LinkedIn and your resume are a background verification concern that can affect offers at the late stages.",
@@ -577,7 +577,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Should I post content on LinkedIn to get job offers in India?',
-        a: "Posting content is not required to receive recruiter interest, but it dramatically amplifies visibility. A single well-received post (a project walkthrough, a career lesson, a technical insight) can generate 10x your normal profile views for 2–3 days. Professionals who post consistently tend to be more visible to recruiters than those who are passive. If writing content feels forced, start with commenting on others' posts — it is indexed by the algorithm and builds visibility with less effort.",
+        a: "Posting content is not required to receive recruiter interest, but it dramatically amplifies visibility. A single well-received post (a project walkthrough, a career lesson, a technical insight) can lift your profile views for a few days. Professionals who post consistently tend to be more visible to recruiters than those who are passive. If writing content feels forced, start with commenting on others' posts — it is indexed by the algorithm and builds visibility with less effort.",
       },
       {
         q: 'Does having LinkedIn Premium help you get more recruiter contact in India?',
@@ -1152,7 +1152,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: 'How long should a resume summary be?',
-        a: "2–4 lines (50–80 words). Never longer. Recruiters spend 6 seconds on initial resume review — a 6-line summary means they read nothing except your summary before deciding to stop. Keep it tight: one line of professional identity, one line of your best achievement with a metric, one line of core expertise, one line of intent.",
+        a: "2–4 lines (50–80 words). Never longer. Recruiters skim on the first pass, and a 6-line summary uses up most of that attention. Keep it tight: one line of professional identity, one line of your best achievement with a metric, one line of core expertise, one line of intent.",
       },
       {
         q: 'Should I include a resume summary at all?',
@@ -1344,7 +1344,7 @@ export const blogPosts: BlogPost[] = [
           'Include — Technical skills: Programming languages (Python, Java, SQL), frameworks (React, Spring Boot, Django), tools (JIRA, Tableau, Salesforce), platforms (AWS, GCP, Azure), databases (PostgreSQL, MongoDB), methodologies (Agile, Scrum, PRINCE2).',
           'Include — Domain expertise: Relevant domain knowledge that appears in job descriptions. "BFSI domain experience," "B2B SaaS," "supply chain management," "regulatory compliance" — whatever signals you understand the industry context.',
           'Include — Certifications (as skills): AWS Certified Solutions Architect, PMP, CFA Level 1, Google Data Analytics, Six Sigma Black Belt — these are effectively skills that have been tested and certified.',
-          'Do not include — Generic soft skills: "Communication," "teamwork," "leadership," "time management," "problem-solving" without context. These appear on 90% of Indian resumes and signal nothing to a recruiter. If you want to communicate leadership, show it in your experience bullets.',
+          'Do not include — Generic soft skills: "Communication," "teamwork," "leadership," "time management," "problem-solving" without context. They are so common that they signal little to a recruiter. If you want to communicate leadership, show it in your experience bullets.',
           'Do not include — Skills you used once 8 years ago: Only list skills you can discuss competently in an interview today. Being asked "walk me through your experience with Kubernetes" when Kubernetes is on your skills list and you used it briefly in 2019 is an interview failure.',
           'Do not include — Fluency ratings or skill bars: "Python ●●●●○" rating systems are meaningless to recruiters and can confuse ATS parsers. List the skill or do not list it.',
         ],
@@ -1711,7 +1711,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What photo should I use on my LinkedIn profile in India?',
-        a: "A professional headshot — well-lit, facing the camera, neutral or office background, business-casual or formal attire. Not your wedding photo, college farewell photo, or a heavily filtered selfie. LinkedIn profiles with professional photos get 14x more profile views (LinkedIn data, 2024). For Indian professionals: formal or smart casual attire is appropriate for most industries. Finance and legal: formal. Tech and creative: smart casual. A plain background (white, grey, or muted solid colour) works best.",
+        a: "A professional headshot — well-lit, facing the camera, neutral or office background, business-casual or formal attire. Not your wedding photo, college farewell photo, or a heavily filtered selfie. A clear photo makes your profile look complete and easier to recognise. For Indian professionals: formal or smart casual attire is appropriate for most industries. Finance and legal: formal. Tech and creative: smart casual. A plain background (white, grey, or muted solid colour) works best.",
       },
       {
         q: 'Should I add "Open to Work" on LinkedIn?',
@@ -2128,7 +2128,7 @@ export const blogPosts: BlogPost[] = [
           "LinkedIn (all levels): For all experienced engineering roles, LinkedIn is the primary sourcing tool. An optimised LinkedIn profile with the correct headline and skills is far easier for recruiters to find than an unoptimised one. See cv-prime.in/blog/how-to-crack-linkedin-india-2026.",
           "Naukri.com: Still the dominant job portal for engineering roles in non-tech sectors (manufacturing, infrastructure, pharma, oil & gas, BFSI). Keep your Naukri profile updated with a fresh resume every 2 weeks.",
           "Direct company applications: For product companies (Flipkart, Amazon, Google, Microsoft, Swiggy, Razorpay), apply directly through their career portals. These companies source significantly from direct applications and LinkedIn referrals — not Naukri.",
-          "Referrals: At large IT companies and MNCs in India, employee referrals have 2–3x higher interview conversion rates than cold applications. Connect with alumni from your college at target companies and request referrals — most companies have internal referral programmes with ₹10,000–50,000 bonuses for the referring employee, which motivates active referral support.",
+          "Referrals: At large IT companies and MNCs in India, an employee referral usually gets your application more attention than a cold application. Connect with alumni from your college at target companies and request referrals — most companies have internal referral programmes with ₹10,000–50,000 bonuses for the referring employee, which motivates active referral support.",
         ],
         tip: "For product companies in India (especially Bengaluru): Instahyre, Cutshort, and AngelList (Wellfound) are more effective than Naukri for roles at funded startups, SaaS companies, and new-age tech firms. Maintain a profile on these platforms in addition to Naukri and LinkedIn.",
       },
@@ -4112,20 +4112,17 @@ export const blogPosts: BlogPost[] = [
           'File format issues: Scanned PDF resumes (photos of a printed document) cannot be parsed at all. Image-heavy PDFs where text is embedded inside graphics cause similar failures. Always submit text-based PDFs or DOCX files.',
           'Experience threshold mismatch: Some ATS systems are configured to filter resumes with fewer years of experience than specified. If the JD says "5+ years" and your resume shows 3 years, automated filtering may occur regardless of actual qualifications.',
         ],
-        tip: 'The single most powerful fix for ATS rejection is tailoring your resume keywords to each job description. A resume that matches 75%+ of the JD\'s critical keywords will pass ATS at virtually any company. Use CV Prime\'s ATS checker to measure your current match score.',
+        tip: 'The single most powerful fix for ATS rejection is tailoring your resume keywords to each job description. No match score guarantees a shortlist, but covering the JD\'s critical keywords makes your resume easier to find. Use CV Prime\'s ATS checker to measure your current match score.',
       },
       {
-        heading: 'ATS Statistics: The Data Behind Resume Rejection',
-        body: 'Research consistently shows that ATS-related rejection is one of the largest structural problems in the modern hiring process — especially in India where application volumes are exceptionally high.',
+        heading: 'ATS Statistics: What Is Sourced and What Is Not',
+        body: 'Many ATS figures repeated online have no study behind them. This is what can be sourced, and what cannot.',
         items: [
           'The widely quoted "75% of resumes are rejected by ATS" has no published study behind it; it traces to a 2012 sales claim. The real risk is a resume that parses badly or lacks the JD keywords recruiters search for (see cv-prime.in/statistics).',
-          '98% of Fortune 500 companies and the vast majority of large Indian enterprises use ATS software for hiring.',
-          'The average corporate job opening in India receives 250–500 applications through online portals — most processed by ATS.',
-          'Only 2% of applicants who apply online receive an interview invitation — ATS filtering is the primary bottleneck.',
+          'Jobscan detected an ATS at 97.8% of Fortune 500 companies in 2025. No equivalent audit has been published for Indian companies.',
           'Matching your keywords to the job description helps your resume surface when recruiters search their ATS.',
-          'ATS software market size globally is projected to reach $3.2 billion by 2026, reflecting how embedded it is in hiring infrastructure.',
         ],
-        tip: 'These statistics explain why two candidates with identical qualifications can have dramatically different application outcomes — one with an ATS-optimised resume, one without.',
+        tip: 'Treat any precise ATS rejection rate with caution unless it links to the original study.',
       },
       {
         heading: 'Which Indian Companies Use ATS?',

@@ -77,7 +77,7 @@ const faqs = [
   },
   {
     q: 'How long should a resume summary be?',
-    a: '3–4 lines, or 40–80 words. Recruiters spend an average of 6 seconds on initial review. A summary longer than 4 lines will not be fully read — the information beyond line 3 is invisible to most screeners.',
+    a: '3–4 lines, or 40–80 words. Recruiters averaged 7.4 seconds on the first pass in a 2018 TheLadders study. A summary longer than 4 lines is likely to be skimmed rather than read.',
   },
   {
     q: 'What is the difference between a resume summary and a resume objective?',

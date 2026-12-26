@@ -236,7 +236,7 @@ const sections: Array<{ heading: string; terms: GlossaryTerm[] }> = [
     terms: [
       {
         term: 'Reverse Chronological Format',
-        definition: 'The standard resume format — listing work experience from most recent to oldest. It is the most ATS-compatible and recruiter-preferred format because it immediately shows career progression. Used by 90%+ of successful resumes across all industries and experience levels. The only cases where deviation is considered: career changers (hybrid format) and students with no experience (education-forward layout).',
+        definition: 'The standard resume format — listing work experience from most recent to oldest. It is the most ATS-compatible and recruiter-preferred format because it immediately shows career progression. It suits most industries and experience levels. The only cases where deviation is considered: career changers (hybrid format) and students with no experience (education-forward layout).',
         importance: 'critical',
         relatedTerms: ['Hybrid format', 'Functional format', 'Career change resume'],
       },

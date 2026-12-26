@@ -114,7 +114,7 @@ export default function ATSFriendlyCVPage(): JSX.Element {
             <h2 className="font-display text-3xl font-bold sm:text-4xl">
               6 things that kill your CV in ATS
             </h2>
-            <p className="mt-4 text-slate-400">Avoid these and you&apos;re already ahead of 60% of applicants</p>
+            <p className="mt-4 text-slate-400">Check your CV for each of these before you apply</p>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {atsKillers.map((item) => (

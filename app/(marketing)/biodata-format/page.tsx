@@ -342,7 +342,7 @@ export default function BiodataFormatPage(): JSX.Element {
             Build an ATS-optimised resume — not a biodata
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            For corporate, tech, and MNC jobs in India, a keyword-optimised resume is 10x more effective than a biodata. CV Prime builds it for free.
+            For corporate, tech, and MNC jobs in India, employers expect a keyword-optimised resume, not a biodata. CV Prime builds it for free.
           </p>
           <Link
             href="/signup?next=/ai-cv"

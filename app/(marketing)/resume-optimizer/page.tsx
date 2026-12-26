@@ -106,25 +106,21 @@ const optimizationChecks = [
 const commonIssues = [
   {
     issue: 'Missing keywords',
-    frequency: '72% of resumes',
-    impact: "The single biggest cause of ATS rejection — your resume doesn't use the same words as the JD",
+    impact: "Recruiters search the ATS by keyword, so a resume that skips the JD's terms is harder to find",
     fix: 'CV Prime shows you exactly which JD keywords are missing and where to add them',
   },
   {
     issue: 'Vague bullets',
-    frequency: '65% of resumes',
     impact: 'Generic duties without metrics get low recruiter ratings even after passing ATS',
     fix: 'AI rewrites each weak bullet with a strong verb, specific output, and quantified result',
   },
   {
     issue: 'No skills section',
-    frequency: '38% of resumes',
     impact: 'ATS systems struggle to classify resumes without a dedicated, labelled Skills section',
     fix: 'CV Prime adds a keyword-matched skills section tailored to the JD automatically',
   },
   {
     issue: 'Table/column formatting',
-    frequency: '29% of resumes',
     impact: 'Two-column and table-based layouts corrupt ATS parsing — skills end up merged with dates',
     fix: 'All CV Prime templates use single-column, ATS-safe formatting by design',
   },
@@ -256,9 +252,9 @@ export default function ResumeOptimizerPage(): JSX.Element {
       <section className="bg-white/[0.04] px-5 py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-12 text-center">
-            <h2 className="mb-3 text-3xl font-bold tracking-tight">The most common issues the optimizer finds</h2>
+            <h2 className="mb-3 text-3xl font-bold tracking-tight">Common issues to fix first</h2>
             <p className="text-lg text-slate-300">
-              These 4 issues cause the majority of ATS rejections at Indian companies in 2026.
+              These 4 issues make a resume harder for an ATS to parse and for a recruiter to find.
             </p>
           </div>
           <div className="overflow-x-auto">
@@ -266,7 +262,6 @@ export default function ResumeOptimizerPage(): JSX.Element {
               <thead>
                 <tr className="border-b border-white/10 text-left">
                   <th className="pb-4 pr-4 text-sm font-bold text-slate-400 uppercase tracking-wide">Issue</th>
-                  <th className="pb-4 pr-4 text-sm font-bold text-slate-400 uppercase tracking-wide">How common</th>
                   <th className="pb-4 pr-4 text-sm font-bold text-slate-400 uppercase tracking-wide">Impact</th>
                   <th className="pb-4 text-sm font-bold text-slate-400 uppercase tracking-wide">CV Prime fix</th>
                 </tr>
@@ -275,7 +270,6 @@ export default function ResumeOptimizerPage(): JSX.Element {
                 {commonIssues.map((row, i) => (
                   <tr key={row.issue} className={i < commonIssues.length - 1 ? 'border-b border-white/10' : ''}>
                     <td className="py-4 pr-4 font-bold text-white">{row.issue}</td>
-                    <td className="py-4 pr-4 text-sm font-medium text-red-600">{row.frequency}</td>
                     <td className="py-4 pr-4 text-sm text-slate-300">{row.impact}</td>
                     <td className="py-4 text-sm text-emerald-300">{row.fix}</td>
                   </tr>

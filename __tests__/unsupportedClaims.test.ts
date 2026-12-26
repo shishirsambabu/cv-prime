@@ -1,0 +1,38 @@
+import fs from 'fs';
+import path from 'path';
+
+// Claims removed because no primary source could be found. Sourced figures live in lib/verifiedStats.ts.
+const BANNED: RegExp[] = [
+  /40[–-]60% improvement in callback/i,
+  /\d+% of (applicants|applications for the same role)/i,
+  /top \d+% of applicants/i,
+  /frequency: '\d+% of resumes'/i,
+  /recruiters (typically )?spend (an average of )?6 seconds/i,
+  /\d+% of your resume(\\?'|&apos;)s weight/i,
+  /\d+x more (effective|profile views)/i,
+  /triple your recruiter/i,
+];
+
+function sourceFiles(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(full);
+    return /\.tsx?$/.test(entry.name) ? [full] : [];
+  });
+}
+
+describe('unsupported marketing claims', () => {
+  it('does not reintroduce statistics that have no traceable source', () => {
+    const root = path.join(__dirname, '..');
+    // These files quote debunked claims in order to correct them.
+    const debunking = ['lib/verifiedStats.ts', 'app/(marketing)/ats-report-2026/page.tsx'];
+    const hits = ['app/(marketing)', 'lib', 'components']
+      .flatMap((dir) => sourceFiles(path.join(root, dir)))
+      .filter((file) => !debunking.includes(path.relative(root, file)))
+      .flatMap((file) => {
+        const text = fs.readFileSync(file, 'utf8');
+        return BANNED.filter((re) => re.test(text)).map((re) => `${path.relative(root, file)}: ${re}`);
+      });
+    expect(hits).toEqual([]);
+  });
+});

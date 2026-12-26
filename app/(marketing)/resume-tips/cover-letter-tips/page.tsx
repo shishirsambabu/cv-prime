@@ -60,7 +60,7 @@ const dos = [
   { tip: 'Quantify at least one achievement', detail: 'Even freshers can use marks, projects, or internship outcomes: "Built a Django app used by 300 college students" beats "developed a web project."' },
   { tip: 'Use the hiring manager\'s name if you can find it', detail: 'LinkedIn takes 60 seconds. "Dear Priya Sharma" is dramatically more personal than "Dear Hiring Manager."' },
   { tip: 'Keep it under 250 words (300 for senior roles)', detail: 'Indian hiring managers receive hundreds of applications. A letter that fits comfortably on screen — without scrolling — gets read. One that doesn\'t, often doesn\'t.' },
-  { tip: 'Research the company before you write a word', detail: 'Reference a recent product launch, earnings report, or funding round. This single step puts you in the top 5% of applicants.' },
+  { tip: 'Research the company before you write a word', detail: 'Reference a recent product launch, earnings report, or funding round. It shows the letter was written for this company, not sent to fifty.' },
   { tip: 'End with a specific, confident ask', detail: '"I would welcome a 20-minute call to discuss how my experience applies to this role" is far stronger than "I look forward to hearing from you."' },
   { tip: 'Match the tone of the company', detail: 'A cover letter to Zepto or CRED can be punchy and direct. One to Tata Consultancy Services or Deloitte India should be slightly more formal. Read their careers page and Glassdoor reviews first.' },
 ];

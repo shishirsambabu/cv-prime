@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const formatTypes = [
   {
     name: 'Reverse-chronological format',
-    best: 'Best for 95% of job seekers — the default choice for India',
+    best: 'Best for most job seekers — the default choice for India',
     atsScore: 'Excellent',
     atsColor: 'text-green-700 bg-green-50',
     structure: ['Contact information', 'Professional summary (3 lines)', 'Work experience (most recent first)', 'Education', 'Skills', 'Certifications / Achievements'],
@@ -114,7 +114,7 @@ const sectionOrder = [
 const faqs = [
   {
     q: 'What is the best resume format for India in 2026?',
-    a: 'Reverse-chronological format is the best choice for 95% of job seekers in India. It lists your most recent experience first, is ATS-parseable, and is what Indian recruiters expect. Use combination format only if you have 8+ years of experience with a strong skills profile to lead with.',
+    a: 'Reverse-chronological format is the best choice for most job seekers in India. It lists your most recent experience first, is ATS-parseable, and is what Indian recruiters expect. Use combination format only if you have 8+ years of experience with a strong skills profile to lead with.',
   },
   {
     q: 'Should I use a single-column or two-column resume format?',

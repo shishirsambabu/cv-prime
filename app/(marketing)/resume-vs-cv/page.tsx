@@ -108,7 +108,7 @@ export default function ResumeVsCVPage(): JSX.Element {
             Resume vs CV — what&apos;s the difference and which should you use?
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            In India, &ldquo;CV&rdquo; and &ldquo;resume&rdquo; mean the same thing in 95% of job applications. Here&apos;s when the distinction actually matters — and how to build either one free with AI.
+            In India, &ldquo;CV&rdquo; and &ldquo;resume&rdquo; mean the same thing in most job applications. Here&apos;s when the distinction actually matters — and how to build either one free with AI.
           </p>
           <Link
             href="/signup?next=/ai-cv"

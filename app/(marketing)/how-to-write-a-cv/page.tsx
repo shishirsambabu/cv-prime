@@ -83,7 +83,7 @@ const howToSchema = {
   totalTime: 'PT45M',
   tool: [{ '@type': 'HowToTool', name: 'CV Prime (free AI CV builder)' }],
   step: [
-    { '@type': 'HowToStep', position: 1, name: 'Choose the right CV format', text: 'Use reverse-chronological format for 95% of roles. Contact → Summary → Work Experience → Education → Skills → Certifications.', url: 'https://cv-prime.in/resume-format' },
+    { '@type': 'HowToStep', position: 1, name: 'Choose the right CV format', text: 'Use reverse-chronological format for most roles. Contact → Summary → Work Experience → Education → Skills → Certifications.', url: 'https://cv-prime.in/resume-format' },
     { '@type': 'HowToStep', position: 2, name: 'Write your contact section', text: 'Name, phone (Indian mobile), email, city, LinkedIn URL, GitHub (for tech roles). No photo, no date of birth.', url: 'https://cv-prime.in/how-to-write-a-cv' },
     { '@type': 'HowToStep', position: 3, name: 'Write your summary or objective', text: 'Experienced: 2–3 line professional summary with your strongest credential. Fresher: 2–3 line career objective with your best qualification and target role.', url: 'https://cv-prime.in/resume-tips/resume-summary' },
     { '@type': 'HowToStep', position: 4, name: 'Write your work experience', text: 'Each role: company, job title, dates, and 3–5 outcome-driven bullets using action verbs and metrics.', url: 'https://cv-prime.in/resume-tips/work-experience' },
@@ -311,7 +311,7 @@ export default function HowToWriteACVPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">The right CV format for India 2026</h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            Use reverse-chronological format for 95% of Indian corporate and tech job applications. This is what ATS
+            Use reverse-chronological format for most Indian corporate and tech job applications. This is what ATS
             systems (Taleo, Workday, Greenhouse, Darwinbox) expect, and what Indian recruiters read most efficiently.
           </p>
 
