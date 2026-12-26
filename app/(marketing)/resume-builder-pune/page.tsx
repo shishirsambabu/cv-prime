@@ -86,7 +86,7 @@ const faqs = [
   },
   {
     q: 'What salary can I expect as a software engineer in Pune?',
-    a: 'Pune software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹8L. Mid-level / 2–5 years: ₹10L–₹25L. Senior / 5–8 years: ₹20L–₹45L. Principal level at product companies: ₹40L–₹80L+. Salaries at Hinjewadi IT services companies are typically 10–15% lower than Bangalore equivalents, but the cost of living in Pune is also 20–30% lower, making the effective compensation comparable.',
+    a: 'Pune software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹8L. Mid-level / 2–5 years: ₹10L–₹25L. Senior / 5–8 years: ₹20L–₹45L. Principal level at product companies: ₹40L–₹80L+. Salaries at Hinjewadi IT services companies are often lower than Bangalore equivalents, but the cost of living in Pune is generally lower too, so compare take-home pay after rent.',
   },
   {
     q: 'Is Pune good for freshers from tier-2 engineering colleges?',

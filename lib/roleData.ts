@@ -293,7 +293,7 @@ heroSubheading: 'Write an ATS-optimised project manager CV with delivery metrics
     salaryRange: '₹7L – ₹35L depending on domain and years of experience',
     topCompanies: ['Accenture', 'Infosys', 'Wipro', 'L&T', 'IBM', 'Cognizant', 'Capgemini', 'HCL Technologies', 'Tata Projects'],
     faqs: [
-      { q: 'Is PMP certification worth listing on an Indian project manager CV?', a: 'Yes, significantly. PMP is the most recognised PM certification globally and among Indian employers. It typically results in a 10–20% salary premium and preferential shortlisting. List it prominently near your name if you hold it.' },
+      { q: 'Is PMP certification worth listing on an Indian project manager CV?', a: 'Yes, significantly. PMP is the most recognised PM certification globally and among Indian employers. Some employers ask for it in senior roles. List it prominently near your name if you hold it.' },
     ],
   },
   {

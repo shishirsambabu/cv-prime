@@ -11,6 +11,9 @@ const BANNED: RegExp[] = [
   /\d+% of your resume(\\?'|&apos;)s weight/i,
   /\d+x more (effective|profile views)/i,
   /triple your recruiter/i,
+  // Pay premiums, e.g. "30–50% more than", "adds 15–25%", "3–5x Indian salaries".
+  /\d+[–-]\d+(%|x|×)\+? (salary )?(more than|premiums?|higher (salar|compensation)|above|lower than|less than|headroom|pay cut|Indian|hikes?)/i,
+  /(commands?|adds|pays?|earns?|salary offers by) (an? )?\+?\d+[–-]\d+(%|x|×)/i,
 ];
 
 function sourceFiles(dir: string): string[] {
@@ -28,6 +31,7 @@ describe('unsupported marketing claims', () => {
     const debunking = ['lib/verifiedStats.ts', 'app/(marketing)/ats-report-2026/page.tsx'];
     const hits = ['app/(marketing)', 'lib', 'components']
       .flatMap((dir) => sourceFiles(path.join(root, dir)))
+      .concat(['public/llms.txt', 'public/llm.txt'].map((file) => path.join(root, file)))
       .filter((file) => !debunking.includes(path.relative(root, file)))
       .flatMap((file) => {
         const text = fs.readFileSync(file, 'utf8');

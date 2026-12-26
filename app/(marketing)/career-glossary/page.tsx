@@ -186,7 +186,7 @@ const hiringTerms: GlossaryTerm[] = [
   {
     term: 'Lateral Hire',
     definition:
-      'Hiring a candidate at the same seniority level from another company, as opposed to promoting internally or hiring a fresher. Lateral hires often command a 20–40% salary premium.',
+      'Hiring a candidate at the same seniority level from another company, as opposed to promoting internally or hiring a fresher. Lateral hires usually negotiate pay against their current offer or CTC rather than a fixed campus band.',
   },
   {
     term: 'Notice Period',

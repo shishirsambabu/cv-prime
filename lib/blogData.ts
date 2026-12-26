@@ -747,7 +747,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           'The initial offer is rarely the best offer. Companies set opening offers below their approved band specifically because they expect negotiation. The candidates who do not negotiate subsidise the salary budget for those who do.',
           'The window is short but real. Negotiation is most effective between verbal offer and written offer — a window of 24–72 hours at most companies. Once the letter is signed, reopening is extremely difficult.',
-          'The compounding effect is permanent. A ₹1L annual salary difference, compounded with typical 10–15% annual increments over 10 years, is worth ₹16–25L in cumulative earnings. Negotiating once is not a minor decision.',
+          'The compounding effect is permanent. As an illustration, a ₹1L higher starting salary, with 10% annual increments, adds up to about ₹16L over 10 years. Negotiating once is not a minor decision.',
         ],
         tip: 'The best time to negotiate is after you have received a verbal offer and before you sign. Negotiating before an offer is made (in screening calls) weakens your position — you have no leverage until they want to hire you.',
       },
@@ -798,11 +798,11 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: 'Is it normal to negotiate salary in India?',
-        a: "Yes, salary negotiation is standard practice in India. Most companies build a negotiation buffer into their initial offer — typically 10–20% above the opening figure for candidates they want to hire. Politely declining to negotiate is the most common way Indian professionals undervalue themselves. Negotiating professionally — with data and a clear ask — does not jeopardise offers in the vast majority of cases.",
+        a: "Yes, salary negotiation is standard practice in India. Many companies expect some discussion after the initial offer. Politely declining to negotiate is the most common way Indian professionals undervalue themselves. Negotiating professionally — with data and a clear ask — does not jeopardise offers in the vast majority of cases.",
       },
       {
         q: 'How much of a salary hike should I ask for when changing jobs in India?',
-        a: "The typical salary hike when switching jobs in India ranges from 20–40% above your current CTC. For roles with significant responsibility increases, 40–60% hikes are not uncommon, particularly in tech. Below 20% is generally not worth the disruption of a job change. Research the market rate for the specific role at the specific company before anchoring on a percentage — the market rate matters more than your current salary.",
+        a: "There is no single standard hike when switching jobs in India: it depends on the role, the employer, and how far your current pay is from the market rate. Research the market rate for the specific role at the specific company before anchoring on a percentage — the market rate matters more than your current salary.",
       },
       {
         q: 'Can a company withdraw an offer if I try to negotiate?',
@@ -912,7 +912,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Should I take a pay cut when changing careers in India?',
-        a: "Often yes, at least initially — but the magnitude depends on how closely your skills transfer. If you are moving from IT project management to product management, a 10–20% pay cut is common in the first role. If you are moving from engineering to UX design, you may need to start at a junior level. However, most professionals recover and surpass their previous CTC within 2–3 years if they make the transition to a higher-growth function. Think of the pay cut as an investment with a defined payback period.",
+        a: "Often yes, at least initially — but the magnitude depends on how closely your skills transfer. If you are moving from IT project management to product management, a pay cut in the first role is possible. If you are moving from engineering to UX design, you may need to start at a junior level. However, most professionals recover and surpass their previous CTC within 2–3 years if they make the transition to a higher-growth function. Think of the pay cut as an investment with a defined payback period.",
       },
       {
         q: 'Do I need to address the career change on my resume?',
@@ -1433,7 +1433,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         heading: 'The State of Tech Hiring in India in 2026',
-        body: "Indian tech hiring in 2026 is bifurcated: IT services companies (TCS, Infosys, Wipro, HCL, Cognizant) have mass hiring programmes for freshers and lateral hires, but the volume and compensation are commoditised. Product companies (Flipkart, Swiggy, PhonePe, CRED, Meesho, Groww, Razorpay) and MNCs (Google, Microsoft, Amazon, Meta, Salesforce) offer 3–5x higher compensation but are far more selective. Understanding which track you are targeting changes your strategy.",
+        body: "Indian tech hiring in 2026 is bifurcated: IT services companies (TCS, Infosys, Wipro, HCL, Cognizant) have mass hiring programmes for freshers and lateral hires, but the volume and compensation are commoditised. Product companies (Flipkart, Swiggy, PhonePe, CRED, Meesho, Groww, Razorpay) and MNCs (Google, Microsoft, Amazon, Meta, Salesforce) usually pay more but are more selective. Understanding which track you are targeting changes your strategy.",
         items: [
           'IT services track (TCS, Infosys, Wipro, Accenture): Volume hiring, clear processes (TCS NQT, Infosys InfyTQ, campus programmes). Requirements: B.Tech with minimum 60% aggregate or 6.5 CGPA, logical reasoning, basic coding (Python/Java), good English. ATS systems are strict here. Compensation: ₹3.5L–₹6.5L for freshers.',
           'Product company track (Flipkart, Swiggy, CRED, Razorpay, etc.): Highly selective, referral-driven, CS fundamentals-heavy. Requirements: Data structures and algorithms (LeetCode medium), system design for senior roles, strong problem-solving demonstration. Compensation: ₹15L–₹45L+ for experienced, ₹10L–₹22L for freshers from top colleges.',
@@ -1816,7 +1816,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'Do remote jobs in India pay well?',
-        a: "Domestic remote roles at Indian product companies pay similarly to their in-office counterparts (often the same). Global remote roles (for international companies) pay significantly more than domestic Indian compensation for equivalent roles — often 3–8x for senior tech positions. The compensation for global remote work is typically in USD or GBP and paid via contractor arrangements. Tax implications (advance tax, professional tax, GST for services) are different for contractor income — consult a CA.",
+        a: "Domestic remote roles at Indian product companies pay similarly to their in-office counterparts (often the same). Global remote roles (for international companies) pay significantly more than domestic Indian compensation for equivalent roles. The compensation for global remote work is typically in USD or GBP and paid via contractor arrangements. Tax implications (advance tax, professional tax, GST for services) are different for contractor income — consult a CA.",
       },
     ],
     ctaHeading: 'Build a remote-ready resume with CV Prime',
@@ -2261,7 +2261,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What is the salary of a data analyst fresher in India?',
-        a: "Data analyst fresher salaries in India in 2026 range from ₹3.5 LPA to ₹7 LPA depending on company type. Analytics services firms (Mu Sigma, Fractal, EXL, WNS): ₹3.5–5.5 LPA. Product companies and funded startups (Flipkart, Zepto, CRED): ₹5–7 LPA. MNCs (Accenture, Deloitte): ₹5–7 LPA. Consulting firms (BCG Gamma, McKinsey Analytics): ₹7–10 LPA for MBA freshers. Location: Bengaluru, Mumbai, and Hyderabad typically pay 20–30% more than Pune or Chennai for the same role.",
+        a: "Data analyst fresher salaries in India in 2026 range from ₹3.5 LPA to ₹7 LPA depending on company type. Analytics services firms (Mu Sigma, Fractal, EXL, WNS): ₹3.5–5.5 LPA. Product companies and funded startups (Flipkart, Zepto, CRED): ₹5–7 LPA. MNCs (Accenture, Deloitte): ₹5–7 LPA. Consulting firms (BCG Gamma, McKinsey Analytics): ₹7–10 LPA for MBA freshers. Location: Bengaluru, Mumbai, and Hyderabad often pay more than Pune or Chennai for the same role.",
       },
       {
         q: 'What are the best certifications for a data analyst resume in India?',
@@ -2373,7 +2373,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What is the salary for a digital marketing fresher in India?',
-        a: "Digital marketing fresher salaries in India in 2026 range from ₹2.5 LPA to ₹5 LPA depending on company type. Digital agencies: ₹2.5–3.5 LPA. D2C startups and e-commerce brands: ₹3.5–5 LPA. Product companies and tech startups: ₹4–6 LPA. For MBA freshers (IIM, ISB, XLRI, MDI): FMCG management trainee programmes pay ₹10–15 LPA for brand management roles. Cities: Bengaluru, Mumbai, and Gurugram pay 20–30% above the national average for marketing roles.",
+        a: "Digital marketing fresher salaries in India in 2026 range from ₹2.5 LPA to ₹5 LPA depending on company type. Digital agencies: ₹2.5–3.5 LPA. D2C startups and e-commerce brands: ₹3.5–5 LPA. Product companies and tech startups: ₹4–6 LPA. For MBA freshers (IIM, ISB, XLRI, MDI): FMCG management trainee programmes pay ₹10–15 LPA for brand management roles. Cities: Bengaluru, Mumbai, and Gurugram tend to pay the most for marketing roles.",
       },
       {
         q: 'Should I include a portfolio link on my marketing resume?',
@@ -2692,8 +2692,8 @@ export const blogPosts: BlogPost[] = [
         body: "Salary benchmarks for nurses in India in 2026 and an overview of international nursing pathways.",
         items: [
           "Government hospitals (AIIMS, ESIC, state government hospitals): ₹35,400–75,000/month (7th Pay Commission Scale), plus accommodation, HRA, and pension. High job security but competitive recruitment processes (AIIMS nursing officer exam, state nursing recruitment boards).",
-          "Private corporate hospitals (Apollo, Fortis, Max, Narayana, Manipal): ₹22,000–60,000/month depending on speciality, experience, and facility tier. ICU, OT, and NICU command a 20–40% premium over general ward nursing. Senior staff nurses and charge nurses: ₹45,000–90,000/month.",
-          "Speciality premiums in India: ICU/CCU/NICU nurses earn 25–40% more than general ward nurses. OT nurses with scrub nurse experience are in high demand. Oncology and dialysis nurses have growing demand with good salary premium.",
+          "Private corporate hospitals (Apollo, Fortis, Max, Narayana, Manipal): ₹22,000–60,000/month depending on speciality, experience, and facility tier. ICU, OT, and NICU roles tend to pay more than general ward nursing. Senior staff nurses and charge nurses: ₹45,000–90,000/month.",
+          "Speciality premiums in India: ICU/CCU/NICU nurses tend to earn more than general ward nurses. OT nurses with scrub nurse experience are in high demand. Oncology and dialysis nurses have growing demand with good salary premium.",
           "International nursing salaries: Middle East (UAE, Saudi Arabia, Qatar, Oman) — ₹80,000–2,00,000/month equivalent, tax-free, with accommodation and transport allowances. UK NHS — £28,000–38,000/year (NMC registration + IELTS/OET required). Canada — CAD 55,000–90,000/year. Germany — €2,200–3,500/month (German language required). Australia — AUD 65,000–85,000/year.",
           "International nursing pathways from India: Step 1 — 1–2 years in an Indian private hospital to build post-registration experience. Step 2 — IELTS (7.0 overall for UK/Canada) or OET (B in all 4 modules). Step 3 — NCLEX-RN (for USA/Canada) or NMC CBT (for UK). Step 4 — employer sponsorship or self-sponsorship visa application. HAAD/DHA for UAE requires DataFlow credential verification and a PROMETRIC exam.",
         ],
@@ -2707,7 +2707,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What is the salary of a staff nurse in India in 2026?',
-        a: "Staff nurse salaries in India in 2026: Government hospitals (AIIMS, ESIC, state health missions): ₹35,400–75,000/month with benefits and pension. Private corporate hospitals (Apollo, Fortis, Max, Narayana): ₹22,000–60,000/month. ICU/OT/NICU specialist nurses: 25–40% premium over general ward. For international roles: Middle East ₹80,000–2,00,000/month (tax-free), UK NHS £28,000–38,000/year, Canada CAD 55,000–90,000/year.",
+        a: "Staff nurse salaries in India in 2026: Government hospitals (AIIMS, ESIC, state health missions): ₹35,400–75,000/month with benefits and pension. Private corporate hospitals (Apollo, Fortis, Max, Narayana): ₹22,000–60,000/month. ICU/OT/NICU specialist nurses tend to earn more than general ward nurses. For international roles: Middle East ₹80,000–2,00,000/month (tax-free), UK NHS £28,000–38,000/year, Canada CAD 55,000–90,000/year.",
       },
       {
         q: 'Is INC registration mandatory for a nurse resume in India?',
@@ -2829,7 +2829,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What is the salary of a CA fresher in India in 2026?',
-        a: "CA fresher (newly qualified) salaries in India in 2026: Big 4 (Deloitte, EY, KPMG, PwC) — ₹7–12 LPA depending on group and specialisation. Investment banking (Goldman Sachs, JP Morgan, Citi, Edelweiss) — ₹12–22 LPA. Corporate finance at MNCs and large Indian companies — ₹8–14 LPA. BFSI (HDFC, ICICI, Axis, Bajaj Finance) — ₹8–12 LPA. Government/PSU (after UPSC/state PSC or direct recruitment) — ₹6–9 LPA. ICAI rank holders and those with Big 4 articleship + top B-school dual qualifications command 20–40% salary premiums.",
+        a: "CA fresher (newly qualified) salaries in India in 2026: Big 4 (Deloitte, EY, KPMG, PwC) — ₹7–12 LPA depending on group and specialisation. Investment banking (Goldman Sachs, JP Morgan, Citi, Edelweiss) — ₹12–22 LPA. Corporate finance at MNCs and large Indian companies — ₹8–14 LPA. BFSI (HDFC, ICICI, Axis, Bajaj Finance) — ₹8–12 LPA. Government/PSU (after UPSC/state PSC or direct recruitment) — ₹6–9 LPA. ICAI rank holders and those with Big 4 articleship + top B-school dual qualifications can often negotiate above these ranges.",
       },
       {
         q: 'Is a CA or MBA Finance better for investment banking in India?',
@@ -3140,7 +3140,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "APM / Junior PM (0–2 years): ₹12–22 LPA at funded startups and mid-size product companies. APM programmes at Flipkart, Razorpay, Swiggy, Meesho: ₹15–25 LPA. First PM role at early-stage startup: ₹8–18 LPA (often with meaningful ESOP component).",
           "PM (2–5 years): ₹20–40 LPA at Series B–D product companies. ₹30–50 LPA at unicorns (Razorpay, CRED, Zepto, PhonePe, Meesho). ₹35–60 LPA at global product companies (Google, Meta, Amazon, Microsoft India) with strong PM experience.",
-          "Senior PM / Lead PM (5–8 years): ₹40–80 LPA at unicorns and late-stage startups. ₹50–1,00,000 LPA at global tech companies. Significant ESOP component at funded startups — ESOP value can 2–5x total cash compensation at hypergrowth companies.",
+          "Senior PM / Lead PM (5–8 years): ₹40–80 LPA at unicorns and late-stage startups. ₹50–1,00,000 LPA at global tech companies. Significant ESOP component at funded startups, though ESOPs are only worth what you can eventually sell them for.",
           "Group PM / Director of Product (8+ years): ₹80–2,00,000 LPA at large product companies and unicorns. VP Product / CPO at a funded startup: ₹1,00,000–3,00,000 LPA + ESOPs.",
           "Top hiring companies for PMs in India in 2026: Payments and fintech (Razorpay, PhonePe, Zepto, CRED, Slice, Jupiter, Fi, Groww), E-commerce and marketplace (Flipkart, Meesho, Nykaa, Licious, BigBasket), Consumer tech (Swiggy, Zomato, Urban Company, Ola, Rapido), B2B SaaS (Zoho, Freshworks, Chargebee, CleverTap, WebEngage, Clevertap), Global tech (Google, Amazon, Microsoft, Meta, LinkedIn in India).",
         ],
@@ -3260,7 +3260,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'Operations Salary Benchmarks India 2026',
-        body: 'Operations salary ranges vary significantly by industry (e-commerce, FMCG, manufacturing, logistics) and city (Mumbai/Bangalore command 15–20% premium over other metros).',
+        body: 'Operations salary ranges vary significantly by industry (e-commerce, FMCG, manufacturing, logistics) and city (Mumbai and Bangalore often pay more than other metros).',
         items: [
           'SCM/Operations Analyst (0–3 yrs): ₹4–10 LPA (FMCG ₹6–10 LPA; e-commerce ₹6–12 LPA)',
           'Procurement/Logistics Executive (2–5 yrs): ₹7–16 LPA',
@@ -3388,8 +3388,8 @@ export const blogPosts: BlogPost[] = [
           'IT Project Manager / Scrum Master (4–8 yrs): ₹14–28 LPA',
           'Senior PM / Delivery Manager (8–12 yrs): ₹25–50 LPA',
           'Program Manager / PMO Lead (10–15 yrs): ₹35–70 LPA',
-          'IT services vs Product: Product companies (Razorpay, Swiggy, PhonePe) pay 30–50% premium over IT services for equivalent experience',
-          'PMP Premium: PMP-certified PMs command 15–25% salary premium over uncertified counterparts at equivalent experience levels',
+          'IT services vs Product: Product companies (Razorpay, Swiggy, PhonePe) tend to pay more than IT services for equivalent experience',
+          'PMP: can strengthen your case where the job description asks for it, but there is no guaranteed uplift',
         ],
       },
     ],
@@ -5085,14 +5085,14 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'DevOps Salary Benchmarks India 2026',
-        body: 'DevOps and SRE salaries in India vary significantly by company type, cloud maturity, and technical stack. Product companies and FAANG offices pay 2–3× IT services rates for equivalent experience.',
+        body: 'DevOps and SRE salaries in India vary significantly by company type, cloud maturity, and technical stack. Product companies and FAANG offices tend to pay more than IT services for equivalent experience.',
         items: [
           'Fresher DevOps / Cloud trainee (0–2 yrs): ₹4L–₹10L at IT services; ₹10L–₹18L at product startups with relevant certifications',
           'DevOps Engineer (2–5 yrs): ₹10L–₹25L at IT services; ₹20L–₹45L at product companies; ₹30L–₹60L at FAANG India',
           'Senior DevOps / SRE (5–8 yrs): ₹20L–₹45L at IT services; ₹40L–₹90L at product companies; ₹60L–₹1.2Cr at FAANG India',
           'Staff SRE / Principal DevOps (8–12 yrs): ₹50L–₹1.5Cr at top Indian product companies; ₹80L–₹2Cr+ at FAANG India',
           'Engineering Manager / Head of Platform (10+ yrs): ₹60L–₹2.5Cr depending on org size and company type',
-          'Location premium: Hyderabad pays +5–10% for FAANG roles (Microsoft IDC, Amazon, Apple). Bangalore pays +15–25% on average. Chennai and Pune pay 10–20% less than Bangalore.',
+          'Location premium: Bangalore and Hyderabad tend to pay the most for DevOps roles; Chennai and Pune are often lower.',
         ],
       },
     ],
@@ -5203,7 +5203,7 @@ export const blogPosts: BlogPost[] = [
           'Mid-level Designer (2–5 yrs): ₹6L–₹15L at agencies; ₹12L–₹30L at product companies; ₹15L–₹35L at FMCG/MNC in-house teams',
           'Senior Designer / Design Lead (5–8 yrs): ₹15L–₹30L at agencies; ₹25L–₹60L at product companies; ₹30L–₹70L at MNC in-house',
           'Creative Director / Head of Design (8+ yrs): ₹30L–₹70L at agencies; ₹50L–₹1.5Cr at product companies (Razorpay, CRED, PhonePe, Flipkart); ₹60L–₹2Cr at consumer brands',
-          'Motion graphics / After Effects specialisation: 20–40% premium over equivalent still-design roles at the same company',
+          'Motion graphics / After Effects specialisation: often paid more than equivalent still-design roles',
           'UI/UX-focused graphic designers: typically 30–60% higher than pure graphic design roles at equivalent seniority, given dual demand for design and user research skills',
         ],
       },

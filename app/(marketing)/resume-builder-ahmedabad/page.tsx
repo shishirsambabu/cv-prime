@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'What is the average salary for software engineers in Ahmedabad?',
-    a: 'Ahmedabad software engineer salaries in 2026: Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles typically pay 20–30% premium over standard IT roles. Salaries in Ahmedabad are typically 20–30% lower than Bangalore or Mumbai for equivalent roles.',
+    a: 'Ahmedabad software engineer salaries in 2026: Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles tend to pay more than standard IT roles. Salaries in Ahmedabad are typically lower than Bangalore or Mumbai for equivalent roles.',
   },
 ];
 

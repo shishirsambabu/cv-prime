@@ -45,7 +45,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       faang: '₹20L – ₹1Cr+ (Google, Amazon, Microsoft; base + RSU + bonus)',
     },
     byLocation: {
-      bangalore: '₹5L – ₹80L (highest-paying city; 15–25% premium over national average)',
+      bangalore: '₹5L – ₹80L (typically the strongest tech-pay market)',
       mumbai: '₹4.5L – ₹50L (strong for BFSI tech and fintech)',
       delhi: '₹4L – ₹40L (strong for MNC engineering centres)',
       hyderabad: '₹4L – ₹55L (major FAANG hub; Microsoft, Amazon, Google offices)',
@@ -55,15 +55,15 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['System Design', 'Distributed Systems', 'AWS/GCP', 'Kubernetes', 'Golang', 'Rust', 'Machine Learning', 'React + Node.js full-stack', 'Technical Leadership', 'FAANG interview prep'],
     salaryBoostFactors: [
-      'FAANG/unicorn experience on CV (30–60% premium)',
-      'Open-source contributions or engineering blog (5–15% premium in top companies)',
-      'Cloud certifications: AWS Solutions Architect, GCP Professional (10–20% premium)',
+      'FAANG or unicorn experience on your CV',
+      'Open-source contributions or an engineering blog that shows how you work',
+      'Cloud certifications: AWS Solutions Architect, GCP Professional',
       'DSA proficiency — competitive programmers command premium at product companies',
       'System design depth — staff-level roles hinge on this competency',
       'Leadership skills — managing 2+ engineers increases salary band significantly',
     ],
     negotiationTips: [
-      'Always negotiate after an offer — 80%+ of tech offers have 10–20% headroom',
+      'Negotiate after you have a written offer — ask whether the base, joining bonus or equity has room to move',
       'Use competing offers from other companies as leverage — do it honestly',
       'Negotiate RSUs and joining bonus separately from base salary',
       'Research Glassdoor, Levels.fyi, and Blind for exact company pay bands before negotiating',
@@ -100,7 +100,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     topPayingSkills: ['SQL (advanced)', 'Python (Pandas, NumPy)', 'dbt', 'BigQuery', 'Snowflake', 'Tableau', 'Power BI', 'A/B Testing', 'Statistical Modelling', 'Machine Learning basics'],
     salaryBoostFactors: [
       'SQL fluency at advanced level (window functions, CTEs, query optimization)',
-      'dbt and modern data stack experience (30–40% premium at data-first companies)',
+      'dbt and modern data stack experience, especially at data-first companies',
       'Domain expertise in BFSI, e-commerce, or healthcare commands higher salaries',
       'Google Data Analytics or Coursera Data Science certifications for freshers',
       'Python + SQL combination significantly expands salary range vs SQL alone',
@@ -112,7 +112,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     ],
     faqs: [
       { q: 'What is the average data analyst salary in India in 2026?', a: 'The average data analyst salary in India in 2026 ranges from ₹5L–₹12L at the 2–4 year experience level. Entry-level analysts at IT services earn ₹3L–₹5L, while those at product companies (Flipkart, Amazon, Meesho) earn ₹8L–₹18L for the same experience. Senior analysts and analytics managers at leading companies earn ₹20L–₹40L.' },
-      { q: 'Does a data analyst need to know Python to get a higher salary?', a: 'Yes, significantly. Data analysts who combine SQL with Python (Pandas, NumPy, Matplotlib) earn 30–50% more than SQL-only analysts for the same experience level. Python opens the door to statistical modelling, automation, and machine learning work — all of which command premium salaries in India.' },
+      { q: 'Does a data analyst need to know Python to get a higher salary?', a: 'It usually helps. SQL alone is enough for many analyst roles, but adding Python (Pandas, NumPy, Matplotlib) opens up statistical modelling, automation, and machine learning work, which tends to be better paid.' },
     ],
   },
   'product-manager': {
@@ -139,7 +139,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Product Strategy', 'Growth PM skills', 'Data-driven roadmapping', 'Platform PM', 'AI/ML product experience', 'B2B SaaS PM', 'Payments/fintech domain', 'Zero-to-one product launches', 'SQL for analytics', 'OKR-driven leadership'],
     salaryBoostFactors: [
-      'IIM/IIT pedigree commands 30–50% premium at entry and mid level',
+      'An IIM or IIT degree helps most at entry and mid level',
       'FAANG or unicorn PM experience (Zomato, Groww, CRED, PhonePe) creates a salary moat',
       'Growth-stage startup experience with demonstrated metric impact',
       'Technical background (engineering degree) valued at product-led companies',
@@ -183,7 +183,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Performance marketing expertise (ROAS management at ₹1Cr+ budgets) is premium',
       'Category-specific expertise: D2C, SaaS, BFSI, pharma each have salary bands',
       'Revenue attribution skills (connecting marketing spend to GMV/ARR) commands premium',
-      'MBA from premier institutes adds 20–35% at FMCG companies specifically',
+      'An MBA from a premier institute, particularly for FMCG brand roles',
     ],
     negotiationTips: [
       'Present specific ROAS, CAC reduction, or organic traffic growth numbers upfront',
@@ -219,7 +219,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['HRBP at scale', 'Talent Acquisition for tech roles', 'Compensation & Benefits', 'Organizational Design', 'HR Tech (Workday, SuccessFactors)', 'People Analytics', 'POSH & Labour Law compliance', 'Culture & DEI'],
     salaryBoostFactors: [
-      'Tech-sector HRBP experience commands 25–40% premium vs non-tech HR',
+      'Tech-sector HRBP experience tends to pay more than non-tech HR',
       'Talent acquisition for tech/product roles is the highest-paying HR sub-function',
       'HR analytics and people data capabilities are scarce and premium',
       'Darwinbox or Workday implementation experience adds significant value',
@@ -258,8 +258,8 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Investment Banking (DCF, LBO, M&A)', 'FP&A with Python/Power BI', 'CFA Level 3', 'Financial Modelling (advanced Excel)', 'Private Equity/VC valuation', 'SAP FI/CO', 'CFO-level strategic finance', 'Treasury Management'],
     salaryBoostFactors: [
-      'CA with top AIR rank commands 40–60% premium for first 5 years',
-      'CFA qualification adds 20–35% premium for investment and research roles',
+      'CA with a top All India Rank, mainly in the first few years',
+      'CFA qualification for investment and research roles',
       'Investment banking experience creates a salary moat — difficult to replicate',
       'Big 4 background (Deloitte, PwC, EY, KPMG) is highly valued in corporate finance',
       'Startup CFO/VP Finance roles often pay above IB salaries with equity',
@@ -301,7 +301,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Consulting firm background (McKinsey, BCG, Bain, Deloitte, KPMG) creates highest BA salaries',
       'Domain expertise in BFSI or healthcare commands premium in those sectors',
       'Agile coaching or Scrum Master certification in addition to BA role',
-      'CBAP certification (Certified Business Analysis Professional) adds 15–20%',
+      'CBAP certification (Certified Business Analysis Professional)',
     ],
     negotiationTips: [
       'Process improvement outcomes in ₹ terms are most compelling in negotiations',
@@ -349,7 +349,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     ],
     faqs: [
       { q: 'What is the average frontend developer salary in India in 2026?', a: 'Frontend developers in India earn ₹5L–₹18L at the 2–4 year experience level. React/TypeScript developers at product companies earn ₹12L–₹28L for mid-level roles. Senior frontend engineers at leading product companies (Groww, CRED, Flipkart) earn ₹30L–₹55L. FAANG frontend roles start at ₹20L+ for freshers.' },
-      { q: 'Is frontend development well paid in India compared to backend?', a: 'Backend development generally pays 10–20% more than frontend at equivalent seniority in India, primarily because backend engineers are slightly more scarce and system design complexity is perceived as higher. However, full-stack or specialized frontend engineers (performance optimization, design systems, mobile-web) can match or exceed backend salaries. The gap is narrowing as React expertise becomes highly valued.' },
+      { q: 'Is frontend development well paid in India compared to backend?', a: 'The two are close. Backend roles sometimes pay more at the same seniority because system design work is valued highly, but full-stack or specialized frontend engineers (performance optimization, design systems, mobile-web) can match or exceed backend salaries. The gap is narrowing as React expertise becomes highly valued.' },
     ],
   },
   'backend-developer': {
@@ -378,7 +378,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     salaryBoostFactors: [
       'System design depth is the primary driver of senior backend salaries',
       'Experience with high-QPS systems (100K+ RPS) creates a significant salary moat',
-      'Golang experience commands 15–25% premium over Node.js/Python for backend roles',
+      'Golang experience, which fewer backend candidates have than Node.js or Python',
       'Cloud-native architecture experience (serverless, containers, service mesh)',
       'Open-source contributions to major backend frameworks',
     ],
@@ -389,7 +389,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     ],
     faqs: [
       { q: 'What is the average backend developer salary in India in 2026?', a: 'Backend developers in India earn ₹7L–₹20L at the 2–5 year experience level. Node.js/Python backend engineers at product companies earn ₹12L–₹28L at mid-level. Java backend engineers at enterprise companies earn ₹10L–₹25L. Senior backend engineers specializing in distributed systems earn ₹35L–₹70L at leading product companies.' },
-      { q: 'Which backend language pays the most in India in 2026?', a: 'Golang engineers command the highest backend salaries in India, with a 15–25% premium over Node.js or Python developers of equivalent experience. This is primarily due to scarcity — fewer engineers know Go well. Rust commands similar premiums but is rarer. Java remains the most in-demand and offers the largest number of opportunities, though not always the highest individual salaries.' },
+      { q: 'Which backend language pays the most in India in 2026?', a: 'Go is often cited among the better-paid backend languages, mainly because fewer engineers know it well. Rust is similar but has far fewer openings. Company type and seniority usually matter more than the language. Java remains the most in-demand and offers the largest number of opportunities, though not always the highest individual salaries.' },
     ],
   },
   'data-scientist': {
@@ -416,7 +416,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['LLM fine-tuning and deployment', 'MLOps (MLflow, Kubeflow, SageMaker)', 'Deep Learning (TensorFlow, PyTorch)', 'Reinforcement Learning', 'Computer Vision at scale', 'NLP + transformers', 'Causal inference', 'Feature engineering at scale (Spark)', 'A/B testing frameworks'],
     salaryBoostFactors: [
-      'GenAI and LLM experience is commanding 30–50% premiums in 2026',
+      'Hands-on GenAI and LLM project experience',
       'MLOps depth (model deployment, monitoring, retraining) is scarce and premium',
       'Published research papers from top conferences (NeurIPS, ICML, ICLR) add significant value',
       'Kaggle Master or Grandmaster status is a strong differentiator',
@@ -429,7 +429,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     ],
     faqs: [
       { q: 'What is the average data scientist salary in India in 2026?', a: 'Data scientists in India earn ₹10L–₹25L at the 2–5 year experience level. Those with deployed ML models and business impact evidence earn toward the higher end. Senior data scientists with GenAI or LLM experience earn ₹35L–₹70L. Research scientists at Google DeepMind, Microsoft Research, or top AI startups earn ₹40L–₹1Cr+ in total compensation.' },
-      { q: 'Is GenAI experience increasing data scientist salaries in India?', a: 'Yes, significantly. Data scientists with hands-on LLM fine-tuning, RAG system deployment, or AI agent development experience command 30–50% salary premiums over traditional ML engineers in 2026. This premium is concentrated at product companies, AI-first startups, and FAANG where GenAI product development is a strategic priority.' },
+      { q: 'Is GenAI experience increasing data scientist salaries in India?', a: 'Yes, significantly. Data scientists with hands-on LLM fine-tuning, RAG system deployment, or AI agent development experience are in demand and can often negotiate above standard ML pay. We have not found a reliable published figure for the size of that premium. Demand is strongest at product companies, AI-first startups, and FAANG where GenAI product development is a strategic priority.' },
     ],
   },
   'devops-engineer': {
@@ -456,7 +456,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Kubernetes at scale (50+ nodes)', 'Terraform (IaC)', 'AWS Solutions Architect', 'Site Reliability Engineering (SRE)', 'FinOps (cloud cost optimization)', 'Service mesh (Istio, Linkerd)', 'Security engineering (DevSecOps)', 'Platform engineering', 'Chaos engineering'],
     salaryBoostFactors: [
-      'AWS/GCP/Azure Professional certifications add 20–35% to market rate',
+      'AWS/GCP/Azure Professional certifications, backed by production experience',
       'CKA (Certified Kubernetes Administrator) is highly valued for Kubernetes-heavy roles',
       'FinOps experience — cloud cost optimization with ₹ results — is scarce and premium',
       'SRE mindset (SLOs, error budgets) versus pure ops role commands higher salaries',
@@ -467,7 +467,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'CKA + AWS SA + production Kubernetes at scale = strong negotiation position',
     ],
     faqs: [
-      { q: 'What is the average DevOps engineer salary in India in 2026?', a: 'DevOps engineers in India earn ₹7L–₹20L at the 2–5 year experience level. Platform engineers and SREs with deep Kubernetes and Terraform experience earn ₹20L–₹40L at mid-senior level. Senior SREs and DevOps leads at cloud-first companies earn ₹40L–₹70L. AWS/GCP certifications consistently increase salary offers by 15–25%.' },
+      { q: 'What is the average DevOps engineer salary in India in 2026?', a: 'DevOps engineers in India earn ₹7L–₹20L at the 2–5 year experience level. Platform engineers and SREs with deep Kubernetes and Terraform experience earn ₹20L–₹40L at mid-senior level. Senior SREs and DevOps leads at cloud-first companies earn ₹40L–₹70L. AWS or GCP certifications can help, most of all when backed by production experience.' },
       { q: 'Which cloud certification pays the most for DevOps in India?', a: 'AWS Solutions Architect Professional and CKA (Certified Kubernetes Administrator) consistently deliver the highest salary premiums for DevOps engineers in India. AWS SA Pro is most widely recognized by Indian employers. CKA is increasingly mandatory for infrastructure roles at cloud-native companies. Terraform Associate is the third most valued, particularly for platform engineering roles.' },
     ],
   },
@@ -495,7 +495,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['SaaS Enterprise Sales', 'MEDDIC/Challenger methodology', 'Salesforce CRM mastery', 'Strategic Account Management', 'Channel sales leadership', 'Revenue Operations (RevOps)', 'International sales', 'Solution selling for tech products'],
     salaryBoostFactors: [
-      'SaaS and B2B tech sales pay 30–50% more than FMCG/manufacturing sales at equivalent seniority',
+      'SaaS and B2B tech sales tend to pay more than FMCG or manufacturing sales at equivalent seniority',
       'Consistent quota over-attainment (125%+) is the single strongest salary lever in sales',
       'President\'s Club recognition signals top-tier performance to next employer',
       'Enterprise deal experience (₹50L+ deals) significantly raises salary expectations',
@@ -506,8 +506,8 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Request claw-back clauses and quota ramp periods to be spelled out in offer letters',
     ],
     faqs: [
-      { q: 'What is the average sales manager salary in India in 2026?', a: 'Sales managers in India earn ₹8L–₹22L CTC at the 3–7 year level, typically as a combination of fixed base and variable incentive. SaaS/B2B tech sales managers earn at the higher end. FMCG and manufacturing sales managers earn ₹6L–₹18L. Variable components can add 30–100% on top of fixed salary for high performers.' },
-      { q: 'Does the industry matter for sales manager salary in India?', a: 'Yes, significantly. B2B SaaS sales managers in India earn 30–50% more than FMCG sales managers at equivalent seniority. Enterprise tech (cloud, ERP, CRM) sales is the highest-paying sales category. Within traditional industries, financial services (wealth management, insurance) sales leaders earn competitively through commission structures.' },
+      { q: 'What is the average sales manager salary in India in 2026?', a: 'Sales managers in India earn ₹8L–₹22L CTC at the 3–7 year level, typically as a combination of fixed base and variable incentive. SaaS/B2B tech sales managers earn at the higher end. FMCG and manufacturing sales managers earn ₹6L–₹18L. Variable pay can be a large part of the total for high performers, so ask how much of the CTC is fixed.' },
+      { q: 'Does the industry matter for sales manager salary in India?', a: 'Yes, significantly. B2B SaaS and enterprise tech (cloud, ERP, CRM) sales managers tend to earn more than FMCG sales managers at equivalent seniority. Within traditional industries, financial services (wealth management, insurance) sales leaders earn competitively through commission structures.' },
     ],
   },
   'ui-ux-designer': {
@@ -537,7 +537,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Portfolio quality is the primary salary determinant in design — not years of experience',
       'Design systems ownership at companies like Groww or CRED creates premium',
       'Research capability (user interviews, usability testing, A/B data) adds significantly',
-      'Mobile design expertise (iOS HIG, Material Design) adds 15–20%',
+      'Mobile design expertise (iOS HIG, Material Design)',
     ],
     negotiationTips: [
       'A strong portfolio with measurable outcomes is your primary negotiating asset',
@@ -573,7 +573,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['PMP certification', 'Agile/SAFe coaching', 'Program management (multiple large projects)', 'PRINCE2', 'Cloud transformation programs', 'ERP implementation management', 'PMO setup and leadership', 'Contract and vendor management at scale'],
     salaryBoostFactors: [
-      'PMP certification adds 15–25% premium across most Indian employers',
+      'PMP certification, which many Indian employers list as preferred',
       'IT project management pays more than construction or manufacturing at equivalent seniority',
       'Program management (multiple projects) versus single project management is a pay step-up',
       'International project experience (Gulf, UK, APAC) is highly valued',
@@ -581,11 +581,11 @@ export const salaryDataMap: Record<string, SalaryData> = {
     negotiationTips: [
       'Project delivery metrics (on-time, under-budget percentage) are your strongest negotiating tool',
       'Budget managed and team size are the two most important scale indicators for PM roles',
-      'PMP holders can typically command 15–25% above non-certified PMs at the same experience level',
+      'If you hold a PMP, raise it when the job description asks for one — that is where it carries most weight',
     ],
     faqs: [
-      { q: 'What is the average project manager salary in India in 2026?', a: 'Project managers in India earn ₹8L–₹20L at the 3–7 year experience level. IT project managers earn higher than construction or manufacturing PMs. PMP-certified managers earn 15–25% more than uncertified counterparts. Senior program managers at large IT companies and MNCs earn ₹30L–₹55L. PMO Heads earn ₹50L+ at enterprise companies.' },
-      { q: 'Does PMP certification significantly increase salary for project managers in India?', a: 'Yes. PMP (Project Management Professional) is the most recognized PM certification in India and globally. Research consistently shows a 15–25% salary premium for PMP holders. In IT services and consulting, PMP is often a mandatory criterion for senior PM roles. ROI on PMP investment (exam cost ₹25,000–₹40,000) is typically recovered within 2–3 months of salary premium.' },
+      { q: 'What is the average project manager salary in India in 2026?', a: 'Project managers in India earn ₹8L–₹20L at the 3–7 year experience level. IT project managers earn higher than construction or manufacturing PMs. PMP certification can help, particularly where the job description asks for it. Senior program managers at large IT companies and MNCs earn ₹30L–₹55L. PMO Heads earn ₹50L+ at enterprise companies.' },
+      { q: 'Does PMP certification significantly increase salary for project managers in India?', a: 'It can, but there is no guaranteed uplift. PMP (Project Management Professional) is a widely recognised PM certification, and some IT services and consulting employers ask for it in senior PM roles. Check how many of your target job descriptions mention PMP before paying for the exam.' },
     ],
   },
   'content-writer': {
@@ -614,7 +614,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     salaryBoostFactors: [
       'SEO expertise doubles content writer salary ceiling — organic traffic is measurable ROI',
       'Technical writing (developer documentation) is the highest-paid content specialisation in India',
-      'SaaS content roles pay 40–60% more than media or agency content roles',
+      'SaaS content roles tend to pay more than media or agency content roles',
       'Demonstrated traffic and ranking outcomes are the primary salary leverage for content writers',
     ],
     negotiationTips: [
@@ -624,7 +624,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     ],
     faqs: [
       { q: 'What is the average content writer salary in India in 2026?', a: 'Content writers in India earn ₹2.5L–₹7L at the 1–3 year level. Senior content writers and content leads with SEO expertise earn ₹8L–₹18L. Content managers and heads of content at SaaS companies earn ₹18L–₹35L. Technical writers at Google, Microsoft, or developer tool companies earn ₹12L–₹40L — significantly above general content writing.' },
-      { q: 'Do content writers need SEO skills to earn more in India?', a: 'Yes — SEO knowledge is the single biggest salary multiplier for content writers in India. A content writer with proven keyword ranking and organic traffic growth typically earns 50–80% more than a writer producing content without SEO measurement. In 2026, most senior content roles explicitly require Ahrefs/SEMrush proficiency and the ability to develop and execute a content cluster strategy.' },
+      { q: 'Do content writers need SEO skills to earn more in India?', a: 'It helps. A content writer who can show keyword rankings and organic traffic growth has measurable results to negotiate with. Many senior content roles ask for Ahrefs or SEMrush experience and the ability to develop and execute a content cluster strategy.' },
     ],
   },
   'operations-manager': {
@@ -652,7 +652,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     topPayingSkills: ['P&L ownership at scale', 'Six Sigma Black Belt', 'Supply chain optimization', 'Last-mile delivery operations (e-commerce)', 'Lean Manufacturing', 'SAP MM/WM/PP', 'BI reporting for ops (Tableau/Power BI)', 'Vendor negotiation at scale'],
     salaryBoostFactors: [
       'E-commerce operations (Amazon, Flipkart supply chain) pays significantly above traditional ops',
-      'Six Sigma Black Belt certification adds 20–30% to manufacturing and FMCG ops salaries',
+      'Six Sigma Black Belt certification, mainly in manufacturing and FMCG operations',
       'P&L ownership with documented cost reduction outcomes is the primary salary lever',
       'Scale of operations managed (headcount, geography, revenue) determines salary band',
     ],
@@ -689,10 +689,10 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['International civil project management (Gulf, Africa)', 'Structural design (high-rise)', 'Primavera P6 scheduling', 'BIM (Building Information Modelling)', 'NHAI/highway project experience', 'Value engineering', 'CPWD empanelment'],
     salaryBoostFactors: [
-      'Gulf (UAE, Saudi Arabia, Qatar) civil engineering pays 3–5x Indian salaries',
+      'Gulf (UAE, Saudi Arabia, Qatar) civil engineering project experience, where pay is often well above Indian levels',
       'Infrastructure projects (metro, highways, airports) pay more than residential',
       'International project experience or PE licence creates significant premium',
-      'BIM expertise is increasingly valued and commands a 15–20% premium',
+      'BIM expertise, which is increasingly valued',
     ],
     negotiationTips: [
       'Project value managed is the most important scale indicator — always lead with it',
@@ -700,7 +700,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'CPWD and government project experience opens higher government contractor roles',
     ],
     faqs: [
-      { q: 'What is the average civil engineer salary in India in 2026?', a: 'Civil engineers in India earn ₹2.5L–₹6L at the fresher level and ₹8L–₹18L at the 4–8 year experience level. Senior civil engineers and project managers at large infrastructure firms (L&T, Tata Projects, NCC) earn ₹20L–₹40L. Civil engineers working in the Gulf (UAE, Saudi Arabia) typically earn 3–5x Indian salaries for comparable roles.' },
+      { q: 'What is the average civil engineer salary in India in 2026?', a: 'Civil engineers in India earn ₹2.5L–₹6L at the fresher level and ₹8L–₹18L at the 4–8 year experience level. Senior civil engineers and project managers at large infrastructure firms (L&T, Tata Projects, NCC) earn ₹20L–₹40L. Civil engineers working in the Gulf (UAE, Saudi Arabia) often earn well above Indian salaries for comparable roles.' },
     ],
   },
   'mechanical-engineer': {
@@ -765,9 +765,9 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['ICU/Critical care nursing', 'OT scrub nursing', 'Emergency nursing (ACLS, NRP)', 'Oncology nursing', 'Neonatal ICU (NICU)', 'Gulf/UK registered nurse (DHA/HAAD/NMC UK)', 'Dialysis nursing'],
     salaryBoostFactors: [
-      'Gulf placements (UAE, Saudi Arabia, Qatar) pay ₹30L–₹80L for qualified nurses — 3–8x Indian rates',
+      'Gulf placements (UAE, Saudi Arabia, Qatar) for qualified nurses, where pay is often well above Indian levels',
       'UK NMC registration enables ₹30L–₹50L equivalent NHS salaries',
-      'ICU and critical care specialisation commands 40–60% premium over general ward nursing in India',
+      'ICU and critical care specialisation tends to pay more than general ward nursing',
       'ACLS and NRP certifications are required for high-acuity placements',
     ],
     negotiationTips: [
@@ -776,7 +776,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Compare DHA vs HAAD vs MOH eligibility pathways — each opens different emirate markets',
     ],
     faqs: [
-      { q: 'What is the average nurse salary in India in 2026?', a: 'Staff nurses in India earn ₹2.5L–₹5L annually, significantly varying by hospital type and location. ICU nurses at Apollo, Fortis, or Medanta earn ₹4L–₹8L. Nursing supervisors earn ₹8L–₹15L. Indian nurses working in the Gulf (UAE, Saudi Arabia, Qatar) or UK typically earn 3–8x these figures — ₹25L–₹80L equivalent — making international placement the most significant career financial decision for Indian nurses.' },
+      { q: 'What is the average nurse salary in India in 2026?', a: 'Staff nurses in India earn ₹2.5L–₹5L annually, significantly varying by hospital type and location. ICU nurses at Apollo, Fortis, or Medanta earn ₹4L–₹8L. Nursing supervisors earn ₹8L–₹15L. Indian nurses working in the Gulf (UAE, Saudi Arabia, Qatar) or UK often earn well above these figures; compare offers after housing, licensing and relocation costs.' },
       { q: 'How much do Indian nurses earn in the Gulf countries?', a: 'Indian nurses working in the UAE, Saudi Arabia, or Qatar typically earn AED 4,000–8,000 (₹90,000–₹1,80,000/month) depending on specialisation and hospital tier. ICU nurses at JCI-accredited hospitals can earn AED 8,000–12,000. Packages often include accommodation, flights, and health insurance — making the effective CTC significantly higher than the cash component.' },
     ],
   },
@@ -804,9 +804,9 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Solar/renewable energy', 'EV powertrain electrical', 'PLC/SCADA (Siemens, Rockwell)', 'High voltage systems (33kV+)', 'CBIP certification', 'BEE Energy Auditor', 'ETAP power system simulation', 'IEC/IEE standards expertise'],
     salaryBoostFactors: [
-      'Solar and renewable energy sector pays 20–35% premium over traditional electrical',
+      'Solar and renewable energy project experience',
       'EV industry (Ola Electric, Ather, Tata EV) paying significantly for skilled electrical engineers',
-      'Gulf oil and gas sector pays 3–5x Indian rates for qualified electrical engineers',
+      'Gulf oil and gas sector roles for qualified electrical engineers, where pay is often well above Indian levels',
       'CBIP certification commands premium in power sector (NTPC, Power Grid, NPCIL)',
     ],
     negotiationTips: [
@@ -844,7 +844,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     salaryBoostFactors: [
       'CA qualification is the single most significant salary multiplier for accountants in India',
       'Big 4 experience (Deloitte, PwC, EY, KPMG) creates a significant salary premium',
-      'SAP FI/CO expertise adds 25–35% to standard accounting salaries',
+      'SAP FI/CO expertise',
       'Transfer pricing and international tax expertise is scarce and highly paid',
     ],
     negotiationTips: [
@@ -881,7 +881,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['SAP MM/WM/APO', 'S&OP leadership', 'Network design', 'CSCP/CPIM', 'Logistics analytics', 'Demand forecasting (advanced)', 'Global sourcing', 'E-commerce last-mile operations'],
     salaryBoostFactors: [
-      'CSCP or CPIM certification adds 15–25% to supply chain management salaries',
+      'CSCP or CPIM certification',
       'E-commerce supply chain (Amazon, Flipkart) pays significantly above traditional SCM',
       'Global sourcing experience (China, Southeast Asia) is premium in manufacturing sector',
       'SAP APO/IBP expertise for demand planning is scarce and commands premium',
@@ -919,7 +919,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['IB/Cambridge curriculum (PYP, MYP, DP)', 'Competitive exam coaching (JEE, NEET, CAT)', 'EdTech content creation (video courses)', 'STEM education', 'Special needs education (SEN)', 'Curriculum design', 'School leadership/administration'],
     salaryBoostFactors: [
-      'IB and Cambridge school teachers earn 40–80% more than CBSE school teachers',
+      'IB and Cambridge schools tend to pay more than CBSE schools',
       'EdTech content creation (BYJU\'S, Unacademy) pays significantly above school teaching',
       'JEE/NEET coaching (Kota model) for star faculty pays ₹15L–₹50L+ with royalties',
       'B.Ed + MBA combination for school administration career path',
@@ -957,7 +957,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Brand identity design', 'Motion graphics (After Effects, Lottie)', 'Packaging design (print production)', 'UI/Product design (Figma)', '3D design (Cinema 4D, Blender)', 'Performance marketing creatives (A/B tested)', 'Creative direction'],
     salaryBoostFactors: [
-      'Motion graphics and animation commands 30–50% premium over static design',
+      'Motion graphics and animation skills alongside static design',
       'Brand identity work with measurable business outcomes (sales lift) is premium',
       'Product design (Figma, UI) skills add significantly to graphic designer salary ceiling',
       'Mumbai advertising agency experience carries a premium in creative industries',
@@ -968,7 +968,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Freelance market rates can validate higher salary expectations in negotiations',
     ],
     faqs: [
-      { q: 'What is the average graphic designer salary in India in 2026?', a: 'Graphic designers in India earn ₹2L–₹5L at the entry level. Senior graphic designers earn ₹7L–₹18L at 4–8 years. Creative directors at agencies earn ₹25L–₹50L. D2C brand in-house designers at funded companies earn ₹8L–₹25L. Motion graphics specialists earn 30–50% more than static designers at equivalent seniority.' },
+      { q: 'What is the average graphic designer salary in India in 2026?', a: 'Graphic designers in India earn ₹2L–₹5L at the entry level. Senior graphic designers earn ₹7L–₹18L at 4–8 years. Creative directors at agencies earn ₹25L–₹50L. D2C brand in-house designers at funded companies earn ₹8L–₹25L. Motion graphics specialists often earn more than static designers at equivalent seniority.' },
     ],
   },
   'python-developer': {
@@ -995,7 +995,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['FastAPI + async Python', 'Data engineering (Spark, Airflow, dbt)', 'Django at scale', 'ML Ops + Python', 'AWS Lambda/serverless', 'Celery + Redis task queues', 'Type hints + Pydantic v2', 'gRPC with Python'],
     salaryBoostFactors: [
-      'Data engineering path (PySpark, Airflow) commands 20–30% premium over web Python',
+      'Moving towards data engineering (PySpark, Airflow)',
       'FastAPI expertise is in high demand and commands premium over Django',
       'MLOps Python skills combine data science and engineering into a high-value specialisation',
       'Contribution to major Python libraries or FastAPI ecosystem',
@@ -1037,7 +1037,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'BFSI domain expertise (capital markets, core banking) commands premium Java salaries',
       'Spring Boot 3.x + Java 21 (modern stack) versus legacy Java 8 makes significant difference',
       'System design depth for distributed Java systems',
-      'OCP (Oracle Certified Professional) Java certification adds 10–15%',
+      'OCP (Oracle Certified Professional) Java certification',
     ],
     negotiationTips: [
       'BFSI domain + Java expertise is a powerful combination — leverage it',
@@ -1112,7 +1112,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Selenium + Java (advanced)', 'Playwright/Cypress', 'Performance testing (JMeter, Gatling)', 'API testing automation (RestAssured)', 'Mobile automation (Appium)', 'Security testing basics', 'CI/CD pipeline integration', 'SDET (Software Development Engineer in Test)'],
     salaryBoostFactors: [
-      'Automation engineering (SDET path) pays 50–80% more than manual testing',
+      'Automation engineering (SDET path) tends to pay more than manual testing',
       'Performance testing expertise is scarce and commands significant premium',
       'Cypress/Playwright expertise for modern web is increasingly premium over Selenium',
       'Security testing basics (OWASP) add value at product companies',
@@ -1151,7 +1151,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Private banking / wealth management', 'Credit analysis (structured finance)', 'Treasury and forex', 'Trade finance', 'NBFC/fintech credit operations', 'CAIIB with credit module', 'Investment banking advisory (senior)'],
     salaryBoostFactors: [
-      'Private sector banks pay 40–80% more than PSBs at comparable grades',
+      'Private sector banks often offer higher cash pay than PSBs at comparable grades',
       'Wealth management and private banking roles carry significant AUM-linked incentives',
       'Credit and risk analysis expertise is among the highest-paying banking specialisations',
       'CAIIB qualification in credit and risk adds meaningful salary increment',
@@ -1159,11 +1159,11 @@ export const salaryDataMap: Record<string, SalaryData> = {
     negotiationTips: [
       'Private bank offers are negotiable — PSB appointments are fixed by scale',
       'AUM managed and portfolio quality metrics are strongest negotiation evidence',
-      'Moving from PSB to private bank typically yields 40–80% salary increase at equivalent grade',
+      'When moving from a PSB to a private bank, compare full packages — pension, housing and job security as well as cash pay',
     ],
     faqs: [
       { q: 'What is the average bank PO or banking professional salary in India in 2026?', a: 'Bank POs at public sector banks earn ₹4L–₹7L starting (including DA, HRA, and allowances). Private bank relationship managers start at ₹5L–₹10L with variable incentives. With 5–8 years of experience, private bank branch managers earn ₹12L–₹22L. Senior banking leaders at private banks and NBFCs earn ₹25L–₹60L.' },
-      { q: 'Do private banks pay more than government banks in India?', a: 'Yes, significantly. Private sector banks (HDFC, ICICI, Axis, Kotak) pay 40–80% more than public sector banks at equivalent grades and experience levels. However, PSBs offer greater job security, pension benefits, and housing loan subsidies that partially offset the cash compensation gap. At senior leadership levels (GM, DGM), private bank compensation significantly exceeds PSB pay structures.' },
+      { q: 'Do private banks pay more than government banks in India?', a: 'Often, in cash terms. Private sector banks (HDFC, ICICI, Axis, Kotak) tend to offer higher cash pay than public sector banks at comparable grades. However, PSBs offer greater job security, pension benefits, and housing loan subsidies that partially offset the cash compensation gap. At senior leadership levels (GM, DGM), private bank compensation significantly exceeds PSB pay structures.' },
     ],
   },
   'customer-success-manager': {
@@ -1193,7 +1193,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'ARR managed per CSM is the primary salary determinant — enterprise CSMs earn more',
       'NRR above 115% is a strong negotiation credential',
       'Gainsight certification and CSP playbook experience commands premium',
-      'US-market CSM experience (supporting North American accounts) pays 20–35% more',
+      'US-market CSM experience (supporting North American accounts)',
     ],
     negotiationTips: [
       'NRR and GRR metrics are your primary negotiating evidence',
@@ -1201,7 +1201,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'Expansion revenue generated (upsells, cross-sells) can significantly increase variable comp',
     ],
     faqs: [
-      { q: 'What is the average customer success manager salary in India in 2026?', a: 'Customer success managers in India earn ₹9L–₹22L at the 2–6 year experience level. Enterprise CSMs managing ARR portfolios above ₹5Cr earn ₹22L–₹40L. Directors of Customer Success earn ₹40L–₹70L. CSMs at global SaaS companies (Freshworks, Salesforce, HubSpot) handling US or European accounts typically earn 20–35% above the domestic market rate.' },
+      { q: 'What is the average customer success manager salary in India in 2026?', a: 'Customer success managers in India earn ₹9L–₹22L at the 2–6 year experience level. Enterprise CSMs managing ARR portfolios above ₹5Cr earn ₹22L–₹40L. Directors of Customer Success earn ₹40L–₹70L. CSMs at global SaaS companies (Freshworks, Salesforce, HubSpot) handling US or European accounts often earn above the domestic market rate.' },
       { q: 'What is a good NRR for a customer success manager\'s salary negotiation?', a: 'NRR above 110% (meaning you are growing existing customer revenue faster than churn) is a strong benchmark. NRR of 115–120%+ is exceptional and represents significant negotiating leverage. If you do not have a precise NRR figure, calculate your renewal rate by ARR value and your expansion revenue contribution — these proxy metrics carry similar weight in CSM salary discussions.' },
     ],
   },
@@ -1229,7 +1229,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['AWS Solutions Architect Professional', 'Multi-cloud architecture (AWS + GCP + Azure)', 'Terraform at enterprise scale', 'FinOps and cloud cost optimisation', 'Kubernetes and service mesh (Istio)', 'Security architecture (Zero Trust, CSPM)', 'Cloud migration at scale (10,000+ workloads)', 'Platform engineering', 'Cloud-native architecture (serverless, event-driven)'],
     salaryBoostFactors: [
-      'AWS Solutions Architect Professional certification adds 20–35% to cloud architect salary',
+      'AWS Solutions Architect Professional certification',
       'Multi-cloud expertise (AWS + Azure or GCP) is increasingly demanded and premium-priced',
       'FinOps experience with documented cost savings in crores is a top salary differentiator',
       'Pre-sales and solution design experience (writing RFP responses) commands consulting-level salaries',
@@ -1238,12 +1238,12 @@ export const salaryDataMap: Record<string, SalaryData> = {
     negotiationTips: [
       'Quantify cloud cost savings in rupees — "reduced cloud spend by ₹2.4Cr annually" is the most compelling evidence',
       'AWS SA Pro + GCP Professional together open the highest salary bands',
-      'Architecture design experience (customer-facing) versus pure implementation commands 20–30% premium',
+      'Architecture design experience (customer-facing) tends to be paid more than pure implementation',
       'Benchmark against Levels.fyi for FAANG cloud roles, Glassdoor for Indian IT firms',
     ],
     faqs: [
       { q: 'What is the average cloud architect salary in India in 2026?', a: 'Cloud architects in India earn ₹18L–₹40L at the 3–6 year experience level. Senior cloud architects and principal architects with AWS SA Pro or equivalent certifications earn ₹40L–₹70L. At FAANG (Amazon AWS India, Google Cloud, Microsoft Azure) and top consulting firms (Deloitte, Accenture), experienced cloud architects earn ₹60L–₹1.2Cr+ including base, bonus, and RSUs.' },
-      { q: 'Does an AWS certification significantly increase a cloud architect\'s salary in India?', a: 'Yes — AWS Solutions Architect Associate typically adds 10–15% to salary offers. AWS Solutions Architect Professional adds 20–35%. The impact is highest when moving from DevOps/SRE into architecture roles or when targeting consulting firms and AWS partner organisations. Candidates with both AWS SA Pro and Terraform Associate or CKA consistently command the upper end of architect salary bands.' },
+      { q: 'Does an AWS certification significantly increase a cloud architect\'s salary in India?', a: 'It can help, but there is no fixed uplift. AWS Solutions Architect Professional carries more weight than Associate, and the effect is usually greatest when moving from DevOps/SRE into architecture roles or when targeting consulting firms and AWS partner organisations. Candidates with both AWS SA Pro and Terraform Associate or CKA are better placed to argue for the upper end of architect salary bands.' },
     ],
   },
   'cybersecurity-analyst': {
@@ -1270,7 +1270,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['OSCP (Offensive Security Certified Professional)', 'Cloud security (AWS Security Specialty, GCP Security)', 'Threat hunting and threat intelligence', 'SIEM engineering (Splunk, QRadar tuning)', 'Red team operations', 'DevSecOps pipeline integration', 'ISO 27001 Lead Implementer/Auditor', 'PCI-DSS QSA (Qualified Security Assessor)', 'Malware analysis and reverse engineering'],
     salaryBoostFactors: [
-      'OSCP is the most valued hands-on certification — commands 30–50% premium over CEH at equivalent experience',
+      'OSCP, a hands-on exam that carries more weight than CEH for penetration testing roles',
       'Cloud security expertise (AWS Security Specialty) is in acute shortage and well-compensated',
       'BFSI and fintech sector experience (RBI cybersecurity framework) commands domain premium',
       'Bug bounty public CVEs or HackerOne Hall of Fame entries are strong differentiators',
@@ -1279,12 +1279,12 @@ export const salaryDataMap: Record<string, SalaryData> = {
     negotiationTips: [
       'Bug bounty payouts and CVE credits are unique leverage — mention them explicitly',
       'OSCP holders should benchmark above CEH holders at equivalent experience level',
-      'BFSI security experience commands 20–30% premium due to regulatory complexity (RBI, SEBI guidelines)',
+      'BFSI security experience is worth raising because of regulatory complexity (RBI, SEBI guidelines)',
       'SOC-to-pentest career pivot typically involves a short-term salary reset but faster long-term growth',
     ],
     faqs: [
       { q: 'What is the average cybersecurity analyst salary in India in 2026?', a: 'Entry-level SOC analysts in India earn ₹3.5L–₹7L. Mid-level security analysts and penetration testers with CEH or CompTIA Security+ earn ₹10L–₹22L. Senior security engineers and architects earn ₹25L–₹50L. CISOs at large Indian enterprises earn ₹60L–₹1.5Cr. The highest-paid niche is cloud security architecture, with FAANG security engineers earning ₹40L–₹1Cr+.' },
-      { q: 'Does OSCP pay significantly more than CEH for cybersecurity roles in India?', a: 'Yes — OSCP commands a 30–50% salary premium over CEH at equivalent experience levels for penetration testing and offensive security roles. OSCP is a hands-on, practical certification that actually tests exploitation skills, making it the most trusted credential among hiring managers at product companies, global banks, and FAANG. CEH remains the most common entry credential for IT services companies (Wipro, HCL, Infosys) and provides a good starting point, but OSCP is what differentiates ₹12L roles from ₹22L roles in pentesting.' },
+      { q: 'Does OSCP pay significantly more than CEH for cybersecurity roles in India?', a: 'Often, for penetration testing and offensive security roles. OSCP is a practical exam that tests exploitation skills, so it tends to carry more weight there than CEH. CEH is a common entry credential and a reasonable starting point. We have not found a reliable published figure for the pay gap between the two in India.' },
     ],
   },
   'management-consultant': {
@@ -1314,11 +1314,11 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'MBB (McKinsey, BCG, Bain) alumni tag commands a lifetime salary premium in consulting and corporate roles',
       'MBA from IIM A/B/C or equivalent top institution is the primary shortlisting filter for partner track',
       'BFSI consulting (banking, insurance, capital markets) pays highest at Big 4 in India',
-      'International project experience (Gulf, Southeast Asia, UK) adds 15–25% premium',
+      'International project experience (Gulf, Southeast Asia, UK)',
       'Industry specialisation (financial services, healthcare, consumer) at senior levels pays more than generalist',
     ],
     negotiationTips: [
-      'MBB alumni consistently command 30–50% above Big 4 equivalent level — use it',
+      'If you are MBB alumni, use it — MBB pay is generally above the Big 4 at an equivalent level',
       'Signing bonus negotiations are common at consultant and senior consultant levels in Big 4',
       'Utilisation rate and client billing history are the internal metrics that drive performance-linked pay',
       'MBA rank matters significantly for analyst/associate base — IIM A/B/C vs Tier-2 MBA creates a structured pay gap',
@@ -1352,7 +1352,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     },
     topPayingSkills: ['Apache Spark at scale (PB-level data)', 'Databricks (Databricks Certified Engineer)', 'dbt + Snowflake modern data stack', 'Real-time streaming (Kafka, Kinesis, Flink)', 'Data mesh architecture', 'Data observability (Monte Carlo, dbt tests)', 'Cloud-native data engineering (AWS Glue, GCP Dataflow)', 'Delta Lake / Apache Iceberg', 'MLOps pipeline integration'],
     salaryBoostFactors: [
-      'Databricks Certified Data Engineer Associate/Professional certification adds 15–25%',
+      'Databricks Certified Data Engineer Associate/Professional certification',
       'Real-time streaming expertise (Kafka + Flink) is scarce and commands significant premium',
       'Modern data stack experience (dbt + Snowflake or BigQuery) is increasingly required at product companies',
       'Data architecture design (end-to-end platform design) versus implementation is a pay step-up',
@@ -1361,7 +1361,7 @@ export const salaryDataMap: Record<string, SalaryData> = {
     negotiationTips: [
       'Pipeline scale (GB/TB/PB processed daily) is your primary negotiating metric',
       'Databricks and Snowflake certifications are most impactful for modern data stack roles',
-      'Data engineering at product companies pays 40–60% more than at IT services for equivalent experience',
+      'Data engineering at product companies tends to pay more than at IT services for equivalent experience',
       'Kafka streaming expertise is in short supply — negotiate actively if you have production Kafka experience',
     ],
     faqs: [
@@ -1403,11 +1403,11 @@ export const salaryDataMap: Record<string, SalaryData> = {
       'App metrics (Play Store rating, DAU, crash-free rate) are the most compelling Android salary evidence',
       'Consumer fintech apps (PhonePe, Groww, CRED) pay significantly above IT services for equivalent experience',
       'Jetpack Compose expertise is scarce — negotiate a premium if you have production Compose experience',
-      'Reference competing offers from consumer app companies — they typically pay 30–50% above IT services',
+      'Reference competing offers from consumer app companies — they typically pay above IT services',
     ],
     faqs: [
       { q: 'What is the average Android developer salary in India in 2026?', a: 'Junior Android developers in India earn ₹3.5L–₹7L. Mid-level Android developers with 3–5 years earn ₹12L–₹25L at product companies (Swiggy, Meesho, PhonePe) and ₹8L–₹16L at IT services companies. Senior Android engineers earn ₹28L–₹50L at top consumer apps. Mobile leads and architects at fintech and consumer apps earn ₹50L–₹80L+. Google India hires Android engineers at ₹40L–₹1Cr+ total compensation at senior levels.' },
-      { q: 'Is Kotlin vs Java knowledge reflected in Android developer salaries in India?', a: 'Yes — Android developers who lead with Kotlin and Jetpack Compose typically command 10–20% higher salaries than Java-only Android developers in 2026, particularly at product companies. This reflects the industry shift: virtually all new Android development in India is Kotlin-first, with Jetpack Compose rapidly replacing XML. Java-only Android experience is still valued for legacy codebase maintenance roles (typically at enterprise and IT services companies) but limits access to the highest-paying product company roles.' },
+      { q: 'Is Kotlin vs Java knowledge reflected in Android developer salaries in India?', a: 'Often, yes. Kotlin and Jetpack Compose open up more product-company roles than Java alone, and those roles tend to pay more. Google has recommended Kotlin first for Android since 2019. Java-only Android experience is still valued for legacy codebase maintenance roles (typically at enterprise and IT services companies) but limits access to the highest-paying product company roles.' },
     ],
   },
   'ai-engineer': {

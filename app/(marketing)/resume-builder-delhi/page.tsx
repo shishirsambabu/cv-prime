@@ -90,7 +90,7 @@ const faqs = [
   },
   {
     q: 'How competitive is the Delhi NCR job market compared to Bangalore?',
-    a: 'Delhi NCR and Bangalore serve different industries. Bangalore dominates in pure-play technology and startups; Delhi NCR leads in FMCG, consulting, government-adjacent industries, and IT services. Salaries in Delhi NCR are typically 10–20% lower than Bangalore for equivalent tech roles, but FMCG and consulting salaries are comparable. The candidate pool in Delhi NCR is large — a precisely targeted, ATS-optimised resume is critical to stand out.',
+    a: 'Delhi NCR and Bangalore serve different industries. Bangalore dominates in pure-play technology and startups; Delhi NCR leads in FMCG, consulting, government-adjacent industries, and IT services. Salaries in Delhi NCR are often lower than Bangalore for equivalent tech roles, but FMCG and consulting salaries are comparable. The candidate pool in Delhi NCR is large — a precisely targeted, ATS-optimised resume is critical to stand out.',
   },
   {
     q: 'Can CV Prime help with fresher resumes for Delhi NCR campus placements?',

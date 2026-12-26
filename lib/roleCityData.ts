@@ -26,7 +26,7 @@ export const cityMetaMap: Record<string, CityMeta> = {
     signatureCompanies: ['Flipkart', 'Swiggy', 'PhonePe', 'CRED', 'Groww', 'Google', 'Amazon', 'Microsoft'],
     atsNote:
       'Bangalore product companies and startups rely on Greenhouse, Lever, and Workday. Single-column, keyword-matched resumes parse best — multi-column designs get scrambled.',
-    premium: '15–25% above the national average — the highest in India',
+    premium: 'typically the strongest tech-pay market in India',
     salaryKey: 'bangalore',
     cityPageHref: '/resume-builder-bangalore',
   },
