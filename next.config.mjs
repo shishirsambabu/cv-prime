@@ -3,6 +3,11 @@ const nextConfig = {
   reactStrictMode: true,
   experimental: {
     serverComponentsExternalPackages: ['mammoth', 'unpdf'],
+    // Next 14 reuses a visited page for 30 seconds, so returning to the job
+    // tracker, settings or the AI CV wizard showed it as it was before the
+    // user's own change (a moved job back on its old stage, a saved API key as
+    // missing). 0 is the default from Next 15 on.
+    staleTimes: { dynamic: 0 },
   },
   async redirects() {
     return [

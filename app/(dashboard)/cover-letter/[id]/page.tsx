@@ -32,6 +32,8 @@ export default async function CoverLetterPage({
     notFound();
   }
 
+  // Taken before the read, so a save that finishes during it counts as newer.
+  const loadedAt = Date.now();
   const { data: rawCoverLetter } = await supabase
     .from('cover_letters')
     .select('title, content, job_description, created_at')
@@ -59,7 +61,11 @@ export default async function CoverLetterPage({
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <CoverLetterEditor coverLetterId={params.id} initialContent={coverLetter.content ?? ''} />
+        <CoverLetterEditor
+          coverLetterId={params.id}
+          initialContent={coverLetter.content ?? ''}
+          loadedAt={loadedAt}
+        />
         <aside className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="font-display text-2xl font-bold">Job description</h2>
           <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-600">

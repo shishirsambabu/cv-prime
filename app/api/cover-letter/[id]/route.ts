@@ -67,5 +67,5 @@ export async function PATCH(
     return NextResponse.json({ error: 'Cover letter not found' }, { status: 404 });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, savedAt: Date.now() });
 }

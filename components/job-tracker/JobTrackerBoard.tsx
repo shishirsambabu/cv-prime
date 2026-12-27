@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   DndContext,
   PointerSensor,
@@ -21,6 +21,17 @@ import { JOB_URL_ERROR, isSafeJobUrl, normalizeJobUrl } from '@/lib/jobUrl';
 
 type JobStatus = 'saved' | 'applied' | 'interview' | 'offer' | 'rejected';
 type Plan = 'free' | 'pro';
+
+/**
+ * The board as last shown, for each job list a page handed it.
+ *
+ * On browser Back the router can remount this board with the very same list
+ * object it was first given, from before any move or delete made since.
+ * router.refresh() replaces that copy, but is dropped if the user navigates
+ * while it is in flight. A list read again from the server is a new object, so
+ * it never matches here and always wins.
+ */
+const lastShown = new WeakMap<JobTrackerItem[], JobTrackerItem[]>();
 
 const MOVE_ERROR = 'Could not move this job. Try again.';
 
@@ -198,7 +209,9 @@ function JobCard({
 
 export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JSX.Element {
   const router = useRouter();
-  const [jobs, setJobs] = useState(initialJobs);
+  const [jobs, setJobsState] = useState(() => lastShown.get(initialJobs) ?? initialJobs);
+  const latestJobs = useRef(jobs);
+  const jobList = useRef(initialJobs);
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
   const [jobUrl, setJobUrl] = useState('');
@@ -208,6 +221,20 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
   const [creating, setCreating] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }));
   const freeLimitReached = plan === 'free' && jobs.length >= 3;
+
+  // A refresh hands the mounted board a new list; what is on screen is newer.
+  useEffect(() => {
+    jobList.current = initialJobs;
+    lastShown.set(initialJobs, latestJobs.current);
+  }, [initialJobs]);
+
+  // Also reached by requests that finish after the board is gone, so that a
+  // failed move or delete is rolled back in `lastShown` too.
+  function setJobs(update: (current: JobTrackerItem[]) => JobTrackerItem[]): void {
+    latestJobs.current = update(latestJobs.current);
+    lastShown.set(jobList.current, latestJobs.current);
+    setJobsState(latestJobs.current);
+  }
 
   async function handleCreate(): Promise<void> {
     setError(null);
@@ -276,7 +303,7 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
   // and the tail of that job's request queue. Moves for one job are sent one
   // after another; sent in parallel, an older request could land last and
   // leave the server on a stage the user had already moved away from.
-  const confirmedStatus = useRef(new Map(initialJobs.map((job) => [job.id, job.status])));
+  const confirmedStatus = useRef(new Map(jobs.map((job) => [job.id, job.status])));
   const latestMove = useRef(new Map<string, number>());
   const moveQueue = useRef(new Map<string, Promise<void>>());
 
@@ -309,6 +336,8 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
 
     if (ok) {
       setError((current) => (current === MOVE_ERROR ? null : current));
+      // Drops the router's copies of pages that show this job's old stage.
+      router.refresh();
       return;
     }
 
@@ -367,6 +396,8 @@ export function JobTrackerBoard({ initialJobs, plan }: JobTrackerBoardProps): JS
       if (!response.ok) {
         throw new Error('DELETE_FAILED');
       }
+      // Also updates the job count in the page header.
+      router.refresh();
     } catch {
       // Put back only this job, into the board as it is now. Restoring a
       // snapshot from before the request would also bring back any job
