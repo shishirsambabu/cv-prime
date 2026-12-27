@@ -13,6 +13,12 @@ const BANNED: RegExp[] = [
   /triple your recruiter/i,
   // Pay premiums, e.g. "30–50% more than", "adds 15–25%", "3–5x Indian salaries".
   /\d+[–-]\d+(%|x|×)\+? (salary )?(more than|premiums?|higher (salar|compensation)|above|lower than|less than|headroom|pay cut|Indian|hikes?)/i,
+  // Invented social proof: user counts, ratings and customer quotes without evidence.
+  /(trusted by|used by|join) (over )?(thousands|\d+,\d{3}\+) (of )?(indian )?(job seekers|students|professionals)/i,
+  /used by professionals at/i,
+  /4\.8(<\/span>)?\/5|Member rating/i,
+  /what (indian )?job seekers say/i,
+  /const testimonial/i,
   /(commands?|adds|pays?|earns?|salary offers by) (an? )?\+?\d+[–-]\d+(%|x|×)/i,
 ];
 

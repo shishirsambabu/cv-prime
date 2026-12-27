@@ -54,7 +54,7 @@ const organizationSchema = {
     height: 512,
   },
   description:
-    'AI-powered CV builder that scores ATS match, rewrites weak bullets, and exports recruiter-ready PDFs — trusted by job seekers across India.',
+    'AI-powered CV builder that scores ATS match, rewrites weak bullets, and exports recruiter-ready PDFs for job seekers in India.',
   founder: {
     '@type': 'Person',
     name: 'Shishir Babu',

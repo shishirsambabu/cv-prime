@@ -2270,7 +2270,7 @@ export const blogPosts: BlogPost[] = [
     ],
     ctaHeading: 'Build your data analyst resume with CV Prime — free',
     ctaBody:
-      "CV Prime's AI resume builder is trusted by data professionals across India. Paste your target JD and AI maps your SQL, Python, and BI skills to exactly what the company's ATS is filtering for. 3 free PDF exports, no credit card.",
+      "Paste your target JD and AI maps your SQL, Python, and BI skills to exactly what the company's ATS is filtering for. 3 free PDF exports, no credit card.",
     relatedSlugs: ['ats-resume-mistakes', 'how-to-write-skills-section-resume-2026', 'how-to-write-resume-summary-2026'],
   },
   {

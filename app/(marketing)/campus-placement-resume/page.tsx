@@ -415,7 +415,7 @@ export default function CampusPlacementResumePage(): JSX.Element {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">Build your placement resume in 5 minutes — free</h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            CV Prime&apos;s AI builds ATS-optimised placement resumes tailored to each company&apos;s JD. 3 free PDF exports. No credit card required. Used by 10,000+ students for campus placements.
+            CV Prime&apos;s AI builds ATS-optimised placement resumes tailored to each company&apos;s JD. 3 free PDF exports. No credit card required.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-400 px-10 py-4 text-base font-bold text-white hover:bg-indigo-300 transition">
             Build my placement resume free

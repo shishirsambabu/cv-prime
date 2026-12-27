@@ -316,28 +316,6 @@ export default function ResumBuilderIndiaPage(): JSX.Element {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-white/[0.03] px-5 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 text-center text-2xl font-bold">What Indian job seekers say</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { name: 'Karthik R.', city: 'Bengaluru', role: 'Backend Engineer', text: 'Got my Amazon interview within 2 weeks of using CV Prime to optimise my resume. The ATS keyword gap report showed me exactly what was missing.' },
-              { name: 'Sneha P.', city: 'Mumbai', role: 'Data Analyst', text: 'As a fresher, I didn\'t know how to present my projects. CV Prime structured everything correctly and I got calls from 3 companies in my first week.' },
-              { name: 'Rahul V.', city: 'Hyderabad', role: 'Product Manager', text: 'Switching from IT to product was tough. CV Prime\'s AI rewrote my engineering experience in product language — got 4 PM interviews in one month.' },
-            ].map((t) => (
-              <div key={t.name} className="rounded-2xl bg-white/[0.04] p-6 shadow-sm">
-                <p className="mb-4 text-sm text-slate-300 italic">&ldquo;{t.text}&rdquo;</p>
-                <div>
-                  <p className="font-bold text-white">{t.name}</p>
-                  <p className="text-xs text-slate-400">{t.role} · {t.city}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Blog links */}
       <section className="border-t border-white/10 px-5 py-14">
         <div className="mx-auto max-w-4xl">
