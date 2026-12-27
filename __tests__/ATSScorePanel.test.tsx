@@ -214,6 +214,21 @@ describe('ATSScorePanel on a CV with too little content to score', () => {
   // Regression: a new, blank CV was sent to /api/ats-score, which refuses CV
   // text under 50 characters; the 400 was shown as "Something went wrong.
   // Please try again." on every retry.
+  it('tells a signed-out user to sign in again instead of to retry', async () => {
+    const originalFetch = global.fetch;
+    useCVStore.setState({ cvId: 'cv-1', data: scorableCV() });
+    global.fetch = jest.fn(
+      async () => ({ ok: false, status: 401, json: async () => ({ error: 'Unauthorized' }) }) as Response
+    );
+    render(<ATSScorePanel />);
+    fireEvent.change(screen.getByLabelText('Job description to score this CV against'), {
+      target: { value: JOB_DESCRIPTION },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Check ATS score' }));
+    expect(await screen.findByText(/sign-in session expired/i)).toBeInTheDocument();
+    global.fetch = originalFetch;
+  });
+
   it('explains what is missing instead of sending a request that must fail', () => {
     useCVStore.setState({
       cvId: 'cv-1',

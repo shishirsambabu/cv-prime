@@ -80,7 +80,7 @@ export function DashboardMobileNav({ email, plan }: { email?: string; plan: Plan
             role="dialog"
             aria-modal="true"
             aria-label="Dashboard navigation"
-            className="relative ml-auto flex h-full w-[280px] flex-col bg-slate-950 px-5 py-6 text-white shadow-2xl"
+            className="relative ml-auto flex h-full w-[280px] flex-col overflow-y-auto bg-slate-950 px-5 py-6 text-white shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export function DashboardMobileNav({ email, plan }: { email?: string; plan: Plan
               })}
             </nav>
 
-            <form action="/api/auth/signout" method="post" className="mt-auto">
+            <form action="/api/auth/signout" method="post" className="mt-auto pt-5">
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.08] hover:text-white"

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { NoKeyPrompt } from '@/components/ai/NoKeyPrompt';
 import { KeyExpiredPrompt } from '@/components/ai/KeyExpiredPrompt';
 import { captureClientEvent } from '@/lib/clientAnalytics';
+import { SESSION_EXPIRED_MESSAGE } from '@/lib/sessionExpired';
 import { useCVStore } from '@/store/cvStore';
 
 type Tone = 'professional' | 'friendly' | 'executive';
@@ -79,6 +80,8 @@ export function CoverLetterPanel(): JSX.Element {
         }
         if (typeof payload.message === 'string' && payload.message.trim()) {
           setInvalidMessage(payload.message);
+        } else if (response.status === 401) {
+          setInvalidMessage(SESSION_EXPIRED_MESSAGE);
         } else if (response.status >= 502) {
           setInvalidMessage(
             `The AI server timed out or returned HTTP ${response.status}. Please try again.`

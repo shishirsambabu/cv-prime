@@ -646,8 +646,8 @@ export function AIJobCVWizard({
             </p>
             {result.suggestions && result.suggestions.length > 0 ? (
               <ul className="mt-4 space-y-2">
-                {result.suggestions.slice(0, 4).map((suggestion) => (
-                  <li key={suggestion} className="rounded-2xl bg-slate-50 p-3 text-sm leading-6 text-slate-600">
+                {result.suggestions.slice(0, 4).map((suggestion, index) => (
+                  <li key={`${index}-${suggestion}`} className="rounded-2xl bg-slate-50 p-3 text-sm leading-6 text-slate-600">
                     {suggestion}
                   </li>
                 ))}
