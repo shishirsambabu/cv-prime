@@ -527,6 +527,51 @@ describe('useAutoSave', () => {
     expect(useCVStore.getState().isDirty).toBe(false);
   });
 
+  it('saves as soon as the user comes back after signing in again', async () => {
+    // The session-expired notice promises exactly this, but a 401 schedules no
+    // retry, so nothing was sent until the user happened to type again.
+    useCVStore.setState({ cvId: 'cv-back-after-sign-in' });
+    let respondWith401 = true;
+    const fetchMock = jest.fn(async () =>
+      respondWith401
+        ? ({ ok: false, status: 401, json: async () => ({ error: 'Unauthorized' }) } as Response)
+        : ({ ok: true, json: async () => ({}) } as Response)
+    ) as unknown as jest.MockedFunction<typeof fetch>;
+    global.fetch = fetchMock;
+
+    async function settle(ms: number): Promise<void> {
+      await act(async () => {
+        jest.advanceTimersByTime(ms);
+        for (let i = 0; i < 10; i += 1) await Promise.resolve();
+      });
+    }
+
+    render(<StatusHarness />);
+    act(() => {
+      useCVStore.getState().updateField('personal.name', 'Edited before signing out');
+    });
+
+    // Focus alone, with no expired session, must not trigger a save.
+    act(() => {
+      window.dispatchEvent(new Event('focus'));
+    });
+    await settle(0);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await settle(30_000);
+    expect(screen.getByTestId('session-status')).toHaveTextContent('expired');
+
+    respondWith401 = false;
+    act(() => {
+      window.dispatchEvent(new Event('focus'));
+    });
+    await settle(0);
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(useCVStore.getState().isDirty).toBe(false);
+    expect(screen.getByTestId('session-status')).toHaveTextContent('ok');
+  });
+
   it('does not retry a 401, which only re-authentication can fix', async () => {
     useCVStore.setState({ cvId: 'cv-no-retry-401' });
     const fetchMock = jest.fn(

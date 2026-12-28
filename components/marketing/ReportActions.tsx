@@ -1,6 +1,7 @@
 'use client';
 
-import { Download, Share2 } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { CopyTextButton } from '@/components/tools/CopyTextButton';
 
 export function ReportActions({ reportUrl }: { reportUrl: string }) {
   return (
@@ -12,13 +13,11 @@ export function ReportActions({ reportUrl }: { reportUrl: string }) {
         <Download className="h-4 w-4" />
         Download PDF
       </button>
-      <button
-        onClick={() => navigator.clipboard?.writeText(reportUrl)}
+      <CopyTextButton
+        text={reportUrl}
+        label="Copy link"
         className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-6 py-3 text-sm font-medium text-slate-200 hover:bg-slate-700 transition"
-      >
-        <Share2 className="h-4 w-4" />
-        Copy link
-      </button>
+      />
     </div>
   );
 }

@@ -112,3 +112,8 @@ URL's hostname.
 - `app-resilience.mjs` (blocked storage section) — with both sessionStorage
   and localStorage throwing SecurityError (Chrome "Block all cookies"), pages
   must render, stay on their URL, and the analytics banner must still work.
+
+- `free-tools.mjs` — every `/tools` page at 360px (no sideways scroll, first
+  field typeable, no console errors), the bullet analyser keeping leading
+  numbers, a refused clipboard write never reading "Copied", and autosave
+  resuming when the user returns to the tab after signing in again.

@@ -90,6 +90,22 @@ describe('CVCard', () => {
     expect(screen.getByRole('button', { name: 'Copy public share link' })).toBeInTheDocument();
   });
 
+  it('does not leave an earlier success message beside a new error', async () => {
+    const fetchMock = jest.fn(async () => ({ ok: true }) as Response) as unknown as jest.MockedFunction<typeof fetch>;
+    global.fetch = fetchMock;
+    window.confirm = () => true;
+    render(
+      <CVCard id="cv-1" title="Original CV" templateId="modern" lastEdited={null} atsScore={null} isPublic={false} plan="free" />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+    expect(await screen.findByText('Share link enabled.')).toBeInTheDocument();
+
+    fetchMock.mockResolvedValue({ ok: false } as Response);
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('Could not delete this CV.')).toBeInTheDocument();
+    expect(screen.queryByText('Share link enabled.')).not.toBeInTheDocument();
+  });
+
   it('recovers the delete button after a network failure instead of disabling it forever', async () => {
     const fetchMock = jest.fn<Promise<Response>, [RequestInfo | URL, RequestInit?]>(
       async () => {
