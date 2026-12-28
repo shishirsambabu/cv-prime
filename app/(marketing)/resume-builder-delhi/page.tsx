@@ -48,12 +48,12 @@ const delhiCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹30L+', growth: 'High', slug: 'business-analyst' },
-  { role: 'HR Manager', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'hr-manager' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹30L+', growth: 'High', slug: 'operations-manager' },
-  { role: 'Marketing Manager', salaryRange: '₹5L – ₹32L+', growth: 'High', slug: 'marketing-manager' },
-  { role: 'Software Engineer', salaryRange: '₹5L – ₹55L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Sales Manager', salaryRange: '₹4L – ₹30L+', growth: 'High', slug: 'sales-manager' },
+  { role: 'Business Analyst', salaryRange: '₹5L – ₹30L+', slug: 'business-analyst' },
+  { role: 'HR Manager', salaryRange: '₹4L – ₹25L+', slug: 'hr-manager' },
+  { role: 'Operations Manager', salaryRange: '₹5L – ₹30L+', slug: 'operations-manager' },
+  { role: 'Marketing Manager', salaryRange: '₹5L – ₹32L+', slug: 'marketing-manager' },
+  { role: 'Software Engineer', salaryRange: '₹5L – ₹55L+', slug: 'software-engineer' },
+  { role: 'Sales Manager', salaryRange: '₹4L – ₹30L+', slug: 'sales-manager' },
 ];
 
 const jobHubs = [
@@ -169,9 +169,9 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '3', label: 'job hubs in one market: Delhi, Gurugram and Noida' },
-            { stat: '4', label: 'of India\'s top consulting firms have major Delhi NCR presence' },
-            { stat: '₹7L+', label: 'average professional salary in Gurgaon IT sector' },
+            { stat: delhiCompanies.length, label: 'Delhi NCR employers listed on this page' },
+            { stat: jobHubs.length, label: 'Delhi NCR job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -186,7 +186,7 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Delhi NCR</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the resume formats used by these Delhi NCR employers.</p>
+          <p className="mt-3 text-slate-400">Employers with a presence in Delhi NCR. Tailor your resume to each job description, not just the company name.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {delhiCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -201,8 +201,8 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Delhi NCR — 2026</h2>
-          <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Delhi NCR&apos;s job market in one click.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Delhi NCR</h2>
+          <p className="mt-3 text-slate-400">Pick a role to start a resume for Delhi NCR. Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -212,9 +212,6 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
               >
                 <div className="flex items-start justify-between">
                   <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {r.growth} demand
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
@@ -230,7 +227,7 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Delhi NCR recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Delhi NCR JDs across IT, FMCG, and consulting consistently include these terms. CV Prime checks your resume against them automatically.</p>
+          <p className="mt-3 text-slate-400">Delhi NCR JDs across IT, FMCG, and consulting often include these terms.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">

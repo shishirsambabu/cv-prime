@@ -48,12 +48,12 @@ const puneCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹55L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Finance Analyst', salaryRange: '₹4L – ₹28L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Mechanical Engineer', salaryRange: '₹3.5L – ₹22L+', growth: 'Moderate', slug: 'mechanical-engineer' },
-  { role: 'QA Engineer', salaryRange: '₹4L – ₹22L+', growth: 'High', slug: 'qa-engineer' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', growth: 'High', slug: 'operations-manager' },
+  { role: 'Software Engineer', salaryRange: '₹4L – ₹55L+', slug: 'software-engineer' },
+  { role: 'Finance Analyst', salaryRange: '₹4L – ₹28L+', slug: 'finance-analyst' },
+  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', slug: 'data-analyst' },
+  { role: 'Mechanical Engineer', salaryRange: '₹3.5L – ₹22L+', slug: 'mechanical-engineer' },
+  { role: 'QA Engineer', salaryRange: '₹4L – ₹22L+', slug: 'qa-engineer' },
+  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -74,7 +74,7 @@ const atsKeywords = [
 const faqs = [
   {
     q: 'What is the job market like in Pune for IT professionals?',
-    a: 'Pune is India\'s fourth-largest IT hub with a strong cluster in Hinjewadi IT Park. The city houses major delivery centres for Infosys, Wipro, TCS, Cognizant, and Accenture alongside a growing product company ecosystem in Magarpatta and Kharadi. The IT market in Pune is less saturated than Bangalore but highly competitive for senior roles. Freshers from Pune University, COEP, and MIT AOE have strong placement pipelines into Pune\'s IT ecosystem.',
+    a: 'Pune is one of India\'s major IT hubs with a strong cluster in Hinjewadi IT Park. The city houses major delivery centres for Infosys, Wipro, TCS, Cognizant, and Accenture alongside a growing product company ecosystem in Magarpatta and Kharadi. The IT market in Pune is less saturated than Bangalore but highly competitive for senior roles. Freshers from Pune University, COEP, and MIT AOE have strong placement pipelines into Pune\'s IT ecosystem.',
   },
   {
     q: 'How should I write a resume for Pune banking captive roles?',
@@ -86,7 +86,7 @@ const faqs = [
   },
   {
     q: 'What salary can I expect as a software engineer in Pune?',
-    a: 'Pune software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹8L. Mid-level / 2–5 years: ₹10L–₹25L. Senior / 5–8 years: ₹20L–₹45L. Principal level at product companies: ₹40L–₹80L+. Salaries at Hinjewadi IT services companies are often lower than Bangalore equivalents, but the cost of living in Pune is generally lower too, so compare take-home pay after rent.',
+    a: 'Pune software engineer salaries in 2026 (indicative ranges, not survey data): Fresher / 0–1 year: ₹3.5L–₹8L. Mid-level / 2–5 years: ₹10L–₹25L. Senior / 5–8 years: ₹20L–₹45L. Principal level at product companies: ₹40L–₹80L+. Salaries at Hinjewadi IT services companies are often lower than Bangalore equivalents, but the cost of living in Pune is generally lower too, so compare take-home pay after rent.',
   },
   {
     q: 'Is Pune good for freshers from tier-2 engineering colleges?',
@@ -169,9 +169,9 @@ export default function ResumeBuilderPunePage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '4th', label: 'largest IT hub in India by company count' },
-            { stat: '200+', label: 'banking and financial services firms in Pune' },
-            { stat: '₹7L+', label: 'average IT professional salary in Hinjewadi' },
+            { stat: puneCompanies.length, label: 'Pune employers listed on this page' },
+            { stat: jobHubs.length, label: 'Pune job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -186,7 +186,7 @@ export default function ResumeBuilderPunePage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Pune</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the ATS formats used by these Pune employers.</p>
+          <p className="mt-3 text-slate-400">Employers with a presence in Pune. Tailor your resume to each job description, not just the company name.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {puneCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -201,8 +201,8 @@ export default function ResumeBuilderPunePage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Pune — 2026</h2>
-          <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Pune&apos;s job market in one click.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Pune</h2>
+          <p className="mt-3 text-slate-400">Pick a role to start a resume for Pune. Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -212,9 +212,6 @@ export default function ResumeBuilderPunePage(): JSX.Element {
               >
                 <div className="flex items-start justify-between">
                   <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : r.growth === 'High' ? 'bg-blue-100 text-blue-700' : 'bg-white/[0.05] text-slate-300'}`}>
-                    {r.growth} demand
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
@@ -230,7 +227,7 @@ export default function ResumeBuilderPunePage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Pune recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Pune JDs across IT, banking, and manufacturing consistently include these terms.</p>
+          <p className="mt-3 text-slate-400">Pune JDs across IT, banking, and manufacturing often include these terms.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">

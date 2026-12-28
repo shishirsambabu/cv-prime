@@ -48,12 +48,12 @@ const hyderabadCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹5L – ₹60L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹28L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'QA Engineer', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'qa-engineer' },
-  { role: 'DevOps Engineer', salaryRange: '₹6L – ₹45L+', growth: 'Very High', slug: 'devops-engineer' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', growth: 'High', slug: 'operations-manager' },
-  { role: 'Business Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'business-analyst' },
+  { role: 'Software Engineer', salaryRange: '₹5L – ₹60L+', slug: 'software-engineer' },
+  { role: 'Data Analyst', salaryRange: '₹4L – ₹28L+', slug: 'data-analyst' },
+  { role: 'QA Engineer', salaryRange: '₹4L – ₹25L+', slug: 'qa-engineer' },
+  { role: 'DevOps Engineer', salaryRange: '₹6L – ₹45L+', slug: 'devops-engineer' },
+  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', slug: 'operations-manager' },
+  { role: 'Business Analyst', salaryRange: '₹4L – ₹25L+', slug: 'business-analyst' },
 ];
 
 const jobHubs = [
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: 'Is Hyderabad good for tech freshers in 2026?',
-    a: 'Yes. Hyderabad is one of the best cities in India for tech freshers. Microsoft, Amazon, and Google have large engineering campuses here; Infosys, TCS, and Wipro hire hundreds of freshers annually through campus placements at JNTUH, Osmania University, BITS Hyderabad, and IIIT Hyderabad. Fresher salaries start at ₹3.5L–₹7L for IT services and ₹12L–₹20L for product companies.',
+    a: 'Yes. Hyderabad is one of the best cities in India for tech freshers. Microsoft, Amazon, and Google have large engineering campuses here; Infosys, TCS, and Wipro hire freshers through campus placements at JNTUH, Osmania University, BITS Hyderabad, and IIIT Hyderabad. Fresher salaries start at ₹3.5L–₹7L for IT services and ₹12L–₹20L for product companies.',
   },
   {
     q: 'What keywords should pharma professionals include for Hyderabad jobs?',
@@ -90,7 +90,7 @@ const faqs = [
   },
   {
     q: 'What salary can I expect for a software engineer in Hyderabad?',
-    a: 'Hyderabad software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹10L. Mid-level / 2–5 years: ₹10L–₹28L. Senior / 5–8 years: ₹22L–₹50L. Staff / principal engineers at product companies: ₹45L–₹1Cr+. Microsoft and Google Hyderabad pay among the highest in the city with significant ESOP components.',
+    a: 'Hyderabad software engineer salaries in 2026 (indicative ranges, not survey data): Fresher / 0–1 year: ₹3.5L–₹10L. Mid-level / 2–5 years: ₹10L–₹28L. Senior / 5–8 years: ₹22L–₹50L. Staff / principal engineers at product companies: ₹45L–₹1Cr+. Microsoft and Google Hyderabad pay among the highest in the city with significant ESOP components.',
   },
   {
     q: 'Does CV Prime work for Hyderabad government and PSU applications?',
@@ -169,9 +169,9 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '1,500+', label: 'IT and tech companies in HITEC City alone' },
-            { stat: '#1', label: 'city in India for pharmaceutical manufacturing' },
-            { stat: '₹8L+', label: 'average HITEC City software engineer salary' },
+            { stat: hyderabadCompanies.length, label: 'Hyderabad employers listed on this page' },
+            { stat: jobHubs.length, label: 'Hyderabad job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -186,7 +186,7 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Hyderabad</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the ATS formats used by these Hyderabad employers.</p>
+          <p className="mt-3 text-slate-400">Employers with a presence in Hyderabad. Tailor your resume to each job description, not just the company name.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {hyderabadCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -201,8 +201,8 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Hyderabad — 2026</h2>
-          <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Hyderabad&apos;s job market in one click.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Hyderabad</h2>
+          <p className="mt-3 text-slate-400">Pick a role to start a resume for Hyderabad. Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -212,9 +212,6 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
               >
                 <div className="flex items-start justify-between">
                   <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {r.growth} demand
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
@@ -230,7 +227,7 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Hyderabad recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Hyderabad JDs across IT, pharma, and analytics consistently include these terms.</p>
+          <p className="mt-3 text-slate-400">Hyderabad JDs across IT, pharma, and analytics often include these terms.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">

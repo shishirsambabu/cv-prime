@@ -48,12 +48,12 @@ const mumbaiCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Finance Analyst', salaryRange: '₹5L – ₹40L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'Marketing Manager', salaryRange: '₹6L – ₹35L+', growth: 'High', slug: 'marketing-manager' },
-  { role: 'Sales Manager', salaryRange: '₹5L – ₹40L+', growth: 'High', slug: 'sales-manager' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹30L+', growth: 'High', slug: 'operations-manager' },
-  { role: 'HR Manager', salaryRange: '₹4L – ₹25L+', growth: 'Moderate', slug: 'hr-manager' },
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹30L+', growth: 'High', slug: 'business-analyst' },
+  { role: 'Finance Analyst', salaryRange: '₹5L – ₹40L+', slug: 'finance-analyst' },
+  { role: 'Marketing Manager', salaryRange: '₹6L – ₹35L+', slug: 'marketing-manager' },
+  { role: 'Sales Manager', salaryRange: '₹5L – ₹40L+', slug: 'sales-manager' },
+  { role: 'Operations Manager', salaryRange: '₹5L – ₹30L+', slug: 'operations-manager' },
+  { role: 'HR Manager', salaryRange: '₹4L – ₹25L+', slug: 'hr-manager' },
+  { role: 'Business Analyst', salaryRange: '₹5L – ₹30L+', slug: 'business-analyst' },
 ];
 
 const jobHubs = [
@@ -169,9 +169,9 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: 'BSE + NSE', label: 'India\'s two main stock exchanges are based in Mumbai' },
-            { stat: '5', label: 'of India\'s top 10 banks headquartered in Mumbai' },
-            { stat: '₹8L+', label: 'average BFSI professional salary in Mumbai' },
+            { stat: mumbaiCompanies.length, label: 'Mumbai employers listed on this page' },
+            { stat: jobHubs.length, label: 'Mumbai job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -186,7 +186,7 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Mumbai</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the resume formats and keyword patterns used by these Mumbai employers.</p>
+          <p className="mt-3 text-slate-400">Employers with a presence in Mumbai. Tailor your resume to each job description, not just the company name.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {mumbaiCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -201,8 +201,8 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Mumbai — 2026</h2>
-          <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Mumbai&apos;s job market in one click.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Mumbai</h2>
+          <p className="mt-3 text-slate-400">Pick a role to start a resume for Mumbai. Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -212,9 +212,6 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
               >
                 <div className="flex items-start justify-between">
                   <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : r.growth === 'High' ? 'bg-blue-100 text-blue-700' : 'bg-white/[0.05] text-slate-300'}`}>
-                    {r.growth} demand
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
@@ -230,7 +227,7 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Mumbai recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Mumbai JDs in banking, FMCG, and consulting consistently include these keywords. CV Prime checks your resume against them automatically.</p>
+          <p className="mt-3 text-slate-400">Mumbai JDs in banking, FMCG, and consulting often include these keywords.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">

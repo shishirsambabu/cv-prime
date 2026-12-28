@@ -48,12 +48,12 @@ const bangaloreCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹6L – ₹80L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Data Scientist', salaryRange: '₹8L – ₹60L+', growth: 'Very High', slug: 'data-scientist' },
-  { role: 'Product Manager', salaryRange: '₹15L – ₹70L+', growth: 'High', slug: 'product-manager' },
-  { role: 'DevOps Engineer', salaryRange: '₹7L – ₹45L+', growth: 'Very High', slug: 'devops-engineer' },
-  { role: 'Frontend Developer', salaryRange: '₹5L – ₹50L+', growth: 'High', slug: 'frontend-developer' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹30L+', growth: 'High', slug: 'data-analyst' },
+  { role: 'Software Engineer', salaryRange: '₹6L – ₹80L+', slug: 'software-engineer' },
+  { role: 'Data Scientist', salaryRange: '₹8L – ₹60L+', slug: 'data-scientist' },
+  { role: 'Product Manager', salaryRange: '₹15L – ₹70L+', slug: 'product-manager' },
+  { role: 'DevOps Engineer', salaryRange: '₹7L – ₹45L+', slug: 'devops-engineer' },
+  { role: 'Frontend Developer', salaryRange: '₹5L – ₹50L+', slug: 'frontend-developer' },
+  { role: 'Data Analyst', salaryRange: '₹4L – ₹30L+', slug: 'data-analyst' },
 ];
 
 const jobHubs = [
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: 'Is a one-page resume expected for Bangalore jobs?',
-    a: 'For Bangalore product companies and FAANG-adjacent roles: yes, one page is strongly preferred regardless of experience. For senior tech roles (7+ years) and IT services: two pages is acceptable. Recruiters at high-scale Bangalore startups receive 500–1,000 applications per open position and spend under 10 seconds on the first scan — keep it tight.',
+    a: 'For Bangalore product companies and FAANG-adjacent roles: yes, one page is strongly preferred regardless of experience. For senior tech roles (7+ years) and IT services: two pages is acceptable. Popular openings attract a lot of applicants, so keep the first half page tight.',
   },
   {
     q: 'Should I include my GitHub profile on a Bangalore tech resume?',
@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     q: 'What is the average salary for software engineers in Bangalore?',
-    a: 'Bangalore software engineer salaries in 2026: Fresher / 0–1 year: ₹4L–₹12L. Mid-level / 2–5 years: ₹12L–₹35L. Senior / 5–8 years: ₹25L–₹60L. Staff / principal engineers: ₹50L–₹1.2Cr+. FAANG-equivalent companies (Amazon, Google, Microsoft, Flipkart) pay at the top of the range with significant stock components.',
+    a: 'Bangalore software engineer salaries in 2026 (indicative ranges, not survey data): Fresher / 0–1 year: ₹4L–₹12L. Mid-level / 2–5 years: ₹12L–₹35L. Senior / 5–8 years: ₹25L–₹60L. Staff / principal engineers: ₹50L–₹1.2Cr+. FAANG-equivalent companies (Amazon, Google, Microsoft, Flipkart) pay at the top of the range with significant stock components.',
   },
 ];
 
@@ -169,9 +169,9 @@ export default function ResumeBuilderBangalorePage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '6,000+', label: 'tech companies headquartered in Bangalore' },
-            { stat: '15+', label: 'unicorn startups based in Bangalore' },
-            { stat: '₹12L+', label: 'average software engineer salary' },
+            { stat: bangaloreCompanies.length, label: 'Bangalore employers listed on this page' },
+            { stat: jobHubs.length, label: 'Bangalore job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -201,8 +201,8 @@ export default function ResumeBuilderBangalorePage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Bangalore — 2026</h2>
-          <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Bangalore&apos;s job market in one click.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Bangalore</h2>
+          <p className="mt-3 text-slate-400">Pick a role to start a resume for Bangalore. Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -212,9 +212,6 @@ export default function ResumeBuilderBangalorePage(): JSX.Element {
               >
                 <div className="flex items-start justify-between">
                   <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {r.growth} demand
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
@@ -230,7 +227,7 @@ export default function ResumeBuilderBangalorePage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Bangalore recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Bangalore tech JDs consistently include these keywords. CV Prime checks your resume against them automatically.</p>
+          <p className="mt-3 text-slate-400">Bangalore tech JDs often include these keywords.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">
@@ -266,10 +263,10 @@ export default function ResumeBuilderBangalorePage(): JSX.Element {
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Why Bangalore job seekers use CV Prime</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { icon: TrendingUp, title: 'ATS-optimised for Bangalore tech stacks', body: 'CV Prime knows the tech keywords, frameworks, and tools screened by Bangalore ATS systems — React, Python, AWS, Kubernetes, and 200+ others.' },
+              { icon: TrendingUp, title: 'ATS-optimised for Bangalore tech stacks', body: 'Paste a Bangalore job description and CV Prime shows which of its keywords, such as React, Python, AWS or Kubernetes, your resume is missing.' },
               { icon: Briefcase, title: 'Startup + MNC resume modes', body: 'Switch between startup-style (ownership, speed, impact) and MNC-style (scale, process, team size) framing with one AI prompt.' },
               { icon: Users, title: 'Tailored for every Bangalore JD', body: 'Paste any job description from Naukri, LinkedIn, or a company careers page and AI rewrites your resume to match the exact role in minutes.' },
-              { icon: CheckCircle2, title: 'Benchmark against Bangalore salary data', body: 'CV Prime includes 2026 salary benchmarks for 30 Bangalore roles so you know if your experience matches the comp expectations of your target company.' },
+              { icon: CheckCircle2, title: 'Indicative salary guides', body: 'Role-by-role salary guides give indicative pay ranges by experience level, so you can sanity-check an offer before you negotiate.' },
               { icon: ArrowRight, title: 'Built for Indian formats', body: 'INR pricing (₹999 one-time), India-specific ATS scoring, and templates used by Bangalore professionals — not generic US-style resume formats.' },
               { icon: CheckCircle2, title: 'CGPA and certification handling', body: 'CV Prime understands Indian academic credentials — CGPA, BE/B.Tech, IIT/NIT backgrounds — and knows when to include or omit them based on your experience level.' },
             ].map((f) => (

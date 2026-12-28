@@ -46,12 +46,12 @@ const ahmedabadCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹40L+', growth: 'High', slug: 'software-engineer' },
-  { role: 'Finance Analyst', salaryRange: '₹5L – ₹25L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹22L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹20L+', growth: 'High', slug: 'business-analyst' },
-  { role: 'Product Manager', salaryRange: '₹12L – ₹50L+', growth: 'High', slug: 'product-manager' },
-  { role: 'Operations Manager', salaryRange: '₹6L – ₹22L+', growth: 'High', slug: 'operations-manager' },
+  { role: 'Software Engineer', salaryRange: '₹4L – ₹40L+', slug: 'software-engineer' },
+  { role: 'Finance Analyst', salaryRange: '₹5L – ₹25L+', slug: 'finance-analyst' },
+  { role: 'Data Analyst', salaryRange: '₹4L – ₹22L+', slug: 'data-analyst' },
+  { role: 'Business Analyst', salaryRange: '₹5L – ₹20L+', slug: 'business-analyst' },
+  { role: 'Product Manager', salaryRange: '₹12L – ₹50L+', slug: 'product-manager' },
+  { role: 'Operations Manager', salaryRange: '₹6L – ₹22L+', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'What is the average salary for software engineers in Ahmedabad?',
-    a: 'Ahmedabad software engineer salaries in 2026: Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles tend to pay more than standard IT roles. Salaries in Ahmedabad are typically lower than Bangalore or Mumbai for equivalent roles.',
+    a: 'Ahmedabad software engineer salaries in 2026 (indicative ranges, not survey data): Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles tend to pay more than standard IT roles. Salaries in Ahmedabad are typically lower than Bangalore or Mumbai for equivalent roles.',
   },
 ];
 
@@ -167,9 +167,9 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: 'GIFT City', label: 'India\'s only IFSC — new frontier for finance careers' },
-            { stat: '₹3L–₹40L', label: 'software engineer salary range in Ahmedabad' },
-            { stat: 'Top 5', label: 'pharma manufacturing hub in India' },
+            { stat: ahmedabadCompanies.length, label: 'Ahmedabad employers listed on this page' },
+            { stat: jobHubs.length, label: 'Ahmedabad job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -199,7 +199,8 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Ahmedabad — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Ahmedabad</h2>
+          <p className="mt-3 text-slate-400">Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -240,7 +241,7 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Ahmedabad recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Ahmedabad IT, pharma, and BFSI JDs consistently include these keywords.</p>
+          <p className="mt-3 text-slate-400">Ahmedabad IT, pharma, and BFSI JDs often include these keywords.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">

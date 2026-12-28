@@ -221,7 +221,7 @@ export default function ITResumeBuilderPage(): JSX.Element {
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Indian IT recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">CV Prime checks your resume against 500+ IT-specific keywords from real Indian JDs. Here are the most commonly screened.</p>
+          <p className="mt-3 text-slate-400">Common keywords in Indian IT job descriptions. CV Prime checks your resume against the job description you paste in.</p>
           <div className="mt-8 space-y-5">
             {Object.entries(itAtsKeywords).map(([category, keywords]) => (
               <div key={category}>

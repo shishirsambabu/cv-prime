@@ -46,12 +46,12 @@ const kolkataCompanies = [
 ];
 
 const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹40L+', growth: 'High', slug: 'software-engineer' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹22L+', growth: 'High', slug: 'business-analyst' },
-  { role: 'Finance Analyst', salaryRange: '₹5L – ₹20L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'HR Manager', salaryRange: '₹5L – ₹18L+', growth: 'Medium', slug: 'hr-manager' },
-  { role: 'Operations Manager', salaryRange: '₹6L – ₹25L+', growth: 'High', slug: 'operations-manager' },
+  { role: 'Software Engineer', salaryRange: '₹4L – ₹40L+', slug: 'software-engineer' },
+  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', slug: 'data-analyst' },
+  { role: 'Business Analyst', salaryRange: '₹5L – ₹22L+', slug: 'business-analyst' },
+  { role: 'Finance Analyst', salaryRange: '₹5L – ₹20L+', slug: 'finance-analyst' },
+  { role: 'HR Manager', salaryRange: '₹5L – ₹18L+', slug: 'hr-manager' },
+  { role: 'Operations Manager', salaryRange: '₹6L – ₹25L+', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: 'What are the top IT areas to target in Kolkata?',
-    a: 'Salt Lake City Sector V and New Town/Rajarhat are Kolkata\'s primary IT hubs, with over 2,000 IT/ITES companies between them. Major employers include TCS (largest campus in eastern India), Wipro, Cognizant, Capgemini, and IBM. The West Bengal government has developed Sector V specifically as Kolkata\'s Silicon Valley equivalent.',
+    a: 'Salt Lake City Sector V and New Town/Rajarhat are Kolkata\'s primary IT hubs. Major employers include TCS (largest campus in eastern India), Wipro, Cognizant, Capgemini, and IBM. The West Bengal government has developed Sector V specifically as Kolkata\'s Silicon Valley equivalent.',
   },
   {
     q: 'How do I tailor my resume for Kolkata manufacturing vs IT roles?',
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'What is the average salary for software engineers in Kolkata?',
-    a: 'Kolkata software engineer salaries in 2026: Fresher/0–1 year: ₹3.5L–₹8L. Mid-level/2–5 years: ₹8L–₹22L. Senior/5–8 years: ₹18L–₹40L+. Salaries at MNCs (Accenture, IBM) are higher than domestic IT services companies. Kolkata salaries are typically lower than Bangalore or Mumbai for equivalent roles, but cost of living is also lower.',
+    a: 'Kolkata software engineer salaries in 2026 (indicative ranges, not survey data): Fresher/0–1 year: ₹3.5L–₹8L. Mid-level/2–5 years: ₹8L–₹22L. Senior/5–8 years: ₹18L–₹40L+. Salaries at MNCs (Accenture, IBM) are higher than domestic IT services companies. Kolkata salaries are typically lower than Bangalore or Mumbai for equivalent roles, but cost of living is also lower.',
   },
 ];
 
@@ -167,8 +167,9 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '2,000+', label: 'IT/ITES companies in Salt Lake & New Town' },
-            { stat: '₹4L–₹40L', label: 'software engineer salary range in Kolkata' },
+            { stat: kolkataCompanies.length, label: 'Kolkata employers listed on this page' },
+            { stat: jobHubs.length, label: 'Kolkata job hubs mapped below' },
+            { stat: atsKeywords.length, label: 'resume keywords to check against your target JD' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
@@ -198,8 +199,8 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
       {/* In-demand roles */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Kolkata — 2026</h2>
-          <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Kolkata&apos;s job market in one click.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Popular roles in Kolkata</h2>
+          <p className="mt-3 text-slate-400">Pick a role to start a resume for Kolkata. Salary ranges are indicative annual CTC estimates, not survey data. See the <Link href="/salary" className="text-brand hover:underline">salary guides</Link> for how they are compiled.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {inDemandRoles.map((r) => (
               <Link
@@ -209,9 +210,6 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
               >
                 <div className="flex items-start justify-between">
                   <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'High' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {r.growth} demand
-                  </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
@@ -227,7 +225,7 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">ATS keywords Kolkata recruiters screen for</h2>
-          <p className="mt-3 text-slate-400">Kolkata IT and BFSI JDs consistently include these keywords. CV Prime checks your resume against them automatically.</p>
+          <p className="mt-3 text-slate-400">Kolkata IT and BFSI JDs often include these keywords.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {atsKeywords.map((kw) => (
               <span key={kw} className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-sm font-semibold text-brand">

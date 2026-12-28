@@ -26,6 +26,11 @@ const BANNED: RegExp[] = [
   /4\.8(<\/span>)?\/5|Member rating/i,
   /what (indian )?job seekers say/i,
   /const testimonial/i,
+  // City pages: company counts, average salaries and employer-specific ATS calibration without a source.
+  /stat: '[\d,]+\+', label: '[^']*(companies|firms|startups)/i,
+  /label: 'average [^']*salary/i,
+  /calibrated for the (ATS|resume) formats[^<]* used by these/i,
+  /\d+\+ IT-specific keywords/i,
   /(commands?|adds|pays?|earns?|salary offers by) (an? )?\+?\d+[–-]\d+(%|x|×)/i,
 ];
 
