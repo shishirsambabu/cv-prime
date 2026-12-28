@@ -142,7 +142,7 @@ export default function LinkedInProfileOptimizerPage(): JSX.Element {
           <div className="grid grid-cols-2 gap-6 text-center sm:grid-cols-4">
             {[
               { stat: '130M+', label: 'LinkedIn members in India' },
-              { stat: '80%', label: 'Indian recruiters use LinkedIn to source' },
+              { stat: '220', label: 'characters available in a LinkedIn headline' },
             ].map((item) => (
               <div key={item.label}>
                 <div className="font-display text-3xl font-bold text-blue-600">{item.stat}</div>

@@ -169,7 +169,7 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '50,000+', label: 'job openings in Delhi NCR at any given time' },
+            { stat: '3', label: 'job hubs in one market: Delhi, Gurugram and Noida' },
             { stat: '4', label: 'of India\'s top consulting firms have major Delhi NCR presence' },
             { stat: '₹7L+', label: 'average professional salary in Gurgaon IT sector' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },

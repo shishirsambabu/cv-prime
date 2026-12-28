@@ -70,7 +70,7 @@ export default function AtsGuidePage(): JSX.Element {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-8 text-center">
           {[
             { stat: '7.4 sec', label: 'average recruiter first-pass screen of a CV (TheLadders, 2018)' },
-            { stat: '30', label: 'role-specific ATS guides covering keywords, formatting, and failures' },
+            { stat: String(Object.keys(atsGuideDataMap).length), label: 'role-specific ATS guides covering keywords, formatting, and failures' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label}>

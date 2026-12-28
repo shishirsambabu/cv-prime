@@ -6,7 +6,7 @@ import { roles, roleMap, type RoleData } from '@/lib/roleData';
 export const metadata: Metadata = {
   title: 'In-Demand Skills Report — India 2026 | CV Prime Research',
   description:
-    'CV Prime\'s 2026 analysis of the skills Indian job descriptions ask for most, across 50 roles. The most in-demand resume keywords overall and by role — a free, citable data study for job seekers, recruiters, and the press.',
+    `The resume skills shared by the most job roles in India, ranked across CV Prime's ${roles.length} role guides, plus the core skills and ATS keywords for each role. Free to use and cite.`,
   alternates: { canonical: 'https://cv-prime.in/in-demand-skills-india-2026' },
   keywords: [
     'in demand skills india 2026',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'In-Demand Skills Report — India 2026 | CV Prime Research',
     description:
-      'The skills Indian job descriptions ask for most, across 50 roles — a free, citable 2026 data study.',
+      `The resume skills shared by the most job roles, ranked across CV Prime's ${roles.length} India role guides.`,
     url: 'https://cv-prime.in/in-demand-skills-india-2026',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'In-Demand Skills Report India 2026 — CV Prime' }],
   },
@@ -47,11 +47,11 @@ const CITATION = 'CV Prime Research. In-Demand Skills Report — India 2026. CV 
 const faqs = [
   {
     q: 'What are the most in-demand skills in India in 2026?',
-    a: `Across the 50 roles analysed in this report, the skills that appear in the most job descriptions are ${top3.join(', ')}, alongside other technical and analytical capabilities. The full ranking of the top 24 most in-demand skills — and the specific skills employers screen for in each role — is published in this report.`,
+    a: `Across CV Prime's ${rolesAnalyzed} India role guides, the skills listed for the most roles are ${top3.join(', ')}. This shows which skills transfer across roles; it is not a count of live job postings. The page ranks the top 24 and lists the core skills for individual roles.`,
   },
   {
     q: 'How was this in-demand skills report compiled?',
-    a: `The report is based on CV Prime's structured role dataset, which captures the key skills and ATS keywords that Indian employers most commonly screen for across ${rolesAnalyzed} job roles spanning technology, data, product, design, marketing, finance, operations, and more. We counted how many roles list each skill to rank overall demand, and we publish each marquee role's specific skill set so job seekers can target the right keywords.`,
+    a: `CV Prime's editors maintain a list of key skills for each of ${rolesAnalyzed} job roles across technology, data, product, design, marketing, finance, operations and more. We counted how many of those role lists include each skill. It is an editorial dataset, not a survey of employers or a scrape of job postings, so read it as a guide to transferable skills rather than a measure of hiring demand.`,
   },
   {
     q: 'Can I cite this report?',
@@ -68,7 +68,7 @@ const datasetSchema = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'In-Demand Skills Report — India 2026',
-  description: `Ranking of the most in-demand resume skills across ${rolesAnalyzed} job roles in India, compiled by CV Prime.`,
+  description: `Resume skills ranked by how many of CV Prime's ${rolesAnalyzed} editorially maintained India role guides list them. Not based on job-posting counts.`,
   url: 'https://cv-prime.in/in-demand-skills-india-2026',
   creator: { '@type': 'Organization', name: 'CV Prime', url: 'https://cv-prime.in' },
   license: 'https://creativecommons.org/licenses/by/4.0/',
@@ -79,7 +79,7 @@ const reportSchema = {
   '@context': 'https://schema.org',
   '@type': 'Report',
   headline: 'In-Demand Skills Report — India 2026',
-  description: `The skills Indian job descriptions ask for most, across ${rolesAnalyzed} roles.`,
+  description: `Resume skills ranked by how many of CV Prime's ${rolesAnalyzed} India role guides list them.`,
   url: 'https://cv-prime.in/in-demand-skills-india-2026',
   datePublished: '2026-01-01',
   author: { '@type': 'Organization', name: 'CV Prime' },
@@ -105,13 +105,13 @@ export default function InDemandSkillsReportPage(): JSX.Element {
         <div className="relative mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-sm font-bold text-brand">
             <BarChart3 className="h-4 w-4" />
-            CV Prime Research · Free data study
+            CV Prime Research · Role guide analysis
           </div>
           <h1 className="mt-5 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
             In-Demand Skills Report — India 2026
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            The skills Indian job descriptions ask for most — analysed across {rolesAnalyzed} roles and {uniqueSkills} tracked skills. A free, citable benchmark of the resume keywords that get candidates shortlisted in 2026.
+            The skills shared by the most job roles, ranked across CV Prime&apos;s {rolesAnalyzed} India role guides and {uniqueSkills} listed skills. Use it to see which skills carry over between roles.
           </p>
           <p className="mt-4 text-sm text-slate-400">Free to read, share, and cite · Updated 2026</p>
         </div>
@@ -121,9 +121,9 @@ export default function InDemandSkillsReportPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-12">
         <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { stat: `${rolesAnalyzed}`, label: 'job roles analysed across India' },
-            { stat: `${uniqueSkills}`, label: 'distinct in-demand skills tracked' },
-            { stat: topSkills[0] ? topSkills[0][0] : '—', label: 'the single most in-demand skill' },
+            { stat: `${rolesAnalyzed}`, label: 'India role guides counted' },
+            { stat: `${uniqueSkills}`, label: 'distinct skills listed' },
+            { stat: topSkills[0] ? topSkills[0][0] : '—', label: 'listed for the most roles' },
             { stat: '8', label: 'domains: tech, data, product, design, marketing, finance, ops & more' },
           ].map((item) => (
             <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-center">
@@ -140,10 +140,10 @@ export default function InDemandSkillsReportPage(): JSX.Element {
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Key findings</h2>
           <ul className="mt-6 space-y-3">
             {[
-              `${top3.join(', ')} are the most universally in-demand skills — they appear in the job descriptions of the widest range of roles.`,
-              'Quantification and ATS-readable formatting remain the biggest differentiators: the same skill list converts far better when paired with metric-driven bullets.',
-              'Cross-functional skills (SQL, communication, stakeholder management) increasingly appear in non-traditional roles, not just technical ones.',
-              'Mirroring the exact spelling of a skill from the job description is what determines whether the ATS counts it — "Node.js" and "NodeJS" are not the same to a parser.',
+              `${top3.join(', ')} are the most transferable skills in this dataset: they are listed for the widest range of roles.`,
+              'A skill list is stronger with evidence: back up each important skill with a bullet that shows a result.',
+              'Some skills cross job families, so they are worth keeping on your resume when you change roles.',
+              'Mirroring the exact spelling of a skill from the job description is the safest choice: some ATS searches treat "Node.js" and "NodeJS" as different terms.',
             ].map((f) => (
               <li key={f} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <Layers className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
@@ -157,7 +157,7 @@ export default function InDemandSkillsReportPage(): JSX.Element {
       {/* Top skills ranking */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-4xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">The 24 most in-demand skills in India (2026)</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">The 24 skills listed for the most roles (2026)</h2>
           <p className="mt-3 text-slate-400">Ranked by how many of the {rolesAnalyzed} analysed roles list each skill among their core requirements.</p>
           <div className="mt-8 space-y-2">
             {topSkills.map(([skill, count], i) => {
@@ -180,8 +180,8 @@ export default function InDemandSkillsReportPage(): JSX.Element {
       {/* By role */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">What employers screen for — by role</h2>
-          <p className="mt-3 text-slate-400">The specific skills and ATS keywords each role is screened on. See the full role pages for examples, salary, and ATS guidance.</p>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Core skills by role</h2>
+          <p className="mt-3 text-slate-400">The skills and ATS keywords in each role guide. See the full role pages for examples, salary, and ATS guidance.</p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {marquee.map((r) => (
               <div key={r.slug} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
@@ -213,7 +213,7 @@ export default function InDemandSkillsReportPage(): JSX.Element {
             <h2 className="font-display text-2xl font-bold text-white">Methodology</h2>
           </div>
           <p className="mt-4 leading-7 text-slate-300">
-            This report is compiled from CV Prime&apos;s structured role dataset, which captures the key skills and ATS keywords Indian employers most commonly screen for across {rolesAnalyzed} job roles. For the overall ranking, we counted how many roles list each skill among their core requirements; a higher role-count indicates broader, cross-functional demand. Role-level skill sets are published verbatim from the dataset. The dataset is informed by public job descriptions, common ATS keyword patterns, and India-specific hiring conventions, and is updated over time.
+            CV Prime&apos;s editors maintain a list of key skills for each of {rolesAnalyzed} India job roles. The ranking counts how many of those lists include each skill, so a higher count means the skill is shared by more roles. It is an editorial dataset. It is not a survey of employers or a count of job postings, and it does not measure how many jobs ask for a skill.
           </p>
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
             <div className="flex items-center gap-2 text-slate-300">

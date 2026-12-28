@@ -145,7 +145,7 @@ export default function ATSScoreCheckerPage(): JSX.Element {
           {[
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '0–100', label: 'instant score with keyword, format, and section breakdown' },
-            { stat: '70+', label: 'the threshold most Indian employers set for human review' },
+            { stat: '70+', label: 'the “good” band in CV Prime’s published scoring method' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

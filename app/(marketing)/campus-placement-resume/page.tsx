@@ -34,10 +34,10 @@ export const metadata: Metadata = {
 };
 
 const placementStats = [
-  { stat: '2.5M+', label: 'engineering graduates compete in campus placements in India every year' },
+  { stat: '~15 lakh', label: 'engineering graduates in India each year (TeamLease estimate, via Careers360)' },
   { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
   { stat: '7.4 sec', label: 'average time a recruiter spends on first screening of a placement resume (TheLadders, 2018)' },
-  { stat: '10x', label: 'higher callback rate for ATS-optimised placement resumes vs generic templates' },
+  { stat: '1 page', label: 'the right length for a placement resume' },
 ];
 
 const companyTypes = [

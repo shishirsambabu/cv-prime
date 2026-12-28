@@ -35,9 +35,9 @@ export const metadata: Metadata = {
 
 const mbaStats = [
   { stat: '4,000+', label: 'MBA graduates from IIMs alone enter the job market in India every year' },
-  { stat: '80%', label: 'of MBA recruiters at top companies use ATS to screen resumes before interview calls' },
+  { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
   { stat: '₹12L–₹60L+', label: 'salary range for MBA freshers depending on B-school tier and specialisation' },
-  { stat: '3x', label: 'higher callback rate for MBA resumes that quantify business impact with metrics' },
+  { stat: '7.4 sec', label: 'average initial recruiter screen of a resume (TheLadders, 2018)' },
 ];
 
 const specialisations = [

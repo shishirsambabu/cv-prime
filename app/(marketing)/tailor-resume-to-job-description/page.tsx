@@ -176,7 +176,7 @@ export default function TailorResumePage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '3×', label: 'more callbacks from a tailored vs generic resume' },
+            { stat: '1 JD', label: 'at a time: each version is matched to one specific role' },
             { stat: '< 5 min', label: 'to tailor, score, and export per job description' },
             { stat: '0', label: 'facts invented — AI only reframes what you already have' },
             { stat: '0–100', label: 'fit score for this specific JD, with full breakdown' },

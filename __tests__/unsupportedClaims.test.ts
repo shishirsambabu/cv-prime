@@ -11,6 +11,13 @@ const BANNED: RegExp[] = [
   /\d+% of your resume(\\?'|&apos;)s weight/i,
   /\d+x more (effective|profile views)/i,
   /triple your recruiter/i,
+  /\d+[x×] (more|higher) (callback|interview|connection|views)/i,
+  /stat: '\d+[x×]'|value: '\d+[x×]'/i,
+  /(more|higher) (likely to get a callback|callback rate|offer rates)/i,
+  /\d+% of (indian (job|linkedin)|ATS systems|engineering freshers|rejected resumes)/i,
+  /pass ATS screening at \d+%/i,
+  /demand up \d+%/i,
+  /\d+% higher ATS score/i,
   // Pay premiums, e.g. "30–50% more than", "adds 15–25%", "3–5x Indian salaries".
   /\d+[–-]\d+(%|x|×)\+? (salary )?(more than|premiums?|higher (salar|compensation)|above|lower than|less than|headroom|pay cut|Indian|hikes?)/i,
   // Invented social proof: user counts, ratings and customer quotes without evidence.

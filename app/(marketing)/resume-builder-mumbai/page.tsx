@@ -169,7 +169,7 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '₹1.5Cr Cr+', label: 'handled through Mumbai\'s financial markets daily' },
+            { stat: 'BSE + NSE', label: 'India\'s two main stock exchanges are based in Mumbai' },
             { stat: '5', label: 'of India\'s top 10 banks headquartered in Mumbai' },
             { stat: '₹8L+', label: 'average BFSI professional salary in Mumbai' },
             { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },

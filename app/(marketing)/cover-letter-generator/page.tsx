@@ -209,7 +209,7 @@ export default function CoverLetterGeneratorPage(): JSX.Element {
           <div className="grid gap-6 md:grid-cols-3">
             {[
               { stat: '60s', label: 'Typical time to generate a tailored cover letter', source: 'CV Prime' },
-              { stat: '3×', label: 'higher read rate for specific vs generic cover letters', source: 'LinkedIn research, 2024' },
+              { stat: '1 page', label: 'the length to aim for: short enough to read in full', source: 'CV Prime guidance' },
               { stat: '100%', label: 'tailored to your resume + the specific JD — never a template', source: 'CV Prime guarantee' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
@@ -359,7 +359,7 @@ export default function CoverLetterGeneratorPage(): JSX.Element {
               { label: 'AI Resume Builder', href: '/ai-resume-builder', desc: 'Build a resume to pair with your cover letter' },
               { label: 'Resume Optimizer', href: '/resume-optimizer', desc: 'Optimise your resume for ATS before applying' },
               { label: 'ATS Resume Checker', href: '/ats-checker', desc: 'Score your resume against the JD' },
-              { label: 'Cover Letter Examples', href: '/cover-letter-examples', desc: 'See cover letter examples for 50 roles' },
+              { label: 'Cover Letter Examples', href: '/cover-letter-examples', desc: 'See cover letter examples for 51 roles' },
               { label: 'Resume Generator', href: '/resume-generator', desc: 'Generate a tailored resume from any JD' },
             ].map((tool) => (
               <Link

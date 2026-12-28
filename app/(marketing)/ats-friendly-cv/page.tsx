@@ -139,7 +139,7 @@ export default function ATSFriendlyCVPage(): JSX.Element {
                 What an ATS-friendly CV looks like
               </h2>
               <p className="mt-4 leading-7 text-slate-300">
-                Follow these rules and you&apos;ll pass ATS screening at 95%+ of companies. CV Prime enforces all of them automatically.
+                Follow these rules so an ATS can read your CV correctly. No format can guarantee a shortlist: recruiters still decide on relevance.
               </p>
               <ul className="mt-8 space-y-3">
                 {atsGreenFlags.map((flag) => (

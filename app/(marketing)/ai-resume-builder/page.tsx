@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, Sparkles, BarChart3, Wand2, FileText, Shield, Download } from 'lucide-react';
+import { roleSlugs } from '@/lib/roleData';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 
 export const metadata: Metadata = {
@@ -217,7 +218,7 @@ export default function AIResumeBuilderPage(): JSX.Element {
           {[
             { stat: '< 5 min', label: 'from paste to a tailored, scored, and exported resume' },
             { stat: '0', label: 'facts fabricated — AI only rewrites what you already have' },
-            { stat: '35', label: 'role-specific resume examples with AI generation' },
+            { stat: String(roleSlugs.length), label: 'role-specific resume examples with AI generation' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
