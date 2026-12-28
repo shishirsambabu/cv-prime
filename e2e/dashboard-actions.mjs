@@ -197,6 +197,14 @@ await nameField.click();
 await nameField.pressSequentially('Ravi Kumar', { delay: 15 });
 check('a new CV accepts typing in the name field', (await nameField.inputValue()).endsWith('Ravi Kumar'), await nameField.inputValue());
 
+// Checkout also returns here after a failed or cancelled payment.
+await page.goto(`${BASE}/dashboard?payment=pending`, { waitUntil: 'domcontentloaded' });
+check(
+  'an unconfirmed payment is not announced as received',
+  (await page.getByText('We could not confirm your payment yet').isVisible()) &&
+    !(await page.getByText(/Payment received/).isVisible()),
+);
+
 check('no uncaught errors during the run', pageErrors.length === 0, JSON.stringify(pageErrors).slice(0, 800));
 check('no console errors or React warnings during the run', consoleErrors.length === 0, JSON.stringify(consoleErrors).slice(0, 1200));
 

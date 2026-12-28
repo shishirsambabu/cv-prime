@@ -22,6 +22,7 @@ import { cvDataToPlainText } from '@/lib/cvText';
 import { cvDataSchema } from '@/lib/cv.schema';
 import { templateMap } from '@/components/templates';
 import { type HighlightConfig } from '@/components/templates/template-utils';
+import { SESSION_EXPIRED_MESSAGE } from '@/lib/sessionExpired';
 import { useCVStore } from '@/store/cvStore';
 import type { CVData, TemplateId } from '@/types/cv.types';
 
@@ -139,6 +140,9 @@ function KeywordChips({
   );
 }
 
+/** Side-by-side page size on desktop: an A4 page (794px) shown ~373px wide. */
+const MAX_COMPARISON_SCALE = 0.47;
+
 // Full-page CV renderer with page navigation, used inside the modal.
 function CVPageViewer({
   data,
@@ -155,6 +159,8 @@ function CVPageViewer({
 }): JSX.Element {
   const Template = templateMap[templateId];
   const containerRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(MAX_COMPARISON_SCALE);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
@@ -173,16 +179,30 @@ function CVPageViewer({
     return () => clearTimeout(id);
   }, [data]);
 
-  // Scale to fit the available modal column width (~380px on desktop).
-  const scale = 0.47;
-  const visibleWidth = Math.round(pageWidth * scale);
+  // On a phone narrower than the full-size page, shrink the page to fit instead
+  // of cutting off its left and right edges.
+  useEffect(() => {
+    function fit(): void {
+      const width = frameRef.current?.clientWidth ?? 0;
+      if (width > 0) setScale(Math.min(MAX_COMPARISON_SCALE, width / pageWidth));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+
+  const maxVisibleWidth = Math.round(pageWidth * MAX_COMPARISON_SCALE);
   const visibleHeight = Math.round(pageHeight * scale);
 
   // Clip to show only the current page by shifting the inner div upward.
   const offsetY = -(page - 1) * pageHeight;
 
   return (
-    <div style={{ width: visibleWidth }} className="flex flex-col items-center">
+    <div
+      ref={frameRef}
+      style={{ maxWidth: maxVisibleWidth }}
+      className="flex w-full flex-col items-center"
+    >
       <p
         className={`mb-2 self-start text-[11px] font-bold uppercase tracking-[0.16em] ${
           highlight ? 'text-cyan-600' : 'text-slate-500'
@@ -192,10 +212,10 @@ function CVPageViewer({
       </p>
 
       <div
-        className={`overflow-hidden rounded-xl border bg-white shadow-md ${
+        className={`w-full overflow-hidden rounded-xl border bg-white shadow-md ${
           highlight ? 'border-cyan-400 ring-2 ring-cyan-200' : 'border-slate-200'
         }`}
-        style={{ width: visibleWidth, height: visibleHeight }}
+        style={{ height: visibleHeight }}
       >
         <div
           style={{
@@ -215,6 +235,7 @@ function CVPageViewer({
           type="button"
           onClick={() => setPage((p) => Math.max(1, p - 1))}
           disabled={page <= 1}
+          aria-label={`Previous page of the ${label.toLowerCase()} version`}
           className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 disabled:opacity-30"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -226,6 +247,7 @@ function CVPageViewer({
           type="button"
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
           disabled={page >= totalPages}
+          aria-label={`Next page of the ${label.toLowerCase()} version`}
           className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 disabled:opacity-30"
         >
           <ChevronRight className="h-4 w-4" />
@@ -266,15 +288,27 @@ function BeforeAfterModal({
     return () => document.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
+  // Opens on its own when the AI answers, so move keyboard and screen reader
+  // users into it. The dialog itself, not a button: a key pressed at that
+  // moment must not activate anything.
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    dialogRef.current?.focus();
+  }, []);
+
   const { added, removed } = buildHighlights(beforeData, afterData);
 
   return (
+    // Above the analytics consent banner (z-50), which otherwise covers the
+    // Export, Revert and Close buttons.
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
       onClick={handleBackdrop}
     >
       <div
-        className="relative mt-8 w-full max-w-4xl rounded-[1.5rem] border border-slate-200 bg-white shadow-2xl"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="relative mt-8 w-full max-w-4xl rounded-[1.5rem] border border-slate-200 bg-white shadow-2xl outline-none"
         role="dialog"
         aria-modal="true"
         aria-labelledby="ats-before-after-title"
@@ -310,7 +344,7 @@ function BeforeAfterModal({
         </div>
 
         {/* CV side-by-side */}
-        <div className="flex flex-wrap justify-center gap-8 px-6 py-6">
+        <div className="flex flex-wrap justify-center gap-8 px-4 py-6 sm:px-6">
           <CVPageViewer
             data={beforeData}
             templateId={templateId}
@@ -429,9 +463,11 @@ export function ATSScorePanel(): JSX.Element {
         setErrorMessage(
           typeof payload.message === 'string' && payload.message.trim()
             ? payload.message
-            : response.status >= 502
-              ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
-              : null
+            : response.status === 401
+              ? SESSION_EXPIRED_MESSAGE
+              : response.status >= 502
+                ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+                : null
         );
         setErrorState(parseError(payload));
         return;
@@ -478,9 +514,11 @@ export function ATSScorePanel(): JSX.Element {
         setErrorMessage(
           typeof payload.message === 'string' && payload.message.trim()
             ? payload.message
-            : response.status >= 502
-              ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
-              : null
+            : response.status === 401
+              ? SESSION_EXPIRED_MESSAGE
+              : response.status >= 502
+                ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+                : null
         );
         setErrorState(parseError(payload));
         return;

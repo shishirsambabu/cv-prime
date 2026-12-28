@@ -62,6 +62,19 @@ describe('calculateNoticePeriod', () => {
     expect(months?.calendarDaysServed).toBe(92);
   });
 
+  it.each([
+    ['2026-12-31', 2, '2027-02-28'],
+    ['2027-01-29', 1, '2027-02-28'],
+    ['2028-01-31', 1, '2028-02-29'],
+    ['2027-08-31', 1, '2027-09-30'],
+    // The target month has the date: unchanged.
+    ['2027-01-28', 1, '2027-02-27'],
+    ['2027-01-31', 2, '2027-03-30'],
+  ])('month notice from %s for %i month(s) ends on %s', (resignationDate, amount, lastDay) => {
+    const r = calculateNoticePeriod({ ...base, resignationDate, amount, unit: 'months' });
+    expect(r?.lastWorkingDay).toBe(lastDay);
+  });
+
   it('handles weeks', () => {
     const r = calculateNoticePeriod({ ...base, amount: 2, unit: 'weeks' });
     expect(r?.lastWorkingDay).toBe('2027-01-28');
