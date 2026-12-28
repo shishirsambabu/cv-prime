@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'What is the average salary for software engineers in Ahmedabad?',
-    a: 'Ahmedabad software engineer salaries in 2026: Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles typically pay 20–30% premium over standard IT roles. Salaries in Ahmedabad are typically 20–30% lower than Bangalore or Mumbai for equivalent roles.',
+    a: 'Ahmedabad software engineer salaries in 2026: Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles tend to pay more than standard IT roles. Salaries in Ahmedabad are typically lower than Bangalore or Mumbai for equivalent roles.',
   },
 ];
 
@@ -170,7 +170,7 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
             { stat: 'GIFT City', label: 'India\'s only IFSC — new frontier for finance careers' },
             { stat: '₹3L–₹40L', label: 'software engineer salary range in Ahmedabad' },
             { stat: 'Top 5', label: 'pharma manufacturing hub in India' },
-            { stat: '75%', label: 'of resumes rejected by ATS before human review' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

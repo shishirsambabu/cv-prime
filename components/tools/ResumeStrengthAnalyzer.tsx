@@ -65,7 +65,8 @@ function analyze(text: string): Analysis {
   const verbRatio = bulletLines.length ? verbStarts / bulletLines.length : 0;
 
   // Quantification
-  const quantLines = bulletLines.filter((l) => /(\d|₹|\$|%|\bcr\b|\blakhs?\b|\bmillion\b)/i.test(l)).length;
+  // Without the list marker: "1. Managed the team" is numbered, not quantified.
+  const quantLines = bulletLines.filter((l) => /(\d|₹|\$|%|\bcr\b|\blakhs?\b|\bmillion\b)/i.test(l.replace(/^\d+[.)]\s+/, ''))).length;
   const quantRatio = bulletLines.length ? quantLines / bulletLines.length : 0;
 
   // Filler

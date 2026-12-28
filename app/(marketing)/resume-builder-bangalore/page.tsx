@@ -172,7 +172,7 @@ export default function ResumeBuilderBangalorePage(): JSX.Element {
             { stat: '6,000+', label: 'tech companies headquartered in Bangalore' },
             { stat: '15+', label: 'unicorn startups based in Bangalore' },
             { stat: '₹12L+', label: 'average software engineer salary' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

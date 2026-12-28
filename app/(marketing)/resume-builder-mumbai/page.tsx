@@ -7,7 +7,7 @@ import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks'
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Mumbai — Free CV Maker for Finance, FMCG & Media Jobs',
   description:
-    'Build an ATS-optimised resume for Mumbai jobs. CV Prime\'s AI resume builder is tailored for Mumbai\'s finance, FMCG, banking, and media sectors. Free to start — used by professionals at HDFC, Goldman Sachs, McKinsey, and Tata.',
+    'Build an ATS-optimised resume for Mumbai jobs. CV Prime\'s AI resume builder is tailored for Mumbai\'s finance, FMCG, banking, and media sectors. Free to start — for roles at employers like HDFC, Goldman Sachs, McKinsey, and Tata.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-mumbai' },
   keywords: [
     'resume builder mumbai',
@@ -169,10 +169,10 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '₹1.5Cr Cr+', label: 'handled through Mumbai\'s financial markets daily' },
+            { stat: 'BSE + NSE', label: 'India\'s two main stock exchanges are based in Mumbai' },
             { stat: '5', label: 'of India\'s top 10 banks headquartered in Mumbai' },
             { stat: '₹8L+', label: 'average BFSI professional salary in Mumbai' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

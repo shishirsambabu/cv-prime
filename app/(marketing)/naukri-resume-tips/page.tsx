@@ -227,7 +227,6 @@ export default function NaukriResumeTipsPage(): JSX.Element {
             {[
               { stat: '7 crore+', label: 'CVs on Naukri Resdex', sub: 'your profile competes against these' },
               { stat: '14 days', label: 'Profile refresh window', sub: 'after which Resdex ranking drops' },
-              { stat: '40%', label: 'More recruiter views', sub: 'with a keyword-optimised headline' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl bg-slate-50 p-6 text-center">
                 <p className="font-display text-3xl font-bold text-cyan-600">{item.stat}</p>

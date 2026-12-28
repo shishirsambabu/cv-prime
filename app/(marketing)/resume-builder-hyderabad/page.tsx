@@ -7,7 +7,7 @@ import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks'
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Hyderabad — Free CV Maker for IT, Pharma & FMCG Jobs',
   description:
-    'Build an ATS-optimised resume for Hyderabad jobs. CV Prime\'s AI resume builder is tailored for Hyderabad\'s IT, pharma, and FMCG sectors. Free to start — used by professionals at Microsoft, Amazon, Dr. Reddy\'s, and Infosys.',
+    'Build an ATS-optimised resume for Hyderabad jobs. CV Prime\'s AI resume builder is tailored for Hyderabad\'s IT, pharma, and FMCG sectors. Free to start — for roles at employers like Microsoft, Amazon, Dr. Reddy\'s, and Infosys.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-hyderabad' },
   keywords: [
     'resume builder hyderabad',
@@ -172,7 +172,7 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
             { stat: '1,500+', label: 'IT and tech companies in HITEC City alone' },
             { stat: '#1', label: 'city in India for pharmaceutical manufacturing' },
             { stat: '₹8L+', label: 'average HITEC City software engineer salary' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { HeroShowcase } from '@/components/marketing/HeroShowcase';
 
 const START_PATH = '/signup?next=/dashboard';
 
 const heroSignals = [
   'Unlimited free drafts',
-  '3 clean PDF exports',
+  '3 free PDF exports',
   'ATS score before you send',
 ];
 
@@ -60,14 +60,11 @@ function RejectionSlide(): JSX.Element {
           </Link>
         </div>
         <div className="mt-7 flex flex-wrap items-center gap-3" style={fade(0.36)}>
-          <div className="flex items-center gap-1">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-            ))}
-          </div>
           <p className="text-sm text-slate-300">
-            <span className="font-semibold text-white">4.8/5</span> - trusted by{' '}
-            <span className="font-semibold text-white">1,000+</span> job seekers
+            Free to start, no card needed.{' '}
+            <Link href="/ats-score-methodology" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              See how we score CVs
+            </Link>
           </p>
         </div>
         <div className="mt-5 flex flex-wrap gap-2" style={fade(0.44)}>

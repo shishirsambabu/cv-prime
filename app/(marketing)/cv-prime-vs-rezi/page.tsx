@@ -83,7 +83,7 @@ const features = [
     feature: 'India-specific CV guides',
     cvPrime: 'yes',
     rezi: 'no',
-    note: 'CV Prime has 35 India-specific role guides for IT, BFSI, ops, and campus hiring; Rezi content is US-focused',
+    note: 'CV Prime has 51 India-specific role guides for IT, BFSI, ops, and campus hiring; Rezi content is US-focused',
   },
   {
     feature: 'Number of templates',
@@ -102,7 +102,7 @@ const features = [
 const faqs = [
   {
     q: 'Is CV Prime a good Rezi alternative for Indian job seekers?',
-    a: 'Yes — particularly for India-specific job search. Rezi is a capable AI resume builder but it is optimised for the US market, charges in USD (~$29/month, approximately ₹2,400/month), and does not support Indian payment methods. CV Prime was built for the Indian job market with INR pricing (₹999 one-time), UPI payments, and 35 India-specific role guides for sectors like IT, BFSI, e-commerce, and campus recruitment.',
+    a: 'Yes — particularly for India-specific job search. Rezi is a capable AI resume builder but it is optimised for the US market, charges in USD (~$29/month, approximately ₹2,400/month), and does not support Indian payment methods. CV Prime was built for the Indian job market with INR pricing (₹999 one-time), UPI payments, and 51 India-specific role guides for sectors like IT, BFSI, e-commerce, and campus recruitment.',
   },
   {
     q: 'How does CV Prime ATS scoring compare to Rezi\'s?',
@@ -166,7 +166,7 @@ export default function CvPrimeVsReziPage(): JSX.Element {
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> INR pricing (₹999 one-time)</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> UPI and Indian payment methods</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Cover letter included on all plans</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Job tracker + 35 India role guides</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Job tracker + 51 India role guides</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
@@ -316,7 +316,7 @@ export default function CvPrimeVsReziPage(): JSX.Element {
               },
               {
                 title: 'India-specific guidance',
-                body: 'CV Prime has 35 role guides for Indian job seekers — covering IT, BFSI, e-commerce, campus recruitment, and more, with India ATS tips for Naukri and LinkedIn India. Rezi content is US-focused throughout.',
+                body: 'CV Prime has 51 role guides for Indian job seekers — covering IT, BFSI, e-commerce, campus recruitment, and more, with India ATS tips for Naukri and LinkedIn India. Rezi content is US-focused throughout.',
               },
               {
                 title: 'ATS scoring with section analysis',
@@ -334,7 +334,7 @@ export default function CvPrimeVsReziPage(): JSX.Element {
             ))}
           </div>
           <p className="mt-8 text-sm text-slate-400">
-            According to our <Link href="/statistics" className="text-cyan-300 underline hover:text-cyan-200">resume statistics</Link>, Indian job seekers applying to ATS-filtered roles see a 40–60% improvement in callback rates when CVs are tailored per job description — the core workflow both tools target.
+            Both tools aim to help you tailor each CV to the job description. We have found no reliable published figure for how much tailoring lifts callbacks; see our <Link href="/statistics" className="text-cyan-300 underline hover:text-cyan-200">source-linked resume statistics</Link> for what is documented.
           </p>
         </div>
       </section>
@@ -485,7 +485,7 @@ export default function CvPrimeVsReziPage(): JSX.Element {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
-                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/templates' },
+                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
                 { '@type': 'ListItem', position: 3, name: 'CV Prime vs Rezi', item: 'https://cv-prime.in/cv-prime-vs-rezi' },
               ],
             },

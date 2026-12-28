@@ -197,9 +197,8 @@ export default function ResumeBuilderPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             { stat: '5 min', label: 'average time to tailor a resume with CV Prime AI' },
-            { stat: '40%', label: 'average improvement in ATS score after CV Prime tailoring' },
             { stat: '8', label: 'professional resume templates, all ATS-readable' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">

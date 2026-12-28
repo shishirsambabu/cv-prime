@@ -164,6 +164,11 @@ try {
   // Page 2 keeps its padding: with the padding applied once, the second
   // sheet started with text at the top edge.
   await page.emulateMedia({ media: 'print' });
+  // A visitor who has not answered the consent banner must not get it on paper.
+  check(
+    'site banners are not printed onto the exported CV',
+    !(await page.getByText('Help us improve CV Prime').isVisible()),
+  );
   const decoration = await page.evaluate(() => {
     const article = document.querySelector('.print-page article');
     const style = article ? getComputedStyle(article) : null;

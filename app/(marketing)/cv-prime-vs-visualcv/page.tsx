@@ -26,6 +26,16 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
+    { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
+    { '@type': 'ListItem', position: 3, name: 'CV Prime vs VisualCV', item: 'https://cv-prime.in/cv-prime-vs-visualcv' },
+  ],
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -51,7 +61,7 @@ const faqSchema = {
       name: 'Does VisualCV work in India?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'VisualCV is accessible in India but prices in USD and has no India-specific resume guidance, no INR pricing, and no coverage of Indian ATS systems (Naukri ATS, Taleo as used by TCS/Wipro/MNCs, Workday for IT companies, Greenhouse for tech startups). CV Prime is built for the Indian job market with INR pricing, UPI payments, and 50 India-specific role guides.',
+        text: 'VisualCV is accessible in India but prices in USD and has no India-specific resume guidance, no INR pricing, and no coverage of Indian ATS systems (Naukri ATS, Taleo as used by TCS/Wipro/MNCs, Workday for IT companies, Greenhouse for tech startups). CV Prime is built for the Indian job market with INR pricing, UPI payments, and 51 India-specific role guides.',
       },
     },
     {
@@ -59,7 +69,7 @@ const faqSchema = {
       name: 'Which is better for Indian job seekers — CV Prime or VisualCV?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "CV Prime is better for Indian job seekers. It provides ATS scoring calibrated for Indian employer systems, AI tailoring to specific JDs, INR pricing at ₹999 one-time (no subscription), UPI payment support, and 50 role-specific guides for Indian industries. VisualCV is primarily a portfolio builder with strong visual presentation but no ATS analysis, no Indian payment support, and USD-only pricing.",
+        text: "CV Prime is better for Indian job seekers. It provides ATS scoring calibrated for Indian employer systems, AI tailoring to specific JDs, INR pricing at ₹999 one-time (no subscription), UPI payment support, and 51 role-specific guides for Indian industries. VisualCV is primarily a portfolio builder with strong visual presentation but no ATS analysis, no Indian payment support, and USD-only pricing.",
       },
     },
   ],
@@ -127,10 +137,10 @@ const features = [
     note: 'CV Prime parses uploaded PDFs and DOCX files. VisualCV has limited import options.',
   },
   {
-    feature: 'India-specific CV guides (50 roles)',
+    feature: 'India-specific CV guides (51 roles)',
     cvPrime: 'yes',
     visualcv: 'no',
-    note: 'CV Prime has role-specific guides for 50 Indian job roles. VisualCV has no India-specific content.',
+    note: 'CV Prime has role-specific guides for 51 Indian job roles. VisualCV has no India-specific content.',
   },
   {
     feature: 'Keyword gap analysis',
@@ -151,11 +161,11 @@ const faqs = [
   },
   {
     q: 'Does VisualCV work in India?',
-    a: 'VisualCV is usable in India but prices only in USD, with no UPI support and no India-specific guidance. CV Prime is designed specifically for the Indian job market: INR pricing, UPI payments, 50 role-specific guides, and ATS scoring calibrated for Naukri, Taleo, Workday, and Greenhouse — the systems used by Indian IT companies and MNCs.',
+    a: 'VisualCV is usable in India but prices only in USD, with no UPI support and no India-specific guidance. CV Prime is designed specifically for the Indian job market: INR pricing, UPI payments, 51 role-specific guides, and ATS scoring calibrated for Naukri, Taleo, Workday, and Greenhouse — the systems used by Indian IT companies and MNCs.',
   },
   {
     q: 'When should I use VisualCV over CV Prime?',
-    a: "VisualCV's portfolio and analytics features are better if you apply to roles by sharing a public resume URL, are in a creative or media field where portfolio visibility matters, or want to track who has viewed your resume profile. For any role where your resume is uploaded to an ATS — which is 90%+ of corporate hiring in India — CV Prime's ATS scoring and keyword tailoring provides a meaningful advantage.",
+    a: "VisualCV's portfolio and analytics features are better if you apply to roles by sharing a public resume URL, are in a creative or media field where portfolio visibility matters, or want to track who has viewed your resume profile. For any role where your resume is uploaded to an ATS — as is common in corporate hiring in India — CV Prime's ATS scoring and keyword tailoring provides a meaningful advantage.",
   },
 ];
 
@@ -165,6 +175,10 @@ export default function CvPrimeVsVisualCVPage(): JSX.Element {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* Hero */}
@@ -204,7 +218,7 @@ export default function CvPrimeVsVisualCVPage(): JSX.Element {
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> AI keyword tailoring per job description</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> INR pricing — ₹999 one-time, no subscription</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Free: 3 clean PDFs, no watermark</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> 50 India-specific role guides</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> 51 India-specific role guides</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
@@ -278,13 +292,11 @@ export default function CvPrimeVsVisualCVPage(): JSX.Element {
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">The ATS problem VisualCV doesn&apos;t solve</h2>
           <p className="mt-3 max-w-2xl text-slate-500">
-            90%+ of large Indian companies use ATS software to screen resumes before any human review. A resume without ATS optimisation — regardless of how good it looks — risks automatic rejection.
+            Most large Indian companies use ATS software to screen resumes before any human review. A resume without ATS optimisation — regardless of how good it looks — risks automatic rejection.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of resumes rejected by ATS before a human reads them', source: 'Jobscan, 2024' },
-              { stat: '55%', label: 'of ATS rejections caused by missing keywords — not missing qualifications', source: 'Jobscan, 2023' },
-              { stat: '90%+', label: 'of large Indian companies (TCS, Infosys, Amazon, BFSI) use ATS screening', source: 'LinkedIn India Talent Insights, 2024' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl border border-slate-200 bg-white p-6 text-center">
                 <p className="font-display text-4xl font-bold text-brand">{item.stat}</p>

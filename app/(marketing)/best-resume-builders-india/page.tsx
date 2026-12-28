@@ -50,7 +50,7 @@ const tools = [
       'INR pricing — ₹999 one-time lifetime deal, no subscription',
       'Most generous free plan: 3 clean PDF exports, no watermark, no credit card',
       'UPI, cards, and Indian payment methods supported',
-      '50 role-specific resume examples, salary guides, and interview questions for India',
+      '51 role-specific resume examples, salary guides, and interview questions for India',
       'Built-in job tracker — track applications per resume version',
       'Cover letter generator included on all plans',
       'Calibrated for Indian ATS systems: Zoho Recruit, Darwinbox, Taleo, iSmartRecruit',
@@ -309,14 +309,14 @@ const tools = [
       'Good design flexibility',
     ],
     cons: [
-      '38% of visually designed Canva resumes fail ATS parsing entirely — due to columns, text boxes, and graphics',
+      'Visually designed Canva resumes can fail ATS parsing due to columns, text boxes, and graphics',
       'No ATS scoring or keyword analysis',
       'No AI tailoring',
       'ATS-unsafe by default — multi-column layouts break most resume parsers',
       'Not built for job applications — it is a design tool',
     ],
     verdict:
-      'Canva resumes look great but frequently fail ATS. Research shows 38% of visually designed resumes fail ATS parsing. For any company that uses ATS (90%+ of large Indian companies), a Canva resume is a liability. Use CV Prime for ATS-safe templates with real scoring.',
+      'Canva resumes look great but frequently fail ATS. Columns, text boxes and graphics can scramble parsed text. For any company that uses ATS (most large Indian companies), a Canva resume is a liability. Use CV Prime for ATS-safe templates with real scoring.',
   },
 ];
 
@@ -346,11 +346,11 @@ const faqItems = [
   },
   {
     q: 'Is Canva good for making a resume in India?',
-    a: 'No — not for ATS-heavy markets like India. Research shows 38% of visually designed resumes (including Canva templates with columns, icons, and graphics) fail ATS parsing entirely. 90%+ of large Indian companies use ATS. While Canva creates attractive-looking resumes, they frequently fail to be parsed correctly by automated screening systems. Use an ATS-safe template from CV Prime instead.',
+    a: 'No — not for ATS-heavy markets like India. Visually designed resumes (including Canva templates with columns, icons, and graphics) are often parsed incorrectly. Most large Indian companies use ATS. While Canva creates attractive-looking resumes, they frequently fail to be parsed correctly by automated screening systems. Use an ATS-safe template from CV Prime instead.',
   },
   {
     q: 'What is the best AI resume builder for freshers in India?',
-    a: 'CV Prime is the best AI resume builder for freshers in India. The free plan includes 3 PDF exports and full ATS scoring — no credit card required. CV Prime\'s fresher resume guide and 50 role-specific examples are India-specific, covering campus placement requirements for TCS NQT, Infosys InfyTQ, Wipro Elite NTH, and product company drives.',
+    a: 'CV Prime is the best AI resume builder for freshers in India. The free plan includes 3 PDF exports and full ATS scoring — no credit card required. CV Prime\'s fresher resume guide and 51 role-specific examples are India-specific, covering campus placement requirements for TCS NQT, Infosys InfyTQ, Wipro Elite NTH, and product company drives.',
   },
   {
     q: 'How much do resume builders cost in India?',
@@ -358,11 +358,11 @@ const faqItems = [
   },
   {
     q: 'Do Indian companies use ATS to screen resumes?',
-    a: 'Yes. Over 90% of large companies in India — including TCS, Infosys, Wipro, HCL, Amazon India, Flipkart, Zomato, HDFC Bank, Accenture India, and Deloitte India — use ATS to pre-screen resumes. This means resumes that are not keyword-optimised and ATS-formatted are rejected automatically before a recruiter ever reads them. ATS scoring is not optional for competitive roles in India.',
+    a: 'Yes. Large companies in India — including TCS, Infosys, Wipro, HCL, Amazon India, Flipkart, Zomato, HDFC Bank, Accenture India, and Deloitte India — use ATS to pre-screen resumes. This means resumes that are not keyword-optimised and ATS-formatted are rejected automatically before a recruiter ever reads them. ATS scoring is not optional for competitive roles in India.',
   },
   {
     q: 'Which is better for India: CV Prime or Zety?',
-    a: 'CV Prime for India, without question. Zety has no ATS scoring, charges in USD (₹500–2,000/month), has no Indian payment methods, and provides no India-specific content. CV Prime offers ATS scoring, INR pricing, UPI payments, and 50 India-specific role guides. See the full comparison at cv-prime.in/cv-prime-vs-zety.',
+    a: 'CV Prime for India, without question. Zety has no ATS scoring, charges in USD (₹500–2,000/month), has no Indian payment methods, and provides no India-specific content. CV Prime offers ATS scoring, INR pricing, UPI payments, and 51 India-specific role guides. See the full comparison at cv-prime.in/cv-prime-vs-zety.',
   },
   {
     q: 'Which is better: CV Prime or Resume.io?',
@@ -464,9 +464,7 @@ export default function BestResumeBuilderIndiaPage(): JSX.Element {
           <h2 className="font-display text-xl font-bold text-slate-900">Why choosing the right resume builder matters for India</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {[
-              { stat: '90%+', label: 'of large Indian companies use ATS to screen resumes — including TCS, Infosys, Amazon, Flipkart, and HDFC Bank' },
-              { stat: '75%', label: 'of resumes are rejected by ATS before a human recruiter ever reads them (Jobscan research, 2024)' },
-              { stat: '55%', label: 'of ATS rejections are caused by missing keywords — not lack of qualifications' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
             ].map((item) => (
               <div key={item.label} className="rounded-xl bg-white p-5 shadow-sm">
                 <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
@@ -654,7 +652,7 @@ export default function BestResumeBuilderIndiaPage(): JSX.Element {
               { icon: BarChart3, title: 'Only tool with ATS scoring in INR', desc: 'Real 0–100 ATS match score against any JD. Calibrated for Indian ATS systems used by TCS, Infosys, Amazon India, and HDFC Bank.' },
               { icon: Sparkles, title: 'AI tailors to the specific JD', desc: 'Not generic suggestions — the AI reads your resume and the actual job description together, then rewrites your bullets and adds missing keywords.' },
               { icon: Shield, title: 'Most generous free plan', desc: '3 clean PDFs (no watermark), full ATS scoring, all 8 templates, and AI bullet rewrites — free. No credit card. No trial that converts.' },
-              { icon: CheckCircle2, title: 'Built for Indian employers', desc: '50 India-specific role guides, UPI payments, INR pricing at ₹999 lifetime, and ATS calibration for Indian hiring systems.' },
+              { icon: CheckCircle2, title: 'Built for Indian employers', desc: '51 India-specific role guides, UPI payments, INR pricing at ₹999 lifetime, and ATS calibration for Indian hiring systems.' },
             ].map((item) => {
               const Icon = item.icon;
               return (

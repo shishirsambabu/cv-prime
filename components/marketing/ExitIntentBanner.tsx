@@ -48,11 +48,11 @@ export function ExitIntentBanner(): JSX.Element | null {
       role="dialog"
       aria-modal="true"
       aria-label="Before you go"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-5 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 px-5 py-4 backdrop-blur-sm"
       onClick={() => setVisible(false)}
     >
       <div
-        className="relative w-full max-w-md rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl"
+        className="relative max-h-full w-full max-w-md overflow-y-auto rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

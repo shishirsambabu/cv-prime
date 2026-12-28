@@ -93,7 +93,8 @@ start('mock Supabase', process.execPath, [path.join(here, 'mock-supabase.mjs')],
 });
 await waitFor(`${MOCK_URL}/auth/v1/user`, 'mock Supabase');
 
-start('dev server', 'npm', ['run', 'dev'], {
+// Not `npm run dev`: that script hard-codes port 3002, so E2E_APP_PORT was ignored.
+start('dev server', 'npx', ['next', 'dev', '-p', String(APP_PORT)], {
   cwd: root,
   env: {
     ...process.env,
@@ -130,6 +131,8 @@ const toRun =
         'editor-preview-pages.mjs',
         'editor-touch-reorder.mjs',
         'editor-ai-rewrite.mjs',
+        'modal-viewports.mjs',
+        'fresh-navigation.mjs',
       ];
 let failures = 0;
 

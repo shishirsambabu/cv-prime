@@ -72,8 +72,14 @@ page.on('console', (message) => {
   if (message.type() === 'error') consoleErrors.push(message.text());
 });
 page.on('pageerror', (error) => pageErrors.push(error.message));
-// Reloading with unsaved text raises the "leave site?" prompt; accept it.
-page.on('dialog', (dialog) => dialog.accept());
+// Reloading with unsaved text raises the "leave site?" prompt; accept it unless
+// a check below is testing what happens when the user chooses to stay.
+let stayOnPage = false;
+const dialogs = [];
+page.on('dialog', (dialog) => {
+  dialogs.push(dialog.message());
+  return stayOnPage ? dialog.dismiss() : dialog.accept();
+});
 
 try {
   await page.goto(`${BASE}/cover-letter/${LETTER_ID}`);
@@ -119,6 +125,83 @@ try {
   await page.getByRole('button', { name: 'Copy text' }).click();
   await page.getByRole('button', { name: 'Copied' }).waitFor();
   check('Copy text puts the letter on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())) === edited);
+
+  // Leaving inside the app never unloads the page, so `beforeunload` does not
+  // fire: a sidebar click or browser Back used to drop unsaved edits silently.
+  const settled = (expected) =>
+    draft.evaluate(
+      (field, text) =>
+        new Promise((resolve) => {
+          const started = Date.now();
+          const poll = () =>
+            field.value === text || Date.now() - started > 5000
+              ? resolve(field.value === text)
+              : setTimeout(poll, 50);
+          poll();
+        }),
+      expected,
+    );
+  const type = async (text) => {
+    await draft.click();
+    await page.keyboard.press('Control+End');
+    await page.keyboard.type(text, { delay: 5 });
+  };
+  const storedIs = async (expected) => {
+    for (let i = 0; i < 50; i += 1) {
+      if ((await backend()).row.content === expected) return true;
+      await page.waitForTimeout(100);
+    }
+    return false;
+  };
+
+  dialogs.length = 0;
+  stayOnPage = true;
+  await type(' One.');
+  await page.getByRole('link', { name: 'Job tracker' }).first().click();
+  await page.waitForTimeout(1500);
+  check(
+    'a sidebar link asks before leaving unsaved letter edits, and staying keeps them',
+    dialogs.length === 1 &&
+      page.url().includes(`/cover-letter/${LETTER_ID}`) &&
+      (await draft.inputValue()) === `${edited} One.`,
+    `dialogs=${JSON.stringify(dialogs)} url=${page.url()}`,
+  );
+  stayOnPage = false;
+
+  // Saved, then left and reopened with Back: the router's cached copy of the
+  // page still held the text from before the save.
+  if (!page.url().includes('/cover-letter/')) await page.goto(`${BASE}/cover-letter/${LETTER_ID}`);
+  await draft.fill(`${edited} Two.`);
+  await save.click();
+  await page.getByText('Saved', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Job tracker' }).first().click();
+  await page.waitForURL('**/job-tracker');
+  await page.goBack();
+  await draft.waitFor();
+  check('browser Back shows the saved letter, not the text from before the save', await settled(`${edited} Two.`), await draft.inputValue());
+
+  // Unsaved, then left with the browser's own Back/Forward, which no link
+  // guard can intercept.
+  await draft.fill(`${edited} Three.`);
+  await page.goForward();
+  await page.waitForURL('**/job-tracker');
+  check('edits still unsaved when the browser navigates away are saved', await storedIs(`${edited} Three.`), (await backend()).row.content);
+  await page.goBack();
+  await draft.waitFor();
+  check('and are there when the letter is reopened', await settled(`${edited} Three.`), await draft.inputValue());
+
+  // The same, with the save failing: the text must still be there on return.
+  await backend('?fail=1');
+  await draft.fill(`${edited} Four.`);
+  await page.goForward();
+  await page.waitForURL('**/job-tracker');
+  await page.waitForTimeout(500);
+  await page.goBack();
+  await draft.waitFor();
+  check('edits whose save failed on the way out come back as unsaved', (await settled(`${edited} Four.`)) && (await save.isEnabled()), await draft.inputValue());
+  await backend('?fail=0');
+  if (await save.isEnabled()) await save.click();
+  check('and can then be saved', await storedIs(`${edited} Four.`));
 
   // Phone width: the controls must stay reachable and nothing may overflow.
   await page.setViewportSize({ width: 375, height: 740 });

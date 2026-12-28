@@ -88,7 +88,7 @@ const detailedLinkedinData: Record<string, Omit<LinkedinData, 'slug' | 'displayT
       'Quantify cloud cost savings or workload scale — recruiters filter cloud architect profiles by measurable infrastructure impact',
       'Include your IaC tool explicitly: "Terraform" or "CloudFormation" — these are screened keywords in LinkedIn Recruiter',
       'Mention your cloud depth: not just "AWS" but specific high-value services (EKS, VPC, Lambda, IAM) that signal expertise',
-      'State "Open to opportunities" if you are actively looking — cloud architects receive 3–5x more recruiter inbound than generalist engineers',
+      'State "Open to opportunities" if you are actively looking — cloud architects tend to receive more recruiter inbound than generalist engineers',
     ],
     keywords: ['Cloud Architect', 'Solutions Architect', 'AWS', 'GCP', 'Azure', 'Terraform', 'Kubernetes', 'Cloud Migration', 'FinOps', 'Infrastructure as Code'],
   },

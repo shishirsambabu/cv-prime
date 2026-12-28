@@ -7,7 +7,7 @@ import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks'
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Delhi NCR — Free CV Maker for IT, Consulting & FMCG Jobs',
   description:
-    'Build an ATS-optimised resume for Delhi NCR jobs. CV Prime\'s AI resume builder is tailored for Delhi\'s IT, consulting, FMCG, and government sectors. Free to start — used by professionals at HCL, EY, HUL, and Airtel.',
+    'Build an ATS-optimised resume for Delhi NCR jobs. CV Prime\'s AI resume builder is tailored for Delhi\'s IT, consulting, FMCG, and government sectors. Free to start — for roles at employers like HCL, EY, HUL, and Airtel.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-delhi' },
   keywords: [
     'resume builder delhi',
@@ -90,7 +90,7 @@ const faqs = [
   },
   {
     q: 'How competitive is the Delhi NCR job market compared to Bangalore?',
-    a: 'Delhi NCR and Bangalore serve different industries. Bangalore dominates in pure-play technology and startups; Delhi NCR leads in FMCG, consulting, government-adjacent industries, and IT services. Salaries in Delhi NCR are typically 10–20% lower than Bangalore for equivalent tech roles, but FMCG and consulting salaries are comparable. The candidate pool in Delhi NCR is large — a precisely targeted, ATS-optimised resume is critical to stand out.',
+    a: 'Delhi NCR and Bangalore serve different industries. Bangalore dominates in pure-play technology and startups; Delhi NCR leads in FMCG, consulting, government-adjacent industries, and IT services. Salaries in Delhi NCR are often lower than Bangalore for equivalent tech roles, but FMCG and consulting salaries are comparable. The candidate pool in Delhi NCR is large — a precisely targeted, ATS-optimised resume is critical to stand out.',
   },
   {
     q: 'Can CV Prime help with fresher resumes for Delhi NCR campus placements?',
@@ -169,10 +169,10 @@ export default function ResumeBuilderDelhiPage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '50,000+', label: 'job openings in Delhi NCR at any given time' },
+            { stat: '3', label: 'job hubs in one market: Delhi, Gurugram and Noida' },
             { stat: '4', label: 'of India\'s top consulting firms have major Delhi NCR presence' },
             { stat: '₹7L+', label: 'average professional salary in Gurgaon IT sector' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

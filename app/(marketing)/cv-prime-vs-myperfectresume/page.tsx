@@ -34,7 +34,7 @@ const features = [
   { feature: 'Free tier (clean PDF export)', cvPrime: 'yes', competitor: 'no', note: 'CV Prime free plan includes 3 watermark-free PDF exports; MyPerfectResume requires payment to download' },
   { feature: 'INR pricing (India)', cvPrime: 'yes', competitor: 'no', note: 'CV Prime is ₹999 one-time; MyPerfectResume charges in USD (typically $2.95 trial then $34.95/month)' },
   { feature: 'UPI and Indian payment methods', cvPrime: 'yes', competitor: 'no', note: 'CV Prime accepts UPI, net banking, and Indian debit/credit cards securely' },
-  { feature: 'India-specific CV guides', cvPrime: 'yes', competitor: 'no', note: 'CV Prime has 35 India-specific role guides; MyPerfectResume content is US-focused' },
+  { feature: 'India-specific CV guides', cvPrime: 'yes', competitor: 'no', note: 'CV Prime has 51 India-specific role guides; MyPerfectResume content is US-focused' },
   { feature: 'Job application tracker', cvPrime: 'yes', competitor: 'no', note: 'CV Prime includes a built-in job application tracker; MyPerfectResume has no such feature' },
   { feature: 'CV upload & parse (PDF/DOCX)', cvPrime: 'yes', competitor: 'yes', note: 'Both support importing an existing resume for editing' },
   { feature: 'PDF export without watermark', cvPrime: 'free (3)', competitor: 'paid only', note: 'CV Prime gives 3 free clean exports; MyPerfectResume requires an active paid subscription' },
@@ -359,7 +359,7 @@ export default function CvPrimeVsMyPerfectResumePage(): JSX.Element {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
-                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/templates' },
+                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
                 { '@type': 'ListItem', position: 3, name: 'CV Prime vs MyPerfectResume', item: 'https://cv-prime.in/cv-prime-vs-myperfectresume' },
               ],
             },

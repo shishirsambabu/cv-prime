@@ -217,6 +217,8 @@ export default function MNCResumeFormatPage(): JSX.Element {
             {[
               { href: '/resume-format-for-indian-companies', label: 'Resume format for Indian companies' },
               { href: '/ats-resume-format-2026', label: 'ATS resume format 2026' },
+              { href: '/photo-on-resume-india', label: 'Photo on resume (India)' },
+              { href: '/declaration-in-resume', label: 'Declaration in resume' },
               { href: '/one-page-resume', label: 'One-page resume' },
               { href: '/mba-resume', label: 'MBA resume' },
               { href: '/software-engineer-resume', label: 'Software engineer resume' },

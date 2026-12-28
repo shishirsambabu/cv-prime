@@ -232,6 +232,8 @@ export default function ResumeFormatIndianCompaniesPage(): JSX.Element {
               { href: '/mnc-resume-format-india', label: 'MNC resume format India' },
               { href: '/ats-resume-format-2026', label: 'ATS resume format 2026' },
               { href: '/biodata-format', label: 'Biodata format' },
+              { href: '/photo-on-resume-india', label: 'Photo on resume (India)' },
+              { href: '/declaration-in-resume', label: 'Declaration in resume' },
               { href: '/resume-builder-india', label: 'Resume builder India' },
               { href: '/fresher-resume', label: 'Fresher resume' },
               { href: '/professional-cv-template-india', label: 'Professional CV template' },

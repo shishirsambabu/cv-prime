@@ -14,7 +14,7 @@ interface StickyCTAProps {
 export function StickyCTA({
   href = '/signup?next=/ai-cv',
   label = 'Build my CV free',
-  message = 'Join 1,000+ job seekers who landed more interviews with CV Prime',
+  message = 'Build an ATS-ready CV with 3 free PDF downloads',
 }: StickyCTAProps): JSX.Element | null {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);

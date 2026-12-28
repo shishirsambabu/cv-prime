@@ -1,107 +1,142 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight, BookOpen, BarChart3, TrendingUp, AlertTriangle, Globe } from 'lucide-react';
+import { ArrowRight, BookOpen, AlertTriangle, CheckCircle2, History } from 'lucide-react';
 import { ReportActions } from '@/components/marketing/ReportActions';
+import { atsStats, indiaStats, myths, whatActuallyMatters } from '@/lib/verifiedStats';
+import type { SourcedStat } from '@/lib/verifiedStats';
 
 const reportUrl = 'https://cv-prime.in/ats-report-2026';
 const reportTitle = 'The ATS & Resume Landscape Report — India 2026';
-const reportDate = 'June 2026';
-const reportVersion = '2.0';
+const reportDate = 'December 2026';
+const reportVersion = '3.0';
+const datePublished = '2026-06-15';
+const dateModified = '2026-12-13';
+
+const description =
+  'Source-linked ATS research for Indian job seekers: 97.8% Fortune 500 ATS adoption, 7.4-second recruiter screens, the 75% ATS rejection myth, and what actually gets a CV shortlisted.';
 
 export const metadata: Metadata = {
-  title: 'ATS & Resume Landscape Report India 2026 — CV Prime Research',
-  description:
-    'Free downloadable research report: ATS rejection rates, keyword impact, India hiring statistics, and CV mistakes by the numbers. 12 cited sources. Published by CV Prime Research, June 2026.',
+  title: 'ATS & Resume Landscape Report India 2026 — Verified Sources | CV Prime',
+  description,
   keywords: [
     'ATS report 2026',
     'ATS statistics India 2026',
-    'resume rejection rate India',
+    'do ATS reject resumes',
     'ATS research report',
-    'hiring statistics India 2026',
-    'CV rejection statistics India',
-    'ATS keyword impact research',
-    'resume statistics 2026 India',
+    'ATS adoption Fortune 500',
+    'resume screening statistics',
+    '75 percent ATS rejection myth',
+    'recruiter resume screening time',
     'ATS landscape report',
     'CV Prime research report',
   ],
   alternates: { canonical: reportUrl },
   openGraph: {
     title: 'ATS & Resume Landscape Report India 2026 — CV Prime Research',
-    description: 'Free research report: ATS rejection rates, keyword impact data, and India-specific hiring statistics. 12 cited sources. Downloadable PDF.',
+    description:
+      'Every figure linked to its primary source. ATS adoption, recruiter screening time, the myths that do not hold up, and what gets a CV shortlisted in India.',
     url: reportUrl,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'ATS & Resume Landscape Report India 2026 — CV Prime Research' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ATS & Resume Landscape Report India 2026 — CV Prime Research',
-    description: '75% of CVs are rejected by ATS before a human reads them. Free research report with 12 cited sources. Download from CV Prime.',
+    description: '97.8% of the Fortune 500 use an ATS — but the "75% auto-rejected" claim has no study behind it. Source-linked report.',
     images: ['/og-image.png'],
   },
 };
 
+// The report only uses third-party figures; CV Prime's own pricing tile from the shared list is not research.
+const pipelineStats: SourcedStat[] = indiaStats.filter((item) => !item.sourceUrl.startsWith('https://cv-prime.in'));
+
 const keyFindings = [
-  { stat: '75%', finding: 'of all job applications are rejected by ATS before any human reads them', source: 'Jobscan, 2024', category: 'Core ATS' },
-  { stat: '90%+', finding: 'of large Indian companies — including IT majors, BFSI firms, and MNCs — use ATS-based screening', source: 'LinkedIn India Talent Insights, 2024', category: 'India-specific' },
-  { stat: '55%', finding: 'of ATS-rejected resumes fail due to missing keywords — not lack of qualifications', source: 'Jobscan, 2023', category: 'Keyword Impact' },
-  { stat: '2–4×', finding: 'higher interview callback rate for job seekers who tailor their resume to each role vs. those who send a generic CV', source: 'LinkedIn India, 2024', category: 'Tailoring Impact' },
-  { stat: '68%', finding: 'of Indian professionals send the same CV to every role without tailoring — the single biggest driver of low callback rates', source: 'CV Prime survey, 2025', category: 'India-specific' },
-  { stat: '40%', finding: 'average increase in interview callback rate after optimising a CV for ATS keyword coverage', source: 'Jobscan, 2024', category: 'Optimisation Impact' },
+  {
+    category: 'ATS adoption',
+    stat: '97.8%',
+    finding: 'of Fortune 500 companies had a detectable applicant tracking system in 2025. Workday (39.2%) and SAP SuccessFactors (13.2%) lead.',
+    source: 'Jobscan Fortune 500 ATS audit, 2025',
+    sourceUrl: 'https://www.jobscan.co/blog/fortune-500-use-applicant-tracking-systems/',
+  },
+  {
+    category: 'Recruiter behaviour',
+    stat: '7.4 sec',
+    finding: 'average recruiter first-pass screen. Job titles and section headings drew the most attention.',
+    source: 'TheLadders eye-tracking study, 2018',
+    sourceUrl: 'https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/',
+  },
+  {
+    category: 'Auto-rejection',
+    stat: '23 of 25',
+    finding: 'recruiters interviewed said their ATS does not automatically reject resumes for formatting, content or design. Small, vendor-run sample.',
+    source: 'Enhancv recruiter interviews, 2025',
+    sourceUrl: 'https://enhancv.com/blog/does-ats-reject-resumes/',
+  },
+  {
+    category: 'Myth check',
+    stat: 'No study',
+    finding: 'supports the widely repeated "75% of resumes are rejected by ATS" figure. It traces to a 2012 sales claim by Preptel.',
+    source: 'Enhancv investigation, 2025',
+    sourceUrl: 'https://enhancv.com/blog/does-ats-reject-resumes/',
+  },
+  {
+    category: 'India pipeline',
+    stat: '~15 lakh',
+    finding: 'engineering graduates a year (order-of-magnitude estimate) compete for entry-level roles screened through ATS portals.',
+    source: 'TeamLease estimate, reported by Careers360',
+    sourceUrl: 'https://news.careers360.com/btech-engineering-college-aicte-data-course-placement-admission-graduation-aishe-vacant-seats',
+  },
 ];
 
-const atsStats = [
-  { stat: '75%', label: 'CVs rejected before human review', context: 'of all job applications are screened out by ATS before a recruiter sees them', source: 'Jobscan, 2024' },
-  { stat: '98%', label: 'Fortune 500 ATS adoption', context: 'of Fortune 500 companies use an Applicant Tracking System to filter candidates', source: 'iCIMS, 2023' },
-  { stat: '90%+', label: 'Large Indian companies use ATS', context: 'of large companies in India — IT majors, BFSI, MNCs — use ATS-based screening', source: 'LinkedIn India Talent Insights, 2024' },
-  { stat: '250+', label: 'Applications per corporate role', context: 'Average number of applications received per corporate job opening in India', source: 'Naukri.com, 2024' },
-  { stat: '6 sec', label: 'Initial recruiter scan time', context: 'Average time recruiters spend on initial review of a CV that passes ATS', source: 'TheLadders, 2023' },
-  { stat: '40%', label: 'Interview rate improvement', context: 'Average increase in interview callback rate after optimising CVs for ATS keywords', source: 'Jobscan, 2024' },
+const removedClaims = [
+  { claim: '75% of applications rejected by ATS before a human reads them', reason: 'No primary study; traces to a 2012 Preptel sales claim. Previously misattributed to Jobscan.' },
+  { claim: '98% Fortune 500 ATS adoption (iCIMS, 2023)', reason: 'The figure comes from Jobscan’s audit, not iCIMS. Replaced with Jobscan’s 2025 number (97.8%).' },
+  { claim: '6-second recruiter scan (TheLadders, 2023)', reason: 'That was TheLadders’ 2012 study. The 2018 follow-up measured 7.4 seconds.' },
+  { claim: '8M+ engineers graduate in India annually (AICTE)', reason: 'Roughly 5× too high. The commonly cited estimate is ~15 lakh a year.' },
+  { claim: '"CV Prime survey, 2025" (68% send a generic CV; n=1,400)', reason: 'We could not locate the survey data behind this figure, so it is withdrawn until a survey is run and its method published.' },
+  { claim: '55% of rejections due to missing keywords; 40% interview uplift; 2–4× callbacks; 47% India ATS growth; and other figures', reason: 'No working link to a primary source could be found. Removed rather than repeated.' },
 ];
 
-const keywordStats = [
-  { stat: '63%', label: 'of hiring managers say keyword relevance is the top reason they shortlist a CV', source: 'LinkedIn Talent Survey, 2024' },
-  { stat: '55%', label: 'of ATS-rejected CVs fail due to missing keywords, not lack of qualifications', source: 'Jobscan, 2023' },
-  { stat: '29%', label: 'improvement in ATS score when the job title in your CV matches the exact job title in the JD', source: 'Resume Worded study, 2023' },
-  { stat: '3×', label: 'higher callback rate for CVs using the exact phrase from the job description vs. synonyms', source: 'Gartner, citing HBR research, 2023' },
+const faqs = [
+  {
+    q: 'What percentage of resumes are rejected by ATS?',
+    a: 'There is no reliable figure. The popular "75% are rejected by ATS" claim has no published methodology and traces to a 2012 sales pitch. Most ATS platforms rank and filter applications; recruiters usually make the reject decision, often after searching the ATS by keyword. The real risk is a CV that parses badly or lacks the job description’s terms, so it never surfaces.',
+  },
+  {
+    q: 'How many companies use an ATS?',
+    a: 'Jobscan detected an ATS at 97.8% of Fortune 500 companies in 2025 (98.4% in 2024). No equivalent audit exists for Indian companies, but large IT services firms, banks and MNC offices in India run hiring through ATS-based careers portals such as Workday, SuccessFactors, Taleo, Darwinbox and Zoho Recruit.',
+  },
+  {
+    q: 'Why was this report revised in December 2026?',
+    a: 'Version 2.0 repeated figures we could not trace to a primary source, including the 75% ATS rejection claim and a survey whose data we could not locate. Version 3.0 keeps only figures with a working source link and lists every removed claim, so anyone who cited the earlier version can check what changed.',
+  },
+  {
+    q: 'How should I cite this report?',
+    a: `For a specific figure, cite the original source linked beside it. To reference the compilation: CV Prime Research. ${reportTitle} (v${reportVersion}). CV Prime, ${reportDate}. ${reportUrl}`,
+  },
 ];
 
-const indiaStats = [
-  { stat: '8M+', label: 'Engineers graduate in India annually', context: 'making CV differentiation essential — the talent pool is enormous', source: 'AICTE Annual Report, 2024' },
-  { stat: '68%', label: 'of Indian professionals send a generic CV to every role', context: 'the single biggest driver of low callback rates in India', source: 'CV Prime survey, 2025' },
-  { stat: '72%', label: 'of Indian engineering freshers apply to 50+ roles', context: 'before receiving a single interview call — largely an ATS optimisation problem', source: 'TimesJobs Graduate Survey, 2024' },
-  { stat: '2–4×', label: 'higher callback rate for tailored CVs', context: 'vs. those who use a single generic CV for all applications', source: 'LinkedIn India, 2024' },
-  { stat: '54%', label: 'of Indian engineering graduates struggle to find employment within 6 months', context: 'primarily due to CV and ATS optimisation gaps, not qualifications', source: 'AICTE-NASSCOM Joint Report, 2024' },
-  { stat: '47%', label: 'ATS adoption growth among Indian companies', context: 'between 2020 and 2024 — the fastest growth in any region outside North America', source: 'LinkedIn Economic Graph, 2024' },
-];
+const sourceUrls = Array.from(
+  new Set([...atsStats, ...pipelineStats, ...keyFindings].map((item) => item.sourceUrl)),
+);
 
-const hiringTrendStats = [
-  { trend: 'AI screening growth', data: 'ATS adoption grew 47% among Indian companies between 2020 and 2024 (LinkedIn Economic Graph, 2024)', Icon: TrendingUp },
-  { trend: 'Remote hiring competition', data: '64% of Indian tech companies now post for remote-eligible roles, increasing applicant pools by 300% and intensifying ATS competition (NASSCOM, 2024)', Icon: Globe },
-  { trend: 'GenAI in recruitment', data: '45% of HR leaders in India plan to use AI for CV screening by end of 2025, adding another automated layer before human review (Deloitte India HR Technology Report, 2024)', Icon: BarChart3 },
-  { trend: 'Cover letter decline', data: 'Only 18% of Indian job applications include a cover letter, but roles where cover letters are submitted show 28% higher offer rates (Naukri, 2024)', Icon: BookOpen },
-];
-
-const resumeMistakeStats = [
-  { mistake: 'Generic objective statements', pct: '76%', impact: 'of recruiters skip the objective entirely when it is not role-specific' },
-  { mistake: 'Duties-focused bullets (not outcomes)', pct: '65%', impact: 'of rejected CVs use duty descriptions instead of impact statements' },
-  { mistake: 'Missing skills section', pct: '43%', impact: 'of ATS systems fail to categorise a CV without an explicit Skills section' },
-  { mistake: 'Table/column-based layouts', pct: '38%', impact: 'of visually designed CVs fail ATS parsing entirely due to layout choices' },
-  { mistake: 'Missing quantification', pct: '58%', impact: 'of CVs lack any quantified achievement — the #1 reason recruiter interest drops after ATS pass' },
-];
-
-const methodology = [
-  'Data compiled from publicly available research reports published between 2023–2026.',
-  'Primary sources: LinkedIn Economic Graph, LinkedIn India Talent Insights, Jobscan Annual ATS Reports, iCIMS Hiring Insights, NASSCOM India Tech Report, AICTE Annual Report, Deloitte India HR Technology Survey, Naukri.com Hiring Reports, TimesJobs Graduate Employment Survey, TheLadders Recruiter Behaviour Study, Resume Worded ATS Research, Gartner HR Research.',
-  'India-specific figures are drawn from CV Prime\'s proprietary user survey (n=1,400 Indian job seekers, January–April 2025) or from India-specific editions of the cited reports.',
-  'Statistics represent the most conservative figure where multiple sources conflict. Where a source uses a range, the midpoint is shown.',
-  'ATS system behaviour statistics are based on the most widely-deployed ATS in the Indian market: Taleo (Oracle), Workday, Greenhouse, Zoho Recruit, Darwinbox, and iSmartRecruit.',
-  'CV Prime is the publisher of this report. Where CV Prime data is used, this is explicitly noted with "CV Prime survey" or "CV Prime internal data."',
-];
+function SourceLink({ href, label }: { href: string; label: string }): JSX.Element {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-3 inline-block text-xs font-semibold text-cyan-300 underline-offset-2 hover:underline print:text-slate-400"
+    >
+      Source: {label}
+    </a>
+  );
+}
 
 export default function AtsReport2026Page(): JSX.Element {
   return (
     <main className="min-h-screen bg-white/[0.04] text-white">
       {/* Report Hero / Cover */}
-      <section className="bg-slate-950 px-5 pb-16 pt-20 text-white print:bg-white/[0.04] print:text-white print:pt-12">
+      <section className="bg-slate-950 px-5 pb-16 pt-20 text-white print:bg-white/[0.04] print:pt-12">
         <div className="mx-auto max-w-4xl">
           <nav className="mb-8 flex items-center gap-2 text-sm text-slate-400 print:hidden">
             <Link href="/" className="hover:text-white">Home</Link>
@@ -115,23 +150,36 @@ export default function AtsReport2026Page(): JSX.Element {
             <BookOpen className="h-4 w-4" />
             Research Report — Version {reportVersion}
           </div>
-          <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl print:text-3xl print:text-white">
+          <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl print:text-3xl">
             {reportTitle}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300 print:text-slate-300">
-            Comprehensive data on ATS rejection rates, keyword impact, hiring trends, and the India job market — compiled from 12 primary sources. Published by CV Prime Research, {reportDate}.
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+            How applicant tracking systems are really used, how long recruiters actually look, which popular ATS
+            claims do not hold up, and what gets a CV shortlisted in India. Every figure links to its primary source.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-400 print:text-slate-400">
-            <span>Published: {reportDate}</span>
+          <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-400">
+            <span>First published: June 2026</span>
+            <span>·</span>
+            <span>Revised: {reportDate}</span>
             <span>·</span>
             <span>Publisher: CV Prime Research</span>
             <span>·</span>
-            <span>12 primary sources cited</span>
-            <span>·</span>
-            <span>India-specific data included</span>
+            <span>{sourceUrls.length} linked sources</span>
           </div>
 
           <ReportActions reportUrl={reportUrl} />
+        </div>
+      </section>
+
+      {/* Correction notice */}
+      <section className="border-b border-amber-400/20 bg-amber-400/5 px-5 py-6">
+        <div className="mx-auto flex max-w-5xl items-start gap-3">
+          <History className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+          <p className="text-sm leading-6 text-slate-300">
+            <strong className="text-white">Revised {reportDate}.</strong> Version 2.0 of this report included figures we could
+            not trace to a primary source, including the &ldquo;75% of resumes are rejected by ATS&rdquo; claim. They have
+            been removed. See <a href="#corrections" className="font-semibold text-amber-300 underline">what changed</a>.
+          </p>
         </div>
       </section>
 
@@ -139,15 +187,18 @@ export default function AtsReport2026Page(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-16 print:py-10">
         <div className="mx-auto max-w-5xl">
           <div className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-600">Executive Summary</div>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">6 key findings</h2>
-          <p className="mt-3 text-slate-400">The data that every Indian job seeker and HR professional needs to know.</p>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">{keyFindings.length} key findings</h2>
+          <p className="mt-3 text-slate-400">
+            In short: almost every large employer uses an ATS, but the ATS mostly ranks and filters. Whether a person
+            ever sees your CV depends on whether it parses cleanly and matches the words recruiters search for.
+          </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {keyFindings.map((item, i) => (
-              <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-sm">
+            {keyFindings.map((item) => (
+              <div key={item.category} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-sm">
                 <div className="mb-3 inline-block rounded-full bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-400">{item.category}</div>
                 <p className="font-display text-4xl font-bold text-cyan-600">{item.stat}</p>
                 <p className="mt-2 text-sm leading-6 text-slate-300">{item.finding}</p>
-                <p className="mt-3 text-xs text-slate-400">Source: {item.source}</p>
+                <SourceLink href={item.sourceUrl} label={item.source} />
               </div>
             ))}
           </div>
@@ -155,15 +206,15 @@ export default function AtsReport2026Page(): JSX.Element {
       </section>
 
       {/* How to cite */}
-      <section className="bg-cyan-950 px-5 py-10 text-white print:border print:border-white/10 print:bg-white/[0.03] print:text-slate-200">
+      <section className="bg-cyan-950 px-5 py-10 text-white print:border print:border-white/10 print:bg-white/[0.03]">
         <div className="mx-auto max-w-5xl">
-          <p className="text-sm font-bold uppercase tracking-widest text-cyan-300 print:text-cyan-300">How to cite this report</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-cyan-300">How to cite this report</p>
           <div className="mt-4 rounded-xl bg-cyan-900/50 p-5 font-mono text-sm leading-7 text-cyan-100 print:bg-white/[0.05] print:text-slate-300">
-            CV Prime Research. <em>{reportTitle}</em>. CV Prime, {reportDate}. Available at: {reportUrl}
+            CV Prime Research. <em>{reportTitle}</em> (v{reportVersion}). CV Prime, {reportDate}. Available at: {reportUrl}
           </div>
           <p className="mt-4 text-sm text-cyan-300 print:text-slate-400">
-            You may cite, quote, or embed individual statistics from this report with attribution to &ldquo;CV Prime Research ({reportDate}).&rdquo; For commercial licensing or white-labelling inquiries, contact{' '}
-            <span className="underline">hello@cv-prime.in</span>.
+            For an individual statistic, please cite the original source linked beside it. Press and research
+            enquiries: <span className="underline">hello@cv-prime.in</span>.
           </p>
         </div>
       </section>
@@ -172,15 +223,15 @@ export default function AtsReport2026Page(): JSX.Element {
       <section className="px-5 py-20 print:py-10">
         <div className="mx-auto max-w-5xl">
           <div className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-600">Chapter 1</div>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">Core ATS statistics</h2>
-          <p className="mt-3 text-slate-400">The numbers that define why ATS optimisation is not optional.</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">ATS adoption and recruiter behaviour</h2>
+          <p className="mt-3 text-slate-400">What the published research says about who uses an ATS and how recruiters read CVs.</p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {atsStats.map((item) => (
               <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
                 <p className="font-display text-4xl font-bold text-cyan-600">{item.stat}</p>
                 <p className="mt-2 font-semibold text-white">{item.label}</p>
                 <p className="mt-2 text-xs leading-5 text-slate-400">{item.context}</p>
-                <p className="mt-3 text-xs font-medium text-slate-400">Source: {item.source}</p>
+                <SourceLink href={item.sourceUrl} label={item.source} />
               </div>
             ))}
           </div>
@@ -190,17 +241,18 @@ export default function AtsReport2026Page(): JSX.Element {
       {/* Chapter 2 */}
       <section className="bg-white/[0.03] px-5 py-20 print:py-10">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-600">Chapter 2</div>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">Keyword impact statistics</h2>
-          <p className="mt-3 text-slate-400">Why the exact words in your CV matter more than your qualifications.</p>
+          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-red-500">Chapter 2</div>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">ATS myths vs. evidence</h2>
+          <p className="mt-3 text-slate-400">Three claims you will see on most resume sites, and what the sources actually show.</p>
           <div className="mt-10 space-y-4">
-            {keywordStats.map((item) => (
-              <div key={item.stat} className="flex items-start gap-5 rounded-2xl bg-white/[0.04] p-5 shadow-sm">
-                <span className="shrink-0 font-display text-2xl font-bold text-cyan-600">{item.stat}</span>
-                <div>
-                  <p className="text-sm leading-6 text-slate-300">{item.label}</p>
-                  <p className="mt-1.5 text-xs text-slate-400">Source: {item.source}</p>
-                </div>
+            {myths.map((row) => (
+              <div key={row.claim} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <p className="flex items-start gap-2 font-semibold text-white">
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+                  {row.claim}
+                </p>
+                <p className="mt-3 text-sm leading-6 text-slate-300">{row.evidence}</p>
+                <SourceLink href={row.sourceUrl} label="evidence" />
               </div>
             ))}
           </div>
@@ -210,46 +262,72 @@ export default function AtsReport2026Page(): JSX.Element {
       {/* Chapter 3 */}
       <section className="px-5 py-20 print:py-10">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-orange-600">
-            <TrendingUp className="h-4 w-4" />
-            Chapter 3
-          </div>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">India job market statistics</h2>
-          <p className="mt-3 text-slate-400">Data specific to the Indian hiring landscape — the most competitive in Asia by application volume.</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {indiaStats.map((item) => (
-              <div key={item.stat} className="rounded-2xl border border-orange-100 bg-orange-500/5 p-6">
-                <p className="font-display text-4xl font-bold text-orange-600">{item.stat}</p>
-                <p className="mt-2 font-semibold text-white">{item.label}</p>
-                <p className="mt-2 text-xs leading-5 text-slate-300">{item.context}</p>
-                <p className="mt-3 text-xs font-medium text-slate-400">Source: {item.source}</p>
+          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-emerald-500">Chapter 3</div>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">What actually gets a CV shortlisted</h2>
+          <p className="mt-3 text-slate-400">
+            If the ATS mostly ranks rather than rejects, these are the factors that decide whether a recruiter finds and reads your CV.
+          </p>
+          <div className="mt-10 space-y-4">
+            {whatActuallyMatters.map((item) => (
+              <div key={item.factor} className="flex items-start gap-4 rounded-2xl border border-white/10 p-5">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                <div>
+                  <p className="font-semibold text-white">{item.factor}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">{item.why}</p>
+                </div>
               </div>
             ))}
           </div>
+          <p className="mt-6 text-sm text-slate-400">
+            CV Prime&apos;s own ATS score weights these same factors. The exact weights and checks are published in our{' '}
+            <Link href="/ats-score-methodology" className="font-semibold text-cyan-300 underline">ATS score methodology</Link>.
+          </p>
         </div>
       </section>
 
       {/* Chapter 4 */}
       <section className="bg-white/[0.03] px-5 py-20 print:py-10">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-red-600">Chapter 4</div>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">Most common CV mistakes — by the numbers</h2>
-          <p className="mt-3 text-slate-400">The five mistakes that most frequently cause Indian job seekers to fail ATS or lose recruiter interest.</p>
-          <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-orange-600">Chapter 4</div>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">India&apos;s entry-level pipeline</h2>
+          <p className="mt-3 text-slate-400">
+            Why standing out in an ATS search matters for Indian freshers. There is no published audit of ATS use by
+            Indian companies, so we do not quote one.
+          </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {pipelineStats.map((item) => (
+              <div key={item.label} className="rounded-2xl border border-orange-100/20 bg-orange-500/5 p-6">
+                <p className="font-display text-4xl font-bold text-orange-500">{item.stat}</p>
+                <p className="mt-2 font-semibold text-white">{item.label}</p>
+                <p className="mt-2 text-xs leading-5 text-slate-300">{item.context}</p>
+                <SourceLink href={item.sourceUrl} label={item.source} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Corrections */}
+      <section id="corrections" className="px-5 py-20 print:py-10">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-amber-400">Corrections log</div>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">What changed from version 2.0</h2>
+          <p className="mt-3 text-slate-400">
+            If you cited version 2.0 (June 2026), please check your citation against this list.
+          </p>
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.04]">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-white/10 bg-white/[0.03]">
-                  <th className="p-4 text-left font-semibold text-slate-300">CV mistake</th>
-                  <th className="p-4 text-right font-semibold text-slate-300">Rate</th>
-                  <th className="p-4 text-left font-semibold text-slate-300">Impact</th>
+                  <th className="p-4 text-left font-semibold text-slate-300">Removed claim</th>
+                  <th className="p-4 text-left font-semibold text-slate-300">Why</th>
                 </tr>
               </thead>
               <tbody>
-                {resumeMistakeStats.map((row, i) => (
-                  <tr key={row.mistake} className={i % 2 === 0 ? '' : 'bg-white/[0.03]'}>
-                    <td className="p-4 font-medium text-slate-200">{row.mistake}</td>
-                    <td className="p-4 text-right font-bold text-red-600">{row.pct}</td>
-                    <td className="p-4 text-sm text-slate-300">{row.impact}</td>
+                {removedClaims.map((row, i) => (
+                  <tr key={row.claim} className={i % 2 === 0 ? '' : 'bg-white/[0.03]'}>
+                    <td className="p-4 font-medium text-slate-200">{row.claim}</td>
+                    <td className="p-4 text-slate-300">{row.reason}</td>
                   </tr>
                 ))}
               </tbody>
@@ -258,22 +336,15 @@ export default function AtsReport2026Page(): JSX.Element {
         </div>
       </section>
 
-      {/* Chapter 5 */}
-      <section className="px-5 py-20 print:py-10">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-600">Chapter 5</div>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">Hiring trend statistics — 2026</h2>
-          <p className="mt-3 text-slate-400">Structural shifts in how Indian companies recruit and screen candidates.</p>
-          <div className="mt-10 space-y-5">
-            {hiringTrendStats.map(({ trend, data, Icon }) => (
-              <div key={trend} className="flex items-start gap-5 rounded-2xl border border-white/10 p-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-500/10">
-                  <Icon className="h-5 w-5 text-cyan-600" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-cyan-600">{trend}</p>
-                  <p className="mt-2 leading-7 text-slate-300">{data}</p>
-                </div>
+      {/* FAQ */}
+      <section className="border-t border-white/10 bg-white/[0.03] px-5 py-16">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-8 text-center font-display text-3xl font-bold">Report FAQ</h2>
+          <div className="space-y-5">
+            {faqs.map((faq) => (
+              <div key={faq.q} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                <h3 className="mb-2 font-bold text-white">{faq.q}</h3>
+                <p className="text-sm leading-6 text-slate-300">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -281,41 +352,42 @@ export default function AtsReport2026Page(): JSX.Element {
       </section>
 
       {/* Methodology */}
-      <section className="bg-slate-950 px-5 py-16 text-white print:border-t print:border-white/10 print:bg-white/[0.04] print:text-slate-200 print:py-10">
+      <section className="bg-slate-950 px-5 py-16 text-white print:border-t print:border-white/10 print:bg-white/[0.04] print:py-10">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-400 print:text-slate-400">Methodology & Sources</div>
+          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-slate-400">Methodology & sources</div>
           <h2 className="font-display text-2xl font-bold">How this report was compiled</h2>
-          <ul className="mt-6 space-y-3">
-            {methodology.map((item, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm leading-7 text-slate-300 print:text-slate-300">
-                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-700 text-xs font-bold text-slate-300 print:bg-white/10 print:text-slate-300">{i + 1}</span>
-                {item}
-              </li>
-            ))}
+          <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-300">
+            <li>Only figures with a working link to a primary or first-hand published source are included. Each figure shows its source.</li>
+            <li>Vendor research (Jobscan, TheLadders, Enhancv) is labelled as such; sample sizes are stated where the source gives them.</li>
+            <li>Where no published data exists — for example, ATS adoption across Indian companies — the report says so instead of estimating.</li>
+            <li>CV Prime has not yet run its own survey. When it does, the questionnaire, sample and dates will be published with the results.</li>
+            <li>Sources last checked {reportDate}. Report an error: hello@cv-prime.in.</li>
           </ul>
-          <div className="mt-8 rounded-xl border border-slate-700 bg-slate-800/50 p-5 print:border-white/10 print:bg-white/[0.03]">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400 print:text-amber-600" />
-              <p className="text-sm leading-6 text-slate-300 print:text-slate-300">
-                <strong className="text-white print:text-white">Data attribution:</strong> Statistics are compiled from publicly available research. ATS statistics vary by source and methodology. CV Prime encourages cross-referencing with primary sources for academic or journalistic use. CV Prime is not responsible for third-party research accuracy.
-              </p>
-            </div>
+          <div className="mt-6 rounded-xl border border-slate-700 bg-slate-800/50 p-5 print:border-white/10 print:bg-white/[0.03]">
+            <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Sources</p>
+            <ul className="mt-3 space-y-2 text-xs">
+              {sourceUrls.map((url) => (
+                <li key={url}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="break-all text-cyan-300 hover:underline">{url}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* Internal links */}
-      <section className="border-t border-white/10 px-5 py-12">
+      <section className="border-t border-white/10 px-5 py-12 print:hidden">
         <div className="mx-auto max-w-5xl">
-          <p className="mb-4 text-sm font-semibold text-slate-400">Apply what this data reveals — free tools from CV Prime</p>
+          <p className="mb-4 text-sm font-semibold text-slate-400">Apply what this data shows — free tools from CV Prime</p>
           <div className="flex flex-wrap gap-3">
             {[
               { href: '/ats-checker', label: 'Check my ATS score free' },
+              { href: '/ats-score-methodology', label: 'How our ATS score works' },
+              { href: '/how-to-pass-ats-screening', label: 'How to pass ATS screening' },
               { href: '/ats-friendly-cv', label: 'ATS-friendly CV guide' },
               { href: '/ai-cv-builder', label: 'AI CV builder' },
-              { href: '/resume-tips/how-to-write-a-resume', label: 'How to write a resume (India)' },
-              { href: '/cv-examples', label: 'CV examples by role' },
-              { href: '/statistics', label: 'Full statistics database' },
+              { href: '/statistics', label: 'ATS statistics (verified)' },
             ].map((link) => (
               <Link
                 key={link.href}
@@ -332,11 +404,9 @@ export default function AtsReport2026Page(): JSX.Element {
       {/* CTA */}
       <section className="bg-slate-950 px-5 py-20 text-white print:hidden">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">
-            You have the data. Now fix your CV.
-          </h2>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">Make sure recruiters can find your CV</h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            Use CV Prime&apos;s free ATS checker to see exactly how your resume scores — and get AI recommendations to improve it.
+            Paste a job description and see which of its keywords your CV is missing, and whether it parses cleanly.
           </p>
           <Link
             href="/signup?next=/ai-cv"
@@ -346,7 +416,7 @@ export default function AtsReport2026Page(): JSX.Element {
             <ArrowRight className="h-4 w-4" />
           </Link>
           <p className="mt-4 text-sm text-slate-400">
-            Or <Link href="/ats-checker" className="underline hover:text-white">use the free ATS checker</Link> — no signup required
+            Or <Link href="/ats-checker" className="underline hover:text-white">use the free ATS checker</Link>
           </p>
         </div>
       </section>
@@ -360,11 +430,11 @@ export default function AtsReport2026Page(): JSX.Element {
               '@type': 'Report',
               name: reportTitle,
               headline: reportTitle,
-              description:
-                'Comprehensive data on ATS rejection rates, keyword impact, hiring trends, and the India job market — compiled from 12 primary sources including LinkedIn, Jobscan, NASSCOM, AICTE, iCIMS, and Deloitte.',
+              description,
               url: reportUrl,
-              datePublished: '2026-06-15',
-              dateModified: new Date().toISOString().split('T')[0],
+              version: reportVersion,
+              datePublished,
+              dateModified,
               author: { '@type': 'Organization', name: 'CV Prime', url: 'https://cv-prime.in' },
               publisher: {
                 '@type': 'Organization',
@@ -375,29 +445,25 @@ export default function AtsReport2026Page(): JSX.Element {
               about: [
                 { '@type': 'Thing', name: 'Applicant Tracking System' },
                 { '@type': 'Thing', name: 'Resume screening India' },
-                { '@type': 'Thing', name: 'Job search statistics 2026' },
-                { '@type': 'Thing', name: 'ATS rejection rates' },
+                { '@type': 'Thing', name: 'Recruiter screening behaviour' },
               ],
-              keywords: 'ATS statistics 2026, resume rejection rate, ATS adoption India, keyword impact resume, hiring trends India',
+              citation: sourceUrls,
+              correction: {
+                '@type': 'CorrectionComment',
+                text: 'December 2026: removed figures that could not be traced to a primary source, including the 75% ATS rejection claim. See the corrections log.',
+                datePublished: dateModified,
+              },
               inLanguage: 'en-IN',
               isAccessibleForFree: true,
             },
             {
               '@context': 'https://schema.org',
-              '@type': 'Dataset',
-              name: 'ATS & Resume Statistics 2026 — India Research Dataset',
-              description: 'Compiled statistics on ATS adoption, CV rejection rates, keyword impact, and hiring trends in India and globally. 12 primary sources. June 2026.',
-              url: reportUrl,
-              creator: { '@type': 'Organization', name: 'CV Prime', url: 'https://cv-prime.in' },
-              datePublished: '2026-06-15',
-              dateModified: new Date().toISOString().split('T')[0],
-              keywords: 'ATS statistics, resume rejection, hiring India, keyword impact, ATS adoption',
-              variableMeasured: [
-                { '@type': 'PropertyValue', name: 'ATS rejection rate', value: '75%', unitText: 'percent', description: 'Percentage of CVs rejected by ATS before human review (Jobscan, 2024)' },
-                { '@type': 'PropertyValue', name: 'Indian company ATS adoption', value: '90%+', unitText: 'percent', description: 'Percentage of large Indian companies using ATS screening (LinkedIn India, 2024)' },
-                { '@type': 'PropertyValue', name: 'ATS rejection due to missing keywords', value: '55%', unitText: 'percent', description: 'Share of ATS-rejected CVs failing due to keyword mismatch (Jobscan, 2023)' },
-                { '@type': 'PropertyValue', name: 'Interview rate improvement with tailoring', value: '40%', unitText: 'percent', description: 'Average improvement in interview callback rate after ATS optimisation (Jobscan, 2024)' },
-              ],
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: { '@type': 'Answer', text: faq.a },
+              })),
             },
             {
               '@context': 'https://schema.org',

@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: 'What is the average salary for software engineers in Kolkata?',
-    a: 'Kolkata software engineer salaries in 2026: Fresher/0–1 year: ₹3.5L–₹8L. Mid-level/2–5 years: ₹8L–₹22L. Senior/5–8 years: ₹18L–₹40L+. Salaries at MNCs (Accenture, IBM) are higher than domestic IT services companies. Kolkata salaries are typically 15–25% lower than Bangalore or Mumbai for equivalent roles, but cost of living is also significantly lower.',
+    a: 'Kolkata software engineer salaries in 2026: Fresher/0–1 year: ₹3.5L–₹8L. Mid-level/2–5 years: ₹8L–₹22L. Senior/5–8 years: ₹18L–₹40L+. Salaries at MNCs (Accenture, IBM) are higher than domestic IT services companies. Kolkata salaries are typically lower than Bangalore or Mumbai for equivalent roles, but cost of living is also lower.',
   },
 ];
 
@@ -169,8 +169,7 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
           {[
             { stat: '2,000+', label: 'IT/ITES companies in Salt Lake & New Town' },
             { stat: '₹4L–₹40L', label: 'software engineer salary range in Kolkata' },
-            { stat: '90%+', label: 'of MNCs in Kolkata use ATS screening' },
-            { stat: '75%', label: 'of resumes rejected by ATS before human review' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

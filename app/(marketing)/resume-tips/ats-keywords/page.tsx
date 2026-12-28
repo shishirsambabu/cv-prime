@@ -116,7 +116,7 @@ const keywordDensityRules = [
 const faqs = [
   {
     q: 'What are ATS keywords and why do they matter?',
-    a: 'ATS (Applicant Tracking System) keywords are specific words and phrases from the job description that ATS software searches for in your resume. When you apply online, most large companies use ATS to automatically filter resumes before any human sees them. Resumes that do not match a threshold percentage of keywords are auto-rejected — estimates suggest 75% of resumes are rejected by ATS before a recruiter ever reads them.',
+    a: 'ATS (Applicant Tracking System) keywords are specific words and phrases from the job description that ATS software searches for in your resume. When you apply online, most large companies use ATS to automatically filter resumes before any human sees them. Recruiters then search and rank applicants by those keywords, so a resume missing the exact terms rarely surfaces. (The often-quoted "75% of resumes are rejected by ATS" figure has no published study behind it — the real risk is being unfindable, not auto-deleted.)',
   },
   {
     q: 'How do I find the right ATS keywords for a specific job?',
@@ -169,7 +169,7 @@ export default function ATSKeywordsPage(): JSX.Element {
             ATS keywords for resume — how to find them and where to place them
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-            75% of resumes are auto-rejected by ATS before a recruiter reads them — almost always because of missing keywords. Learn exactly which keywords to target, where to place them, and how many you need to pass automated screening.
+            Recruiters search and rank ATS applicants by keyword — if the exact term from the job description is missing, your resume does not surface. Learn exactly which keywords to target, where to place them, and how many you need to pass automated screening.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-brand-foreground hover:bg-brand-strong transition">
             Check my ATS keyword score free <ArrowRight className="h-4 w-4" />

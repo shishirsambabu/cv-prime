@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, Clock, Calendar, BookOpen } from 'lucide-react';
 import { blogPosts, blogMap, type BlogPost } from '@/lib/blogData';
 import { notFound } from 'next/navigation';
+import { PUBLISHING_PRINCIPLES_URL } from '@/lib/editorialStandards';
 
 export function generateStaticParams(): Array<{ slug: string }> {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -82,6 +83,7 @@ function buildJsonLd(post: BlogPost) {
       keywords: post.keywords.join(', '),
       inLanguage: 'en-IN',
       isAccessibleForFree: true,
+      publishingPrinciples: PUBLISHING_PRINCIPLES_URL,
     },
     {
       '@context': 'https://schema.org',
@@ -183,6 +185,9 @@ export default async function BlogPostPage({
               <BookOpen className="h-4 w-4" />
               Updated {formatDate(post.lastUpdated)}
             </span>
+            <Link href="/editorial-standards" className="underline-offset-4 hover:text-brand hover:underline">
+              Editorial standards
+            </Link>
           </div>
         </div>
       </section>
@@ -203,7 +208,7 @@ export default async function BlogPostPage({
                     {section.items.map((item, itemIdx) => (
                       <li key={itemIdx} className="flex items-start gap-3">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
-                        <span className="leading-7 text-slate-300">{item}</span>
+                        <span className="min-w-0 break-words leading-7 text-slate-300">{item}</span>
                       </li>
                     ))}
                   </ul>

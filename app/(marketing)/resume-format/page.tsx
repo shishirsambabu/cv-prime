@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const formatTypes = [
   {
     name: 'Reverse-chronological format',
-    best: 'Best for 95% of job seekers — the default choice for India',
+    best: 'Best for most job seekers — the default choice for India',
     atsScore: 'Excellent',
     atsColor: 'text-green-700 bg-green-50',
     structure: ['Contact information', 'Professional summary (3 lines)', 'Work experience (most recent first)', 'Education', 'Skills', 'Certifications / Achievements'],
@@ -114,7 +114,7 @@ const sectionOrder = [
 const faqs = [
   {
     q: 'What is the best resume format for India in 2026?',
-    a: 'Reverse-chronological format is the best choice for 95% of job seekers in India. It lists your most recent experience first, is ATS-parseable, and is what Indian recruiters expect. Use combination format only if you have 8+ years of experience with a strong skills profile to lead with.',
+    a: 'Reverse-chronological format is the best choice for most job seekers in India. It lists your most recent experience first, is ATS-parseable, and is what Indian recruiters expect. Use combination format only if you have 8+ years of experience with a strong skills profile to lead with.',
   },
   {
     q: 'Should I use a single-column or two-column resume format?',
@@ -320,7 +320,7 @@ export default function ResumeFormatPage(): JSX.Element {
               <div>
                 <p className="font-bold text-white">The biggest ATS formatting mistake in India</p>
                 <p className="mt-2 text-sm leading-6 text-slate-300">
-                  Using a graphic-heavy template (Canva, Novoresume, Kickresume) with columns, icons, and text boxes. 38% of visually designed resumes fail ATS parsing entirely — the system reads your skills section as part of your education, or skips sections completely. CV Prime&apos;s templates are specifically tested for ATS compatibility.
+                  Using a graphic-heavy template (Canva, Novoresume, Kickresume) with columns, icons, and text boxes. Visually designed layouts can fail ATS parsing — the system may read your skills section as part of your education, or skips sections completely. CV Prime&apos;s templates are specifically tested for ATS compatibility.
                 </p>
               </div>
             </div>

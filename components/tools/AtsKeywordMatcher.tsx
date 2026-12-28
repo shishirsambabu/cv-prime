@@ -42,12 +42,15 @@ interface MatchResult {
 }
 
 function normalize(text: string): string {
-  return ` ${text.toLowerCase().replace(/[^a-z0-9+#. ]/g, ' ').replace(/\s+/g, ' ')} `;
+  // A full stop that ends a word is punctuation; one inside or before it
+  // ("node.js", ".net") is part of the keyword.
+  const cleaned = text.toLowerCase().replace(/[^a-z0-9+#. ]/g, ' ').replace(/\.+(?=\s|$)/g, ' ');
+  return ` ${cleaned.replace(/\s+/g, ' ').trim()} `;
 }
 
 function hasWord(haystack: string, word: string): boolean {
   // haystack is already padded/normalized with single spaces
-  return haystack.includes(` ${word} `) || haystack.includes(` ${word}.`) || haystack.includes(` ${word},`);
+  return haystack.includes(` ${word} `);
 }
 
 function analyze(resume: string, jd: string): MatchResult {
@@ -68,7 +71,8 @@ function analyze(resume: string, jd: string): MatchResult {
   // 2) Single-token keywords by frequency
   const freq = new Map<string, number>();
   for (const tok of jdNorm.trim().split(' ')) {
-    const t = tok.replace(/^\.+|\.+$/g, '');
+    // Drop a leading ellipsis, but not the single dot of ".net".
+    const t = tok.replace(/^\.{2,}/, '');
     if (t.length < 3 && !['go', 'r', 'ml', 'ai', 'qa', 'ux', 'ui'].includes(t)) continue;
     if (STOPWORDS.has(t)) continue;
     if (/^\d+$/.test(t)) continue;
@@ -78,7 +82,8 @@ function analyze(resume: string, jd: string): MatchResult {
   for (const t of ranked) {
     if (keywords.length >= 30) break;
     // skip tokens already part of an included phrase
-    if (seen.has(t) || keywords.some((k) => k.includes(t))) continue;
+    // Whole words only: "java" is not part of "javascript".
+    if (seen.has(t) || keywords.some((k) => k.split(' ').includes(t))) continue;
     keywords.push(t);
     seen.add(t);
   }

@@ -262,7 +262,7 @@ export default function OnlineCVMakerPage(): JSX.Element {
             Ready to make your CV online?
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            Join thousands of job seekers who built their CV with CV Prime. Free to start, takes less than 15 minutes.
+            Pick a template, add your details, and download a PDF. Free to start.
           </p>
           <Link
             href="/signup?next=/ai-cv"
