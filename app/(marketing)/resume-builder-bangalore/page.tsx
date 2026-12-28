@@ -39,7 +39,6 @@ const bangaloreCompanies = [
   { name: 'Zomato', sector: 'FoodTech' },
   { name: 'PhonePe', sector: 'Fintech' },
   { name: 'CRED', sector: 'Fintech' },
-  { name: 'leading fintechs', sector: 'Payments' },
   { name: 'Infosys', sector: 'IT Services' },
   { name: 'Wipro', sector: 'IT Services' },
   { name: 'Freshworks', sector: 'SaaS' },
