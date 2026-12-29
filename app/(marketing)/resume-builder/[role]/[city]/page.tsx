@@ -155,7 +155,7 @@ export default function RoleCityPage({ params }: { params: { role: string; city:
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Who&apos;s hiring {roleLower}s in {city.name}</h2>
-          <p className="mt-3 text-slate-400">{city.name} is built on {city.sectors.slice(0, 3).join(', ').toLowerCase()} and more. CV Prime knows the ATS formats these employers use.</p>
+          <p className="mt-3 text-slate-400">{city.name} is built on {city.sectors.slice(0, 3).join(', ').toLowerCase()} and more. Paste a job description and CV Prime shows which of its keywords your resume is missing.</p>
           <div className="mt-7">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Major {city.name} employers</p>
             <div className="mt-3 flex flex-wrap gap-2">

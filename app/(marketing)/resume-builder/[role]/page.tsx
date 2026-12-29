@@ -205,7 +205,7 @@ export default function RoleResumeBuilderPage({ params }: PageProps): JSX.Elemen
             Top companies hiring {role.displayTitle}s in India
           </h2>
           <p className="mt-3 text-slate-400">
-            CV Prime&apos;s AI is calibrated to the ATS patterns used by these companies. Tailor your resume to their exact JD for the best match score.
+            Paste a job description from any of these employers and CV Prime checks your resume against its keywords.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {role.topCompanies.map((company) => (

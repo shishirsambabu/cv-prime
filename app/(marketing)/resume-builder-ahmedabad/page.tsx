@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks';
+import { CityHiringStats } from '@/components/marketing/CityHiringStats';
+import { citySalaryFaq } from '@/lib/citySalaryFaq';
 
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Ahmedabad — Free CV Maker for IT, Pharma & Finance Jobs',
@@ -45,13 +47,13 @@ const ahmedabadCompanies = [
   { name: 'Amazon', sector: 'E-commerce / Cloud' },
 ];
 
-const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹40L+', growth: 'High', slug: 'software-engineer' },
-  { role: 'Finance Analyst', salaryRange: '₹5L – ₹25L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹22L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹20L+', growth: 'High', slug: 'business-analyst' },
-  { role: 'Product Manager', salaryRange: '₹12L – ₹50L+', growth: 'High', slug: 'product-manager' },
-  { role: 'Operations Manager', salaryRange: '₹6L – ₹22L+', growth: 'High', slug: 'operations-manager' },
+const targetRoles = [
+  { role: 'Software Engineer', slug: 'software-engineer' },
+  { role: 'Finance Analyst', slug: 'finance-analyst' },
+  { role: 'Data Analyst', slug: 'data-analyst' },
+  { role: 'Business Analyst', slug: 'business-analyst' },
+  { role: 'Product Manager', slug: 'product-manager' },
+  { role: 'Operations Manager', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -90,10 +92,7 @@ const faqs = [
     q: 'What are the best job portals for Ahmedabad jobs?',
     a: 'For Ahmedabad, Naukri.com is the dominant platform — optimise your Naukri profile with the same keywords from your CV Prime resume. LinkedIn is important for GIFT City finance and consulting roles. Company career portals are used by Zydus, Adani, and Torrent. TimesJobs and Shine are secondary but used by some Ahmedabad-based SMEs.',
   },
-  {
-    q: 'What is the average salary for software engineers in Ahmedabad?',
-    a: 'Ahmedabad software engineer salaries in 2026: Fresher/0–1 year: ₹3L–₹7L. Mid-level/2–5 years: ₹7L–₹20L. Senior/5–8 years: ₹15L–₹38L+. GIFT City financial technology roles tend to pay more than standard IT roles. Salaries in Ahmedabad are typically lower than Bangalore or Mumbai for equivalent roles.',
-  },
+  citySalaryFaq('Ahmedabad', 'ahmedabad'),
 ];
 
 const faqSchema = {
@@ -164,27 +163,13 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
       </section>
 
       {/* Stats bar */}
-      <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
-          {[
-            { stat: 'GIFT City', label: 'India\'s only IFSC — new frontier for finance careers' },
-            { stat: '₹3L–₹40L', label: 'software engineer salary range in Ahmedabad' },
-            { stat: 'Top 5', label: 'pharma manufacturing hub in India' },
-            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
-          ].map((item) => (
-            <div key={item.label} className="min-w-[140px]">
-              <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
-              <p className="mt-1 max-w-[160px] text-xs leading-5 text-slate-400">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CityHiringStats />
 
       {/* Top hiring companies */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Ahmedabad</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI knows the ATS formats and keyword patterns used by these companies.</p>
+          <p className="mt-3 text-slate-400">Paste a job description from any of these employers and CV Prime checks your resume against its keywords.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {ahmedabadCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -196,19 +181,18 @@ export default function ResumeBuilderAhmedabadPage(): JSX.Element {
         </div>
       </section>
 
-      {/* In-demand roles */}
+      {/* Roles to target */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Ahmedabad — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Roles to target in Ahmedabad</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inDemandRoles.map((r) => (
+            {targetRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/resume-builder/${r.slug}`}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand hover:shadow-md"
               >
                 <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
                   Build this resume <ArrowRight className="h-3 w-3" />
                 </p>
