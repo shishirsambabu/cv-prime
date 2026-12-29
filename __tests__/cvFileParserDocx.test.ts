@@ -22,3 +22,16 @@ describe('DOCX CV import', () => {
     await expect(extractCVTextFromFile(file)).resolves.toBe('Walking on imported air');
   });
 });
+
+describe('plain-text CV import', () => {
+  it('does not double-space a file saved with Windows line endings', async () => {
+    const file = {
+      name: 'resume.txt',
+      type: 'text/plain',
+      size: 40,
+      text: async () => 'Asha Rao\r\nBackend Engineer\r\n\r\nPaytm\rLedger',
+    } as unknown as File;
+
+    await expect(extractCVTextFromFile(file)).resolves.toBe('Asha Rao\nBackend Engineer\n\nPaytm\nLedger');
+  });
+});
