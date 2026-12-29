@@ -238,6 +238,9 @@ Columns added post-init:
 - Subscription webhooks use the subscription id as the order id (`app/api/webhooks/billing/route.ts`), so every charge after the first is dropped by the `ignoreDuplicates` upsert and its emails are deduplicated away. Latent while subscriptions are disabled.
 - Copy that contradicts behaviour: "3 clean PDF exports" (free exports are watermarked), "All 8 premium templates" in `PrintGate` (5 are Pro), free-plan "AI bullet rewrites" on `/ats-resume-template` (Pro-gated server-side). These are pricing/positioning decisions, left for the owner.
 - `/api/ats-score` `saveScore` ignores DB errors and reports the score as saved. `cvDataSchema` still has no size bounds.
+- City landing pages (`/resume-builder-<city>`) take their stats from `lib/verifiedStats.ts` and their salary range from `lib/salaryData.ts` via `lib/citySalaryFaq.ts`; do not hand-write figures there (`__tests__/cityPages.test.tsx` enforces it).
+- About 60 places (marketing pages, blog, `llms.txt`) say ATS scoring is "calibrated" for Indian ATS platforms or employers. No such calibration was found in the code, and `/ats-score-methodology` says vendors do not publish their logic. Rewording is a site-wide positioning decision left for the owner.
+- The salary guide methodology note says ranges come from job postings, recruiter-shared bands and self-reported data; nothing in the repo records those inputs. Owner to confirm or reword.
 
 ---
 
