@@ -10,8 +10,10 @@ function matchById<T extends { id: string }>(original: T[], rewritten: T[], inde
   const byId = rewritten.find((candidate) => candidate.id === item.id);
   if (byId) return byId;
   // Models sometimes renumber ids. Position is only trusted when nothing was
-  // added or dropped, so an entry can never inherit another entry's text.
-  return rewritten.length === original.length ? rewritten[index] : undefined;
+  // added or dropped, and the entry there is not identified as a different one
+  // of the user's, so an entry can never inherit another entry's text.
+  const byPosition = rewritten.length === original.length ? rewritten[index] : undefined;
+  return byPosition && original.some((other) => other.id === byPosition.id) ? undefined : byPosition;
 }
 
 /**

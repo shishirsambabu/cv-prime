@@ -16,3 +16,11 @@ export function firstBullets(text: string): string[] {
 
 /** Longest single bullet the editor's AI rewrite panel sends to /api/ai-suggest. */
 export const MAX_SUGGEST_BULLET_LENGTH = 3_000;
+
+/**
+ * A line without its list marker ("- ", "• ", "1. ", "2) "). A number that opens
+ * the text itself ("40% fewer tickets", "3 engineers mentored") is kept.
+ */
+export function stripListMarker(line: string): string {
+  return line.replace(/^\s*(?:[-–—*•●▪◦‣·]\s*|\d{1,2}[.)](?=\s|[A-Za-z])\s*)+/, '').trim();
+}

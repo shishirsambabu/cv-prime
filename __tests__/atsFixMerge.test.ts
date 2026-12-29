@@ -78,4 +78,18 @@ describe('mergeAtsFix', () => {
       ['e2', 'Rewritten 1'],
     ]);
   });
+
+  it('does not give a renumbered entry the text of a reordered one', () => {
+    const rewritten = original();
+    const [first, second] = rewritten.experience;
+    rewritten.experience = [
+      { ...second!, bullets: ['Ran checkout for 2M users.'] },
+      { ...first!, id: 'renumbered', bullets: ['Built a ledger, faster.'] },
+    ];
+
+    const merged = mergeAtsFix(original(), rewritten);
+
+    expect(merged.experience[0]?.bullets).toEqual(['Built a ledger.']);
+    expect(merged.experience[1]?.bullets).toEqual(['Ran checkout for 2M users.']);
+  });
 });
