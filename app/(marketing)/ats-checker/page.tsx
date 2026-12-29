@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: 'Does the ATS checker work for all job types in India?',
-    a: 'Yes. CV Prime\'s ATS checker has been tested against JDs from IT, BFSI, consulting, manufacturing, healthcare, marketing, and operations roles. It understands Indian resume conventions and Indian employer keyword patterns.',
+    a: 'Yes. You can paste a job description from any field, including IT, BFSI, consulting, manufacturing, healthcare, marketing, and operations, and CV Prime\'s ATS checker compares your CV with it. It understands Indian resume conventions and Indian employer keyword patterns.',
   },
   {
     q: 'What is a good keyword match percentage?',

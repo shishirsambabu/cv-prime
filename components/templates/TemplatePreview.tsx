@@ -37,7 +37,7 @@ export function TemplatePreview({
           transformOrigin: 'top left',
         }}
       >
-        <Template data={sampleCVData} />
+        <Template data={sampleCVData} decorative />
       </div>
     </div>
   );

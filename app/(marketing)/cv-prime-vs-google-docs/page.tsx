@@ -106,7 +106,7 @@ const faqs = [
   },
   {
     q: 'Are Google Docs resume templates ATS-friendly?',
-    a: "Some are, some aren't. Google Docs resume templates that use tables or multi-column layouts can fail ATS parsing — the parser reads across columns and produces garbled output. CV Prime's templates are specifically designed and tested for ATS compatibility: no tables, no text boxes, no graphics, and single-column layouts that every major ATS can parse correctly.",
+    a: "Some are, some aren't. Google Docs resume templates that use tables or multi-column layouts can fail ATS parsing — the parser reads across columns and produces garbled output. CV Prime's templates use no tables, text boxes, or images, and the free Classic template is single-column.",
   },
   {
     q: 'Which is better for a job application — Google Docs or an AI resume builder?',
@@ -264,7 +264,7 @@ export default function CvPrimeVsGoogleDocsPage(): JSX.Element {
                   'ATS score per application — know your match before you apply',
                   'Keyword gap analysis — see exactly which JD terms you\'re missing',
                   'AI bullet rewrites targeting specific JD keywords in seconds',
-                  'Guaranteed ATS-safe templates tested across major ATS platforms',
+                  'Text-based templates with a free single-column option (Classic)',
                   'Cover letter generator — tailored to each JD automatically',
                   'Built-in job tracker — all your applications in one place',
                 ].map((item) => (

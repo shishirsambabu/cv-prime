@@ -42,7 +42,7 @@ const pros = [
   'One-time ₹999 Lifetime Pro — no subscription, no auto-renew, nothing to cancel',
   'Genuinely usable free plan: 3 PDF exports, full ATS scoring, AI rewrites',
   'Built for India — INR pricing, Indian ATS patterns, B.Tech/CGPA/CA-aware',
-  '8 templates, all single-column and ATS-safe',
+  '8 text-based templates, including a free single-column one (Classic)',
   'Extras included: job tracker, AI cover letter generator, role-specific examples',
 ];
 

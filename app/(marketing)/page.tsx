@@ -160,7 +160,7 @@ const faq = [
   {
     question: 'Which CV templates are available?',
     answer:
-      'CV Prime offers 8 professional templates: Modern (dark sidebar, blue accents), Classic (serif, traditional), Minimal (single column, clean), Executive (editorial gold accents), Creative (rose sidebar), Technical (monospace, two-column), Academic (serif scholarly), and Premium (dark theme). All are ATS-readable.',
+      'CV Prime offers 8 professional templates: Modern (dark sidebar, blue accents), Classic (serif, single-column), Minimal (compact two-column, clean), Executive (editorial gold accents), Creative (rose sidebar), Technical (monospace, two-column), Academic (serif scholarly), and Premium (dark theme). All are ATS-readable.',
   },
   {
     question: 'Can I use CV Prime to apply for jobs in India?',

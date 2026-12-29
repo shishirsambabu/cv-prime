@@ -88,7 +88,7 @@ export function HeroShowcase(): JSX.Element {
                 transformOrigin: 'top left',
               }}
             >
-              <TemplateModern data={sampleCVData} />
+              <TemplateModern data={sampleCVData} decorative />
             </div>
 
             {/* Edge sheen + top highlight to sell the 3D tilt */}

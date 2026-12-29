@@ -122,7 +122,7 @@ const commonIssues = [
   {
     issue: 'Table/column formatting',
     impact: 'Two-column and table-based layouts corrupt ATS parsing — skills end up merged with dates',
-    fix: 'All CV Prime templates use single-column, ATS-safe formatting by design',
+    fix: 'Use CV Prime\'s free Classic template: single-column, text-based, no tables',
   },
 ];
 

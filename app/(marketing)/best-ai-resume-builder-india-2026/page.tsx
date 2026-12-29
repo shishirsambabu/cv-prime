@@ -33,7 +33,7 @@ const criteria = [
   { icon: ScanLine, title: 'Real ATS scoring', desc: 'Does it score your resume 0–100 against a specific job description and show the missing keywords — or just hand you a template?' },
   { icon: Search, title: 'AI tailoring quality', desc: 'Can it rewrite your bullets and inject JD keywords without fabricating experience, and re-score the result?' },
   { icon: IndianRupee, title: 'India-friendly pricing', desc: 'INR pricing, Indian payment methods, and ideally a one-time option instead of a recurring USD subscription.' },
-  { icon: LayoutTemplate, title: 'ATS-safe templates', desc: 'Single-column, machine-readable templates that parse cleanly — not graphical multi-column designs that break parsers.' },
+  { icon: LayoutTemplate, title: 'ATS-safe templates', desc: 'Templates that export selectable text under standard headings, with a free single-column option (Classic) for heavily screened roles.' },
 ];
 
 const ranked = [

@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: 'Are Novoresume templates ATS-safe?',
-    a: 'Not all of them. Novoresume\'s premium templates include two-column designs with visual elements that can cause ATS parsing failures — the very problem they\'re supposed to help you avoid. CV Prime\'s 8 templates are all specifically designed to be ATS-readable, with single-column layouts and standard section headings that ATS systems can reliably parse.',
+    a: 'Not all of them. Novoresume\'s premium templates include two-column designs with visual elements that can cause ATS parsing failures — the very problem they\'re supposed to help you avoid. CV Prime\'s 8 templates all use selectable text and standard section headings. Classic (free) and Academic (Pro) are single-column; the other six place some sections side by side. For a heavily screened role, choose Classic.',
   },
   {
     q: 'Can I try CV Prime for free before upgrading?',
@@ -187,7 +187,7 @@ export default function CvPrimeVsNovoresumePage(): JSX.Element {
             Novoresume&apos;s premium template library includes two-column designs with visual elements, progress bars, and graphic elements that are optimised for human readers but frequently fail ATS parsers used by Indian employers. When an ATS cannot parse a CV correctly, it scores the candidate lower or rejects them entirely — regardless of their qualifications.
           </p>
           <p className="mt-4 leading-7 text-amber-200">
-            All 8 CV Prime templates are specifically designed to be ATS-readable: single-column layouts, standard section headings, no graphics, tables, or text boxes. The same templates that look professional to a human recruiter also pass every major ATS parser, including Workday, SAP SuccessFactors, Taleo, Greenhouse, and Darwinbox.
+            All 8 CV Prime templates use selectable text and standard section headings, with no images, tables, or text boxes. Classic (free) and Academic (Pro) are single-column; the other six place some sections side by side. If you do not know which ATS an employer uses, Classic is the safest choice.
           </p>
         </div>
       </section>

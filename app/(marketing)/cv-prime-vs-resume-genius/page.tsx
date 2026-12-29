@@ -38,7 +38,7 @@ const features = [
   { feature: 'Job application tracker', cvPrime: 'yes', competitor: 'no', note: 'CV Prime includes a built-in job tracker; Resume Genius has no tracking feature' },
   { feature: 'CV upload & parse (PDF/DOCX)', cvPrime: 'yes', competitor: 'yes', note: 'Both support importing an existing resume for editing' },
   { feature: 'PDF export without watermark', cvPrime: 'free (3)', competitor: 'paid only', note: 'CV Prime gives 3 free clean exports; Resume Genius watermarks or blocks free downloads' },
-  { feature: 'Number of templates', cvPrime: '8 (ATS-safe)', competitor: '35+', note: 'Resume Genius has more templates; CV Prime\'s 8 are all tested for ATS parse compatibility' },
+  { feature: 'Number of templates', cvPrime: '8 (ATS-safe)', competitor: '35+', note: 'Resume Genius has more templates; CV Prime\'s 8 all export selectable text, and Classic (free) is single-column' },
   { feature: 'BYOK (own AI API key)', cvPrime: 'yes', competitor: 'no', note: 'CV Prime lets you use your own OpenRouter API key for enhanced privacy' },
 ];
 

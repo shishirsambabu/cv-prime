@@ -45,7 +45,7 @@ const faqSchema = {
       name: 'Is VisualCV good for ATS?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "VisualCV resumes can pose ATS risks depending on the template selected — some use multi-column layouts, graphic elements, and custom fonts that ATS systems struggle to parse. VisualCV has no built-in ATS scoring to tell you how your resume performs against a specific job description. CV Prime's templates are tested for ATS parse compliance and provide a 0–100 ATS score against any job description before you apply.",
+        text: "VisualCV resumes can pose ATS risks depending on the template selected — some use multi-column layouts, graphic elements, and custom fonts that ATS systems struggle to parse. VisualCV has no built-in ATS scoring to tell you how your resume performs against a specific job description. CV Prime's templates export selectable text, the free Classic template is single-column, and you get a 0–100 ATS score against any job description before you apply.",
       },
     },
     {

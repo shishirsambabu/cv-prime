@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, XCircle, Minus } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'CV Prime vs Enhancv — Which CV Builder is Better for India?',
   description:
-    "Some of Enhancv's two-column templates can fail ATS parsing, and clean PDF export needs a USD subscription. CV Prime's 8 templates are all ATS-tested, with 3 free exports for ₹999 one-time.",
+    "Some of Enhancv's two-column templates can fail ATS parsing, and clean PDF export needs a USD subscription. CV Prime has a free single-column template, 3 free exports, and a ₹999 one-time upgrade.",
   keywords: [
     'cv prime vs enhancv',
     'enhancv alternative india',
@@ -43,11 +43,11 @@ const features = [
 const faqs = [
   {
     q: 'Is CV Prime a good Enhancv alternative for Indian job seekers?',
-    a: 'Yes — especially if ATS compatibility is important to you. Enhancv is a visually attractive builder with many creative templates, but several of its designs use two-column layouts that can fail ATS parsing. CV Prime\'s 8 templates are all tested for ATS safety. CV Prime also offers INR pricing (₹999 one-time), UPI payments, and 51 India-specific role guides.',
+    a: 'Yes — especially if ATS compatibility is important to you. Enhancv is a visually attractive builder with many creative templates, but several of its designs use two-column layouts that can fail ATS parsing. CV Prime\'s 8 templates all export selectable text, and Classic (free) is single-column. CV Prime also offers INR pricing (₹999 one-time), UPI payments, and 51 India-specific role guides.',
   },
   {
     q: 'Do Enhancv templates pass ATS?',
-    a: 'It depends on the template. Enhancv\'s single-column templates generally pass ATS. However, several of its popular visual and two-column templates can fail ATS parsing — particularly at companies using Workday, Taleo, or SuccessFactors. CV Prime\'s templates are all single-column, text-based, and tested for ATS compatibility across major platforms.',
+    a: 'It depends on the template. Enhancv\'s single-column templates generally pass ATS. However, several of its popular visual and two-column templates can fail ATS parsing — particularly at companies using Workday, Taleo, or SuccessFactors. CV Prime\'s templates are all text-based, but they are not all single-column either: Classic (free) and Academic (Pro) are single-column; the other six place some sections side by side.',
   },
   {
     q: 'Does Enhancv offer ATS scoring?',
@@ -100,7 +100,7 @@ export default function CvPrimeVsEnhancvPage(): JSX.Element {
               </div>
               <ul className="mt-5 space-y-2 text-sm text-slate-300">
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> ATS scoring with numeric score + gaps</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> All templates ATS-safe (single column)</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Text-based templates, with a free single-column option</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> INR pricing (₹999 one-time)</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> UPI and Indian payment methods</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> 51 India-specific role guides</li>

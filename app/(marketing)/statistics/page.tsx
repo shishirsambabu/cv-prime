@@ -236,7 +236,7 @@ export default function StatisticsPage(): JSX.Element {
             You know the data. Now fix your CV.
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            Match your CV to the job description keyword-for-keyword, in a single-column format every ATS can parse. Free to start.
+            Match your CV to the job description keyword-for-keyword, in a simple single-column template. Free to start.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-10 py-4 text-base font-bold text-brand-foreground hover:bg-brand-strong">
             Check my CV free

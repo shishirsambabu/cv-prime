@@ -58,7 +58,7 @@ const tips = [
 const faqs = [
   {
     q: 'What is the best resume template for engineers in India?',
-    a: 'For most engineers, CV Prime\'s Technical template is the best fit — a dense, skills-first layout that surfaces your tech stack, projects, and systems impact exactly where engineering recruiters and ATS systems look. For product-company and startup roles where a cleaner, more contemporary look fits, the Modern template works well and is free. Both are single-column and ATS-readable, so your technical keywords get parsed correctly instead of being lost in a multi-column design.',
+    a: 'For most engineers, CV Prime\'s Technical template is the best fit — a dense, skills-first layout that surfaces your tech stack, projects, and systems impact exactly where engineering recruiters and ATS systems look. For product-company and startup roles where a cleaner, more contemporary look fits, the Modern template works well and is free. Both export selectable text with standard headings, but both place some sections side by side. If the employer screens heavily by ATS, use Classic, which is single-column and free.',
   },
   {
     q: 'What should a developer or software engineer resume include?',

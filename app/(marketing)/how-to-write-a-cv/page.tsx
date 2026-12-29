@@ -61,7 +61,7 @@ const faqItems = [
   },
   {
     q: 'Should I use a CV template or make my CV from scratch?',
-    a: 'Use a template — but choose one that is ATS-safe. Canva resume designs and many online templates use tables, columns, and graphics that ATS systems cannot parse. CV Prime\'s 8 professional templates are tested for ATS compatibility: they are clean, text-based, and formatted to pass parsing while still looking professional. Start with a template, then tailor the content for the specific role.',
+    a: 'Use a template — but choose one that is ATS-safe. Canva resume designs and many online templates use tables, columns, and graphics that ATS systems cannot parse. CV Prime\'s 8 professional templates are text-based with standard headings, and Classic (free) is fully single-column. Start with a template, then tailor the content for the specific role.',
   },
 ];
 

@@ -256,14 +256,14 @@ export default function CvPrimeVsCanvaPage(): JSX.Element {
               </ul>
             </div>
             <div className="rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-6">
-              <p className="font-display text-lg font-bold text-white">What CV Prime templates guarantee</p>
+              <p className="font-display text-lg font-bold text-white">What CV Prime templates give you</p>
               <ul className="mt-4 space-y-2 text-sm text-slate-300">
                 {[
-                  'Single-column, linear layout — parsed correctly every time',
+                  'A free single-column layout (Classic) for heavily screened roles',
                   'No text boxes — all content in standard document flow',
                   'No layout tables — section data is clean and structured',
                   'Standard section headers ATS recognises (Experience, Education, Skills)',
-                  'Clean fonts that extract perfectly to plain text',
+                  'Selectable text in the exported PDF',
                   'No decorative graphics that confuse parsers',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">

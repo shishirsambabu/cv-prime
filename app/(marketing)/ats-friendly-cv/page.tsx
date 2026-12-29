@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: 'Are CV Prime templates actually ATS-safe?',
-    a: 'Yes. We tested all 8 templates against Workday, Greenhouse, Lever, iCIMS, and Taleo. Every template uses standard section names, linear reading order, and no parsing traps. Our PDF export also preserves text as selectable, searchable characters.',
+    a: 'Yes. Every template uses standard section names and no tables or images, and the PDF export keeps text selectable and searchable. Classic (free) and Academic (Pro) are single-column; the other six place some sections side by side. ATS vendors do not publish their parsing rules, so for a heavily screened role choose Classic.',
   },
 ];
 

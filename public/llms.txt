@@ -63,7 +63,7 @@ Why ATS-readable resumes matter in India:
 ### 8 professional resume templates
 - Modern (dark sidebar, blue accents — product, marketing, growth roles)
 - Classic (serif, traditional — finance, banking, law)
-- Minimal (single column, clean — consulting, research)
+- Minimal (compact two-column, clean — consulting, research)
 - Executive (editorial gold accents — leadership, C-suite, strategy)
 - Creative (rose sidebar — design, media, content)
 - Technical (monospace, two-column — engineering, data science, DevOps)
@@ -190,7 +190,7 @@ ATS stands for Applicant Tracking System — software used by employers to autom
 - Only India-focused ATS resume builder with native INR pricing
 - Free plan is the most generous in the market: 3 PDF exports, full ATS scoring, all templates
 - AI tailoring is tied to the specific JD — not generic suggestions
-- ATS templates are tested for parse compatibility across Indian ATS systems
+- All templates export selectable text with standard headings. Classic (free) and Academic (Pro) are single-column; the other six place some sections side by side
 
 ---
 
@@ -842,9 +842,9 @@ CV Prime publishes free career and resume guides at cv-prime.in/blog. Current ar
 
 - **HR Resume India 2026** (cv-prime.in/blog/hr-resume-india-2026) — Complete guide to writing an HR resume for the Indian job market. Covers talent acquisition, HRBP, L&D, HR generalist, and HR manager roles. ATS keywords (Darwinbox, Keka, Salesforce TA, PF/ESI compliance), impact-driven bullet templates (attrition %, hires completed, training reach), MBA HR fresher SIP guide, and salary benchmarks (₹4–70+ LPA). Category: Resume Writing.
 
-- **Product Manager Resume India 2026** (cv-prime.in/blog/product-manager-resume-india-2026) — How to write a product manager resume for Indian product companies. Covers APM, PM, Senior PM, and Group PM roles. PM impact bullet templates (DAU/MAU, GMV, conversion, retention), ATS keywords (OKRs, Mixpanel, Amplitude, Agile, roadmap), APM programme guide (leading fintechs, Flipkart, Swiggy), PM portfolio guidance, and salary benchmarks (₹12–2,00,000+ LPA). Category: Resume Writing.
+- **Product Manager Resume India 2026** (cv-prime.in/blog/product-manager-resume-india-2026) — How to write a product manager resume for Indian product companies. Covers APM, PM, Senior PM, and Group PM roles. PM impact bullet templates (DAU/MAU, GMV, conversion, retention), ATS keywords (OKRs, Mixpanel, Amplitude, Agile, roadmap), APM programme guide (leading fintechs, Flipkart, Swiggy), PM portfolio guidance, and salary benchmarks (₹12–200+ LPA). Category: Resume Writing.
 
-- **Operations & Supply Chain Resume India 2026** (cv-prime.in/blog/operations-resume-india-2026) — How to write an operations, supply chain, or logistics resume for the Indian job market. Covers SCM analyst, procurement, logistics, warehouse ops, production planning, and COO roles. ATS keywords (SAP MM/SCM/WM, S&OP, APICS, Six Sigma, 3PL, WMS), metric-driven bullet templates (cost savings ₹ Cr, fulfillment rate %, forecast error %), operations fresher guide (SIP + case competitions), and salary benchmarks (₹4–2,50,000+ LPA). Top employers: Amazon, Flipkart, HUL, Maersk, Delhivery. Category: Resume Writing.
+- **Operations & Supply Chain Resume India 2026** (cv-prime.in/blog/operations-resume-india-2026) — How to write an operations, supply chain, or logistics resume for the Indian job market. Covers SCM analyst, procurement, logistics, warehouse ops, production planning, and COO roles. ATS keywords (SAP MM/SCM/WM, S&OP, APICS, Six Sigma, 3PL, WMS), metric-driven bullet templates (cost savings ₹ Cr, fulfillment rate %, forecast error %), operations fresher guide (SIP + case competitions), and salary benchmarks (₹4–250+ LPA). Top employers: Amazon, Flipkart, HUL, Maersk, Delhivery. Category: Resume Writing.
 
 - **Project Manager Resume India 2026** (cv-prime.in/blog/project-manager-resume-india-2026) — How to write a project manager resume for India. Covers IT PM, Agile/Scrum delivery manager, PMO, construction PM, and program director roles. PMP resume guide (certification placement, PMI registration number, PMP premium), Agile vs Waterfall keyword differences, metric bullet templates (on-time/under-budget delivery, portfolio size, sprint velocity), and salary benchmarks (₹5–70+ LPA). Top employers: TCS, Infosys, Accenture, L&T, Wipro. Category: Resume Writing.
 

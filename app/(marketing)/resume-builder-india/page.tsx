@@ -97,7 +97,7 @@ const indianFeatures = [
   {
     icon: Star,
     title: 'Templates designed for Indian recruiters',
-    body: '8 ATS-safe templates used by Indian professionals: from Classic (BFSI, consulting) to Modern (product, startups) to Academic (research, PSU). Every template is single-column and ATS-parseable.',
+    body: '8 ATS-safe templates used by Indian professionals: from Classic (BFSI, consulting) to Modern (product, startups) to Academic (research, PSU). Every template exports selectable text, and Classic and Academic are single-column.',
   },
 ];
 

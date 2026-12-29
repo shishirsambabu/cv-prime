@@ -314,7 +314,7 @@ export default function NaukriResumeTipsPage(): JSX.Element {
               {
                 icon: CheckCircle2,
                 title: 'ATS-safe resume templates',
-                body: 'All CV Prime templates use single-column layouts that Naukri can parse correctly. No tables, text boxes, or images that break ATS parsers.',
+                body: 'Upload a single-column resume so Naukri has the best chance of filling your profile fields correctly. CV Prime\'s Classic template is single-column and free, with no tables, text boxes, or images.',
               },
               {
                 icon: Search,

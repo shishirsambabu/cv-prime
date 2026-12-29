@@ -37,7 +37,7 @@ const templates = [
 
 const why = [
   { icon: Sparkles, title: 'Contemporary, not corporate', body: 'Clean typography, smart spacing, and a confident layout that fits product companies, startups, and modern teams — without the dated, heavy feel of traditional CVs.' },
-  { icon: Zap, title: 'Still passes the ATS', body: 'Modern design is only useful if the software can read it. CV Prime\'s modern templates stay single-column and parser-safe, so they look current and still get past the scan.' },
+  { icon: Zap, title: 'Still passes the ATS', body: 'Modern design is only useful if the software can read it. CV Prime\'s Modern template keeps all text selectable under standard headings. It does use a sidebar, so switch to Classic (single-column, also free) for heavily screened roles.' },
   { icon: LayoutGrid, title: 'Built for the 2026 job market', body: 'Recruiters skim fast and screen with AI-assisted tools. A clean modern layout front-loads your impact and reads well in seconds, on screen and in a summary.' },
 ];
 
@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: 'Are modern resume templates ATS-friendly?',
-    a: 'They can be — but many are not. Modern templates from generic design tools often use multi-column layouts, sidebars, icons, and graphics that break ATS parsing. CV Prime\'s modern templates are deliberately built single-column and parser-safe, so you get the clean, contemporary look without sacrificing machine readability. That combination is the whole point: modern on the surface, ATS-compliant underneath.',
+    a: 'They can be — but many are not. Modern templates from generic design tools often use multi-column layouts, sidebars, icons, and graphics that break ATS parsing. CV Prime\'s Modern template uses a sidebar too, but it has no tables or images, all text stays selectable, and your summary and experience sit together in the main column. If the role is heavily screened, use the same content in Classic, which is single-column and also free.',
   },
   {
     q: 'Is the modern resume template free?',

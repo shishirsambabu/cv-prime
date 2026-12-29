@@ -20,4 +20,10 @@ describe('TemplatePreview', () => {
 
     expect(screen.queryAllByRole('heading')).toHaveLength(0);
   });
+
+  it('adds no h1 to the HTML, which crawlers read even inside aria-hidden', () => {
+    const { container } = render(<TemplatePreview Template={templateMap.modern} scale={0.15} />);
+
+    expect(container.querySelector('h1')).toBeNull();
+  });
 });

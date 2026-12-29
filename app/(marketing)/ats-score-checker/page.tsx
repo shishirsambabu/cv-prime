@@ -53,7 +53,7 @@ const fixes = [
   {
     title: 'Format parse failures',
     cause: 'Two-column or table-based templates look great to humans but break most ATS parsers, dropping half your content.',
-    fix: 'Switch to one of CV Prime\'s 8 ATS-safe single-column templates — same clean look, but fully machine-readable.',
+    fix: 'Switch to CV Prime\'s Classic template: it is free, single-column, and exports selectable text.',
   },
   {
     title: 'Weak or missing sections',
