@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const whyTextPdf = [
   { icon: ScanLine, title: 'Text-based, not a flattened image', body: 'CV Prime exports a real text PDF with selectable text, so the ATS can read every word. Image-only PDFs (like a scan or a screenshot) read as blank to the parser and get auto-rejected.' },
   { icon: FileText, title: 'Keeps your formatting intact', body: 'A PDF locks your layout so it looks the same to every recruiter and on every device — unlike a DOCX, which can reflow and break depending on the software that opens it.' },
-  { icon: CheckCircle2, title: 'ATS-safe by design', body: 'Every template exports single-column with standard headings and clean fonts, so the PDF parses correctly. You get a polished look and machine readability at once.' },
+  { icon: CheckCircle2, title: 'ATS-safe by design', body: 'Every template exports selectable text with standard headings and clean fonts. Classic (free) is also single-column, the simplest layout for an ATS to read.' },
 ];
 
 const steps = [
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Will my PDF resume pass the ATS?',
-    a: 'It will if it is a text-based PDF with a single-column, standard-heading layout and keywords matched to the job description — which is exactly what CV Prime produces. The common reason PDFs fail is that they were exported from graphic, multi-column templates or saved as images. CV Prime\'s templates are built ATS-safe, and you can score the resume against the JD before exporting to confirm it passes.',
+    a: 'It will if it is a text-based PDF with a single-column, standard-heading layout and keywords matched to the job description — which is what CV Prime\'s free Classic template produces. The common reason PDFs fail is that they were exported from graphic, multi-column templates or saved as images. CV Prime\'s templates are built ATS-safe, and you can score the resume against the JD before exporting to confirm it passes.',
   },
   {
     q: 'Can I export a PDF resume for free?',

@@ -111,7 +111,7 @@ export default function ATSResumeTemplatePage(): JSX.Element {
             Free ATS resume templates that actually pass the scan
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Beautiful templates that fail the ATS are worse than plain ones that pass. Every CV Prime template is built single-column and parser-safe — so the software reads every word. Pick one, fill it with AI, score it against your JD, and export clean.
+            Beautiful templates that fail the ATS are worse than plain ones that pass. Every CV Prime template exports selectable text with standard headings, and Classic (free) is fully single-column. Pick one, fill it with AI, score it against your JD, and export clean.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/signup?next=/ai-cv" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-base font-bold text-brand-foreground transition hover:bg-brand-strong">

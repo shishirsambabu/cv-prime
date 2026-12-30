@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: 'Are these professional CV templates ATS-friendly?',
-    a: 'Yes. Every CV Prime template, including the professional ones, is built to be ATS-readable — single-column structure, standard headings, selectable text, and clean fonts. That means your CV looks polished to a human reader and still parses correctly in the Applicant Tracking System, so you do not have to choose between looking professional and getting past the software.',
+    a: 'Yes. Every CV Prime template, including the professional ones, is built to be ATS-readable — standard headings, selectable text, and clean fonts. Classic and Academic are also single-column. That means your CV looks polished to a human reader and still parses correctly in the Applicant Tracking System, so you do not have to choose between looking professional and getting past the software.',
   },
   {
     q: 'Is the professional CV template free?',

@@ -209,7 +209,7 @@ export default function AtsGuidePage(): JSX.Element {
             Build an ATS-optimised CV in minutes
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            CV Prime generates ATS-safe CVs from the start — single-column format, structured skills sections, and AI-assisted keyword matching. Free to start.
+            CV Prime exports text-based CVs with standard headings, structured skills sections, and AI-assisted keyword matching. Its free Classic template is single-column. Free to start.
           </p>
           <Link
             href="/signup?next=/ai-cv"

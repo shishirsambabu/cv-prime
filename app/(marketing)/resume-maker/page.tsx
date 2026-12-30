@@ -151,7 +151,7 @@ const faqs = [
   },
   {
     q: 'How is CV Prime different from Canva or Google Docs for making a resume?',
-    a: "Canva and Google Docs create visually designed resumes that often fail ATS parsing due to tables, columns, and graphic elements. CV Prime's resume maker is built specifically for ATS — every template is tested against real ATS parsers. Plus, CV Prime adds AI tailoring (keyword matching per JD) and ATS scoring that Canva and Google Docs cannot provide.",
+    a: "Canva and Google Docs create visually designed resumes that often fail ATS parsing due to tables, columns, and graphic elements. CV Prime's resume maker is built specifically for ATS — every template exports selectable text with no tables or images, and Classic (free) is single-column. Plus, CV Prime adds AI tailoring (keyword matching per JD) and ATS scoring that Canva and Google Docs cannot provide.",
   },
 ];
 

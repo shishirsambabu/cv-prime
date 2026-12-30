@@ -62,7 +62,7 @@ export const comparisons: Comparison[] = [
     slug: 'enhancv',
     competitor: 'Enhancv',
     category: 'ai-builder',
-    summary: "Some of Enhancv's two-column templates can fail ATS parsing, and clean PDF export needs a USD subscription. All 8 CV Prime templates are ATS-tested.",
+    summary: "Some of Enhancv's two-column templates can fail ATS parsing, and clean PDF export needs a USD subscription. CV Prime has a free single-column template.",
     theyFitIf: 'You work in a creative field and want a wide variety of visual template styles.',
   },
   {

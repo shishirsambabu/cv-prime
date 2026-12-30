@@ -970,7 +970,7 @@ export const blogPosts: BlogPost[] = [
           'ATS scoring: Paste any job description and get a 0–100 ATS match score with a breakdown of missing keywords, section gaps, and formatting issues. Score is role-specific — the same resume gets different scores for different JDs, which is how real ATS works.',
           'AI bullet rewriter: Identifies responsibility-led bullets ("responsible for managing X") and rewrites them as outcome-led bullets ("increased X by 40% by doing Y"). Provides 3 alternatives per bullet — you choose the best.',
           'AI CV tailoring: Upload your existing resume (PDF or DOCX) + paste a JD. AI rewrites your experience section using exact keywords from the JD. Does not fabricate facts — only uses information you provided.',
-          'Templates: 8 ATS-safe templates (Modern, Classic, Minimal, Executive, Creative, Technical, Academic, Premium). All pass ATS parsers — no tables, text boxes, or graphics that break parsing.',
+          'Templates: 8 ATS-safe templates (Modern, Classic, Minimal, Executive, Creative, Technical, Academic, Premium). All export selectable text with no tables, text boxes, or images; Classic and Academic are single-column.',
           'Pricing: Free plan includes 3 PDF exports, full ATS scoring, AI rewrites, and all templates. Pro plan at ₹249/month (INR, UPI accepted). Cheapest paid plan of any tool in this list.',
           'Best for: Freshers, engineers, business professionals, and anyone applying to companies that use ATS screening (which is most large Indian companies).',
         ],
@@ -1875,7 +1875,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Uploaded resumes: Naukri parses your uploaded file and populates your profile fields automatically. If your resume has complex formatting (tables, columns, images), the parsing will be imperfect — your skills, experience dates, or education may appear incorrectly in your Naukri profile. Always review your parsed profile after uploading.",
           "Naukri profile builder: Filling in each field manually gives you the most control and the most accurate profile. It also typically results in higher profile completeness scores. The trade-off is time.",
-          "Recommended approach: Upload a clean, single-column ATS-safe resume (use CV Prime templates) to get the initial parse, then manually review and correct every field in your Naukri profile. This combines speed with accuracy.",
+          "Recommended approach: Upload a clean, single-column ATS-safe resume (for example CV Prime's Classic template) to get the initial parse, then manually review and correct every field in your Naukri profile. This combines speed with accuracy.",
           "File format: Upload .doc, .docx, or text-based .pdf files — not image PDFs (from Canva, Adobe Illustrator). Naukri's parser cannot extract text from image-based PDFs. CV Prime exports text-based PDFs that parse correctly.",
           "File size: Keep your uploaded resume under 2MB. Naukri's upload limit is generous but files over 5MB may have issues with parsing speed.",
         ],
@@ -1912,7 +1912,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'What is the best resume format for Naukri?',
-        a: "Use a clean, single-column format for your Naukri resume — no tables, columns, or text boxes. Naukri parses uploaded resumes to populate profile fields, and complex formatting causes parsing errors. CV Prime's ATS-safe templates parse correctly on Naukri. Save your resume as a .docx or text-based PDF (not an image PDF from Canva or Adobe).",
+        a: "Use a clean, single-column format for your Naukri resume — no tables, columns, or text boxes. Naukri parses uploaded resumes to populate profile fields, and complex formatting causes parsing errors. CV Prime's free Classic template is single-column. Save your resume as a .docx or text-based PDF (not an image PDF from Canva or Adobe).",
       },
       {
         q: 'Should I use Naukri profile builder or upload a resume?',
@@ -2807,7 +2807,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Fresher CA / MBA Finance (0–2 years): Big 4 audit and advisory: ₹7–12 LPA. Investment banking analyst: ₹12–22 LPA. Corporate FP&A / treasury: ₹8–14 LPA. Private equity / VC analyst: ₹15–30 LPA. Banking management trainee (HDFC, ICICI, Axis, Kotak): ₹8–12 LPA.",
           "Mid-level (3–7 years CA/MBA Finance): Big 4 manager: ₹18–30 LPA. IB associate: ₹25–50 LPA. PE/VC associate: ₹30–60 LPA. Corporate finance manager (FP&A, treasury): ₹16–28 LPA. Credit manager at a bank: ₹14–22 LPA.",
-          "Senior level (8+ years): CFO at mid-cap company: ₹50–2,00,000 LPA. IB VP/Director: ₹60–1,50,000 LPA. Big 4 Partner: ₹1,00,000–3,00,000 LPA. Fund manager (MF/AIF): ₹40–1,00,000 LPA+.",
+          "Senior level (8+ years): CFO at mid-cap company: ₹50–200 LPA. IB VP/Director: ₹60–150 LPA. Big 4 Partner: ₹100–300 LPA. Fund manager (MF/AIF): ₹40–100 LPA+.",
           "Top hiring companies for finance professionals in India in 2026: Investment banking (Goldman Sachs, Morgan Stanley, JP Morgan, Citi, Barclays, HSBC, Edelweiss, Axis Capital, Kotak Mahindra Capital), PE/VC (General Atlantic, KKR, Blackstone India, ChrysCapital, Sequoia India), Big 4 (Deloitte, EY, KPMG, PwC), banks (HDFC, ICICI, Axis, Kotak, SBI, Yes Bank), NBFCs and fintech (Bajaj Finance, HDFC Ltd, Aditya Birla Finance, CRED, Razorpay, Zerodha).",
           "Fintech finance roles (2026 demand surge): Risk analyst, credit underwriter, fraud analytics, financial product manager, NBFC compliance officer. Fintech companies (Razorpay, Zerodha, Groww, Angel One, Jupiter, Fi) are paying premium for finance professionals with product and data skills in addition to core finance qualifications.",
         ],
@@ -2918,7 +2918,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Fresher / Inside Sales / SDR (0–2 years): ₹3–7 LPA fixed + incentives. FMCG sales trainee/MT: ₹5–10 LPA. B2B SaaS SDR: ₹5–8 LPA + incentives. Insurance sales: ₹3–6 LPA + commission. Banking relationship manager (fresher): ₹4–8 LPA.",
           "Mid-level (3–6 years): B2B SaaS Account Executive: ₹12–25 LPA (fixed + incentives). FMCG Area Sales Manager: ₹10–18 LPA. Enterprise IT sales: ₹15–25 LPA. Key Account Manager (D2C/FMCG): ₹10–18 LPA. Banking KAM / Private Banking: ₹12–22 LPA.",
-          "Senior (7+ years): B2B SaaS Regional/National Sales Manager: ₹25–60 LPA. VP Sales at Series B+ startup: ₹40–80 LPA + ESOPs. FMCG Zonal/National Sales Head: ₹30–80 LPA. Chief Revenue Officer (CRO) at a SaaS company: ₹80–1,50,000 LPA + ESOPs.",
+          "Senior (7+ years): B2B SaaS Regional/National Sales Manager: ₹25–60 LPA. VP Sales at Series B+ startup: ₹40–80 LPA + ESOPs. FMCG Zonal/National Sales Head: ₹30–80 LPA. Chief Revenue Officer (CRO) at a SaaS company: ₹80–150 LPA + ESOPs.",
           "Incentive culture: Sales is the function with the highest variable pay component in India. Typical splits: 70:30 (fixed:variable) for field sales; 60:40 for senior B2B sales; 80:20 for customer success. At quota, total comp should equal or exceed the target total compensation. Above-quota (120%+): accelerators typically kick in at 1.25–1.5x the standard incentive rate.",
           "Top hiring companies for sales in India in 2026: SaaS (Zoho, Freshworks, Chargebee, CleverTap, LeadSquared, Salesforce India, HubSpot India), IT services (TCS, Infosys, Wipro — enterprise accounts roles), BFSI (HDFC Bank, Axis Bank, ICICI Bank, Bajaj Finance, HDFC Life, ICICI Pru), FMCG (HUL, P&G, ITC, Nestlé, Marico, Dabur), D2C and e-commerce (Nykaa, Boat, Licious, Sugar Cosmetics).",
         ],
@@ -3029,7 +3029,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Fresher / MT-HR (0–2 years): FMCG MT-HR (IIM/XLRI/TISS): ₹8–18 LPA. HR executive at tech startups: ₹4–7 LPA. Talent acquisition executive: ₹4–7 LPA. HR associate / people ops at product company: ₹5–8 LPA.",
           "Mid-level (3–7 years): HRBP: ₹10–20 LPA. Talent Acquisition Lead: ₹10–18 LPA. L&D Manager: ₹10–16 LPA. HR Manager (generalist): ₹8–16 LPA. Compensation & Benefits Manager: ₹12–20 LPA.",
-          "Senior level (8+ years): HR Director / Head of HR at mid-size company: ₹25–60 LPA. CHRO at a unicorn or large MNC: ₹50–2,00,000 LPA. VP People at Series B+ startup: ₹30–70 LPA + ESOPs.",
+          "Senior level (8+ years): HR Director / Head of HR at mid-size company: ₹25–60 LPA. CHRO at a unicorn or large MNC: ₹50–200 LPA. VP People at Series B+ startup: ₹30–70 LPA + ESOPs.",
           "Top hiring companies for HR professionals in India in 2026: Product companies and unicorns (Razorpay, Zerodha, CRED, PhonePe, Groww, Meesho, Swiggy) often hire aggressively for talent acquisition and HRBP roles. FMCG companies (HUL, P&G, ITC, Nestlé, Marico) are preferred for structured HR career tracks. IT services (TCS, Infosys, Wipro, HCLTech, Cognizant) have large HR teams for bulk campus hiring and HR shared services. Consulting and Big 4 (Deloitte HR Advisory, EY people advisory, KPMG HR consulting) for senior HRBP and OD roles.",
           "Highest-growth HR sub-functions in India in 2026: HR Analytics, Total Rewards / Compensation (as equity and variable structures get more complex at startups), and Talent Acquisition (perpetually high demand, especially for technical recruiters at product companies).",
         ],
@@ -3140,8 +3140,8 @@ export const blogPosts: BlogPost[] = [
         items: [
           "APM / Junior PM (0–2 years): ₹12–22 LPA at funded startups and mid-size product companies. APM programmes at Flipkart, Razorpay, Swiggy, Meesho: ₹15–25 LPA. First PM role at early-stage startup: ₹8–18 LPA (often with meaningful ESOP component).",
           "PM (2–5 years): ₹20–40 LPA at Series B–D product companies. ₹30–50 LPA at unicorns (Razorpay, CRED, Zepto, PhonePe, Meesho). ₹35–60 LPA at global product companies (Google, Meta, Amazon, Microsoft India) with strong PM experience.",
-          "Senior PM / Lead PM (5–8 years): ₹40–80 LPA at unicorns and late-stage startups. ₹50–1,00,000 LPA at global tech companies. Significant ESOP component at funded startups, though ESOPs are only worth what you can eventually sell them for.",
-          "Group PM / Director of Product (8+ years): ₹80–2,00,000 LPA at large product companies and unicorns. VP Product / CPO at a funded startup: ₹1,00,000–3,00,000 LPA + ESOPs.",
+          "Senior PM / Lead PM (5–8 years): ₹40–80 LPA at unicorns and late-stage startups. ₹50–100 LPA at global tech companies. Significant ESOP component at funded startups, though ESOPs are only worth what you can eventually sell them for.",
+          "Group PM / Director of Product (8+ years): ₹80–200 LPA at large product companies and unicorns. VP Product / CPO at a funded startup: ₹100–300 LPA + ESOPs.",
           "Top hiring companies for PMs in India in 2026: Payments and fintech (Razorpay, PhonePe, Zepto, CRED, Slice, Jupiter, Fi, Groww), E-commerce and marketplace (Flipkart, Meesho, Nykaa, Licious, BigBasket), Consumer tech (Swiggy, Zomato, Urban Company, Ola, Rapido), B2B SaaS (Zoho, Freshworks, Chargebee, CleverTap, WebEngage, Clevertap), Global tech (Google, Amazon, Microsoft, Meta, LinkedIn in India).",
         ],
         tip: "For experienced PMs targeting global tech company roles in India (Google, Amazon, Meta, Microsoft): these interviews are significantly harder and more structured than Indian startup PM interviews. Prepare for STAR-method behavioural questions calibrated to L4/L5/L6 expectations, analytical estimates, and product design rounds. These companies primarily hire via referrals and LinkedIn — cultivate your network at these companies 6–12 months before you are ready to apply.",
@@ -3162,7 +3162,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: 'How much does a product manager earn in India?',
-        a: "Product manager salaries in India in 2026: APM (0–2 years) at funded startups and unicorns: ₹12–25 LPA. PM (2–5 years) at unicorns (Razorpay, CRED, PhonePe, Meesho): ₹20–50 LPA. Senior PM (5–8 years): ₹40–80 LPA at unicorns, ₹50–1,00,000+ at global tech companies. Group PM / Director of Product (8+ years): ₹80–2,00,000 LPA. ESOP value at unicorns and late-stage startups can significantly exceed cash compensation — evaluate total compensation, not just base salary.",
+        a: "Product manager salaries in India in 2026: APM (0–2 years) at funded startups and unicorns: ₹12–25 LPA. PM (2–5 years) at unicorns (Razorpay, CRED, PhonePe, Meesho): ₹20–50 LPA. Senior PM (5–8 years): ₹40–80 LPA at unicorns, ₹50–100+ LPA at global tech companies. Group PM / Director of Product (8+ years): ₹80–200 LPA. ESOP value at unicorns and late-stage startups can significantly exceed cash compensation — evaluate total compensation, not just base salary.",
       },
       {
         q: 'Do I need a portfolio for a product manager job in India?',
@@ -3266,8 +3266,8 @@ export const blogPosts: BlogPost[] = [
           'Procurement/Logistics Executive (2–5 yrs): ₹7–16 LPA',
           'Operations Manager (5–10 yrs): ₹14–28 LPA (Amazon/Flipkart: ₹20–35 LPA)',
           'Supply Chain Manager / Senior Manager (8–14 yrs): ₹22–50 LPA',
-          'VP Operations / Head of Supply Chain (12+ yrs): ₹45–1,00,000+ LPA',
-          'COO (large-scale Indian conglomerate or MNC): ₹80–2,50,000+ LPA',
+          'VP Operations / Head of Supply Chain (12+ yrs): ₹45–100+ LPA',
+          'COO (large-scale Indian conglomerate or MNC): ₹80–250+ LPA',
         ],
       },
     ],
@@ -3637,8 +3637,8 @@ export const blogPosts: BlogPost[] = [
           'RBI Grade B (on joining): ₹14–17 LPA + perks',
           'Private Bank RM / Branch Manager (3–7 yrs): ₹12–25 LPA (base) + variable 30–100%',
           'Credit Analyst / Underwriter (3–6 yrs): ₹10–22 LPA at private banks/NBFCs',
-          'Investment Banking Analyst (fresh MBA): ₹20–40 LPA at domestic IB; ₹60–1,20,000 LPA at bulge bracket',
-          'Head of Retail Banking / Zonal Head (15+ yrs): ₹60–1,50,000 LPA',
+          'Investment Banking Analyst (fresh MBA): ₹20–40 LPA at domestic IB; ₹60–120 LPA at bulge bracket',
+          'Head of Retail Banking / Zonal Head (15+ yrs): ₹60–150 LPA',
         ],
       },
     ],
@@ -4238,7 +4238,7 @@ export const blogPosts: BlogPost[] = [
           'Step 2b — Upload or paste your existing resume (or your raw experience notes from Step 1). The AI compares your content against the job description.',
           'Step 2c — Review your ATS keyword gap report. The tool shows which keywords from the JD are missing from your resume. These are the specific terms you need to add.',
           'Step 2d — Use AI\'s suggested rewrites for your bullets. The tool generates alternative versions of your experience bullets with better keywords, stronger action verbs, and clearer impact statements.',
-          'Step 2e — Export your optimised resume as a clean, ATS-friendly PDF. CV Prime outputs a text-based PDF with no tables, columns, or formatting that breaks ATS parsers.',
+          'Step 2e — Export your optimised resume as a clean, ATS-friendly PDF. CV Prime outputs a text-based PDF with no tables; choose the Classic template for a single-column layout.',
         ],
       },
       {
@@ -4360,7 +4360,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'How to Use ChatGPT and CV Prime Together',
         body: 'The most effective approach for Indian job seekers in 2026 is to use ChatGPT for language improvement and CV Prime for ATS optimisation. These tools address different problems and work best in combination.',
         items: [
-          'Step 1 — Build your resume baseline in CV Prime: Use CV Prime\'s structured resume builder to enter your experience, education, skills, and projects in the correct format. The template is ATS-safe by default — no tables, columns, or graphics that break parsers.',
+          'Step 1 — Build your resume baseline in CV Prime: Use CV Prime\'s structured resume builder to enter your experience, education, skills, and projects in the correct format. Choose the Classic template for a single-column layout with no tables or graphics.',
           'Step 2 — Use ChatGPT to strengthen your language: Export your resume text and paste specific sections into ChatGPT with the prompts above. Use it to rewrite weak bullets, improve your professional summary, and remove passive voice. Paste the improved text back into CV Prime.',
           'Step 3 — Use CV Prime\'s ATS checker to score against the JD: Paste the job description you are applying for into CV Prime\'s ATS checker. See your keyword match score, missing keywords, and formatting issues. ChatGPT cannot do this step.',
           'Step 4 — Use CV Prime\'s AI tailoring to optimise keywords: CV Prime\'s AI reads the JD and your resume and rewrites your bullets to incorporate the missing keywords naturally — maintaining your voice while adding ATS-critical terms. This is different from ChatGPT\'s general rewriting.',
@@ -4451,7 +4451,7 @@ export const blogPosts: BlogPost[] = [
           'Show progression even within short stints: For each role, your bullets should show something you built, led, or changed — not just what you did. A recruiter scanning a 10-month stint looks for: did you accomplish anything? If your bullets show tangible outcomes, the short tenure becomes secondary.',
           'Do not omit short stints from your resume: Omitting a job you have listed on LinkedIn or your Provident Fund record creates a discrepancy that surfaces in background verification. It is far safer to include the role with strong bullets than to create a gap or mismatch. Background verification in India is increasingly thorough.',
         ],
-        tip: 'Use CV Prime\'s resume builder to create a clean, ATS-formatted resume where your Experience section groups your stints logically. The tool\'s single-column ATS-safe template ensures your multi-job history is parsed correctly — not garbled into a confusing sequence by ATS table-reading errors.',
+        tip: 'Use CV Prime\'s resume builder to create a clean, ATS-formatted resume where your Experience section groups your stints logically. Pick the single-column Classic template so a multi-job history reads top to bottom, with less risk of an ATS mixing up the order.',
       },
       {
         heading: 'How to Answer "Why Did You Leave So Quickly?" in Interviews',

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 const features = [
   { feature: 'ATS score against a specific JD', cvPrime: 'yes', rival: 'no', note: 'CV Prime gives a 0–100 ATS score with keyword gaps for each job description; Overleaf is a LaTeX editor with no ATS analysis at all.' },
-  { feature: 'ATS-safe layout by default', cvPrime: 'yes', rival: 'limited', note: 'CV Prime templates are single-column and parser-safe. Many popular LaTeX resume templates (deedy, two-column styles) are read out of order by ATS parsers.' },
+  { feature: 'ATS-safe layout by default', cvPrime: 'yes', rival: 'limited', note: 'CV Prime\'s free Classic template is single-column. Many popular LaTeX resume templates (deedy, two-column styles) are read out of order by ATS parsers.' },
   { feature: 'AI tailoring & bullet rewriting', cvPrime: 'yes', rival: 'no', note: 'CV Prime rewrites bullets and injects JD keywords automatically; Overleaf has no AI — you write and edit all content by hand in LaTeX.' },
   { feature: 'No code / learning curve', cvPrime: 'yes', rival: 'no', note: 'CV Prime is a visual editor anyone can use. Overleaf requires learning LaTeX syntax to edit anything beyond filling a template.' },
   { feature: 'Text-based, selectable PDF', cvPrime: 'yes', rival: 'yes', note: 'Both export real text PDFs (not images). The ATS risk with LaTeX is layout/column order, not text extraction.' },
@@ -41,7 +41,7 @@ const features = [
 const faqs = [
   {
     q: 'Is a LaTeX (Overleaf) resume ATS-friendly?',
-    a: 'It can be, but many popular LaTeX resume templates are not. LaTeX itself produces a clean, text-based PDF, so text extraction is fine. The problem is layout: the most popular LaTeX resume templates on Overleaf (such as deedy-resume and other two-column styles) place content in side-by-side columns, which most ATS parsers read in the wrong order — scrambling your experience and skills. If you use a strictly single-column LaTeX template and standard section headings, it can pass; but you get no ATS score to confirm it. CV Prime uses single-column, parser-safe templates and gives you a 0–100 ATS score against the specific job description so you know it passes before applying.',
+    a: 'It can be, but many popular LaTeX resume templates are not. LaTeX itself produces a clean, text-based PDF, so text extraction is fine. The problem is layout: the most popular LaTeX resume templates on Overleaf (such as deedy-resume and other two-column styles) place content in side-by-side columns, which most ATS parsers read in the wrong order — scrambling your experience and skills. If you use a strictly single-column LaTeX template and standard section headings, it can pass; but you get no ATS score to confirm it. CV Prime has a free single-column template (Classic) and gives you a 0–100 match score against the specific job description before you apply.',
   },
   {
     q: 'Should I use Overleaf or CV Prime for my resume?',
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: 'Why do engineering freshers in India use Overleaf for resumes?',
-    a: 'LaTeX resume templates look polished and are popular in engineering and academic circles, and Overleaf makes LaTeX accessible in the browser for free. The catch is that many of these templates are two-column and visually dense, which can hurt ATS parsing for the corporate and product-company roles freshers actually apply to. A common, costly mistake is a beautiful LaTeX resume that the ATS reads incorrectly. CV Prime gives freshers an equally clean look that is guaranteed single-column and ATS-readable, plus AI help to turn projects into quantified bullets.',
+    a: 'LaTeX resume templates look polished and are popular in engineering and academic circles, and Overleaf makes LaTeX accessible in the browser for free. The catch is that many of these templates are two-column and visually dense, which can hurt ATS parsing for the corporate and product-company roles freshers actually apply to. A common, costly mistake is a beautiful LaTeX resume that the ATS reads incorrectly. CV Prime gives freshers a clean single-column template (Classic, free), plus AI help to turn projects into quantified bullets.',
   },
   {
     q: 'Is CV Prime free like Overleaf?',
@@ -104,7 +104,7 @@ export default function CvPrimeVsOverleafPage(): JSX.Element {
               </div>
               <ul className="mt-5 space-y-2 text-sm text-slate-300">
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> 0–100 ATS score against any job description</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Single-column, parser-safe templates by default</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Free single-column template (Classic)</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> AI tailoring and bullet rewriting — no code</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Cover letter generator and job tracker included</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> ₹999 one-time, India-calibrated guidance</li>

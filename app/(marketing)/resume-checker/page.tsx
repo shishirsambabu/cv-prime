@@ -124,7 +124,7 @@ const faqs = [
   },
   {
     q: 'Does the resume checker work for all industries?',
-    a: 'Yes. CV Prime\'s resume checker has been tested across IT, BFSI, consulting, manufacturing, healthcare, marketing, sales, and operations roles in India. It understands both Indian and global resume conventions and keyword patterns.',
+    a: 'Yes. You can paste a job description from any field, including IT, BFSI, consulting, manufacturing, healthcare, marketing, sales, and operations, and CV Prime\'s resume checker compares your resume with it. It understands both Indian and global resume conventions and keyword patterns.',
   },
 ];
 

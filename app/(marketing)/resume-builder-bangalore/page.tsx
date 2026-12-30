@@ -41,7 +41,6 @@ const bangaloreCompanies = [
   { name: 'Zomato', sector: 'FoodTech' },
   { name: 'PhonePe', sector: 'Fintech' },
   { name: 'CRED', sector: 'Fintech' },
-  { name: 'leading fintechs', sector: 'Payments' },
   { name: 'Infosys', sector: 'IT Services' },
   { name: 'Wipro', sector: 'IT Services' },
   { name: 'Freshworks', sector: 'SaaS' },
@@ -88,7 +87,7 @@ const faqs = [
   },
   {
     q: 'Should I include my GitHub profile on a Bangalore tech resume?',
-    a: 'Absolutely. For software engineers, data scientists, and DevOps engineers applying to Bangalore companies, a GitHub profile with active contributions is expected. Include your GitHub URL in the contact section and reference specific repositories in your projects or experience bullets. Companies like leading fintechs, CRED, and Freshworks actively review GitHub profiles before interviews.',
+    a: 'Absolutely. For software engineers, data scientists, and DevOps engineers applying to Bangalore companies, a GitHub profile with active contributions is expected. Include your GitHub URL in the contact section and reference specific repositories in your projects or experience bullets. Interviewers may look at it before they speak to you, so keep your pinned repositories current.',
   },
   {
     q: 'How do I tailor my resume for Bangalore startup vs MNC applications?',

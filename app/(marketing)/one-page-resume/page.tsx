@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: 'What is the best one-page resume format for India?',
-    a: 'A clean single-column or simple two-column layout with 10–11pt body text, 0.5in margins, and clear section headings. Avoid tables, text boxes, graphics, and headers/footers (which ATS systems often fail to parse). CV Prime\'s Minimal and Classic templates are designed for one-page formats and are tested for ATS compatibility.',
+    a: 'A clean single-column or simple two-column layout with 10–11pt body text, 0.5in margins, and clear section headings. Avoid tables, text boxes, graphics, and headers/footers (which ATS systems often fail to parse). CV Prime\'s Classic template is single-column, and Minimal is a compact two-column layout. Both are free.',
   },
 ];
 

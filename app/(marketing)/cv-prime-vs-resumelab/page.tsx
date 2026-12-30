@@ -128,7 +128,7 @@ const features = [
     feature: 'Resume templates',
     cvPrime: 'yes',
     resumelab: 'yes',
-    note: 'Both platforms offer professional resume templates. CV Prime has 8 ATS-tested templates; ResumeLab has a broader template library.',
+    note: 'Both platforms offer professional resume templates. CV Prime has 8 text-based templates, 3 of them free; ResumeLab has a broader template library.',
   },
   {
     feature: 'CV upload & parse (PDF/DOCX)',

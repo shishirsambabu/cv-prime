@@ -29,7 +29,7 @@ const features = [
   { feature: 'ATS score against a specific JD', cvPrime: 'yes', rival: 'no', note: 'CV Prime scores your resume 0–100 against the job description with keyword gaps; FlowCV is a builder and does not score your resume against a JD.' },
   { feature: 'AI tailoring & bullet rewriting', cvPrime: 'yes', rival: 'limited', note: 'CV Prime rewrites bullets and injects JD keywords automatically; FlowCV offers some AI text help but no full JD-based tailoring with re-scoring.' },
   { feature: 'Clean PDF, no watermark', cvPrime: 'yes', rival: 'yes', note: 'Both export clean, watermark-free PDFs — a genuine FlowCV strength. CV Prime gives 3 free, then unlimited on one-time Pro.' },
-  { feature: 'ATS-safe templates', cvPrime: 'yes', rival: 'limited', note: 'CV Prime templates are all single-column and parser-safe; some FlowCV layouts use columns/sidebars that can affect ATS parsing.' },
+  { feature: 'ATS-safe templates', cvPrime: 'yes', rival: 'limited', note: 'Both have some layouts with columns or sidebars, which can affect ATS parsing. CV Prime\'s Classic template is single-column and free.' },
   { feature: 'Cover letter generator', cvPrime: 'yes', rival: 'limited', note: 'CV Prime generates a JD-tailored AI cover letter; FlowCV provides cover letter formatting but not full AI generation against a JD.' },
   { feature: 'Job application tracker', cvPrime: 'yes', rival: 'no', note: 'CV Prime includes a job tracker; FlowCV is focused on document building.' },
   { feature: 'India-specific guidance', cvPrime: 'yes', rival: 'no', note: 'CV Prime is calibrated for Indian ATS, recruiters, salaries, and conventions; FlowCV is a global, US-oriented tool.' },
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Are FlowCV templates ATS-friendly?',
-    a: 'FlowCV\'s templates are cleaner and more parser-friendly than typical graphic builders, but some layouts use columns or sidebars that can still cause ATS reading-order issues depending on the system. The safest approach for heavily screened roles is a strict single-column layout — which is what all CV Prime templates use by default. With CV Prime you can also confirm parse-safety by checking your ATS score before applying.',
+    a: 'FlowCV\'s templates are cleaner and more parser-friendly than typical graphic builders, but some layouts use columns or sidebars that can still cause ATS reading-order issues depending on the system. The safest approach for heavily screened roles is a strict single-column layout — which is what CV Prime\'s free Classic template uses. With CV Prime you can also check your keyword match against the job description before applying.',
   },
   {
     q: 'Can I move my FlowCV resume to CV Prime?',
@@ -104,7 +104,7 @@ export default function CvPrimeVsFlowCVPage(): JSX.Element {
               <ul className="mt-5 space-y-2 text-sm text-slate-300">
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> 0–100 ATS score against any job description</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> AI tailoring + bullet rewriting to the JD</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Single-column, parser-safe templates</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Free single-column template (Classic)</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> Cover letter generator + job tracker</li>
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-600" /> ₹999 one-time, UPI, India-calibrated</li>
               </ul>

@@ -171,7 +171,7 @@ export default function AtsSystemPage({ params }: { params: { system: string } }
             Build a resume {system.shortName} parses correctly
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            CV Prime generates ATS-safe, single-column resumes with clean structured sections, then scores your match against any job description before you apply.
+            CV Prime creates text-based resumes with standard headings, including a free single-column template (Classic), then scores your match against any job description before you apply.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link

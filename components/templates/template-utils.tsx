@@ -13,6 +13,8 @@ export interface TemplateProps {
   data: CVData;
   forExport?: boolean;
   highlight?: HighlightConfig;
+  /** Thumbnail of sample data: the name is not the page's heading, so it is not an h1. */
+  decorative?: boolean;
 }
 
 export type TemplateVariant =
@@ -54,6 +56,7 @@ interface TemplateTheme {
    * preview only; printed on a CV sent to a recruiter they are an error.
    */
   hidePlaceholders?: boolean;
+  decorative?: boolean;
 }
 
 type SidebarThemeOverrides = Pick<
@@ -629,7 +632,7 @@ function Header({
   return (
     <header className={cn('break-inside-avoid', theme.headerClassName)}>
       <Placeholderable
-        as="h1"
+        as={theme.decorative ? 'p' : 'h1'}
         className={theme.nameClassName}
         value={data.personal.name}
         placeholder="Your name"
@@ -780,10 +783,12 @@ function StandardLayout({
 }
 
 export function createTemplate(variant: TemplateVariant): (props: TemplateProps) => JSX.Element {
-  return function Template({ data, highlight, forExport }: TemplateProps): JSX.Element {
-    const theme: TemplateTheme = forExport
-      ? { ...templateThemes[variant], hidePlaceholders: true }
-      : templateThemes[variant];
+  return function Template({ data, highlight, forExport, decorative }: TemplateProps): JSX.Element {
+    const theme: TemplateTheme = {
+      ...templateThemes[variant],
+      hidePlaceholders: forExport,
+      decorative,
+    };
 
     return (
       <article

@@ -56,7 +56,7 @@ const faqSchema = {
       name: 'Will my resume pass ATS with CV Prime?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'CV Prime is specifically designed to produce ATS-passing resumes. Every template uses single-column layouts with no tables, text boxes, or graphics that break ATS parsing. The AI keyword matching ensures your resume mirrors the critical terms from the job description. The live ATS score (0–100) shows your current match rate before you submit. CV Prime is calibrated against Taleo, iCIMS, Greenhouse, Workday, and Naukri ATS — the most common systems used by Indian and global employers.',
+        text: 'CV Prime is specifically designed to produce ATS-passing resumes. Every template uses selectable text with no tables, text boxes, or images, and Classic (free) is single-column. The AI keyword matching ensures your resume mirrors the critical terms from the job description. The live ATS score (0–100) shows your current match rate before you submit. CV Prime is calibrated against Taleo, iCIMS, Greenhouse, Workday, and Naukri ATS — the most common systems used by Indian and global employers.',
       },
     },
     {
@@ -127,7 +127,7 @@ const features = [
   {
     icon: CheckCircle2,
     heading: 'ATS-safe templates',
-    body: 'Every CV Prime template uses single-column layout with no tables, columns, text boxes, or graphics. Clean formatting that every ATS can parse — including Taleo, iCIMS, Greenhouse, Workday, and Naukri ATS.',
+    body: 'Every CV Prime template exports selectable text with no tables, text boxes, or images. Classic (free) and Academic (Pro) are fully single-column, the simplest layout for an ATS to read.',
   },
   {
     icon: Zap,

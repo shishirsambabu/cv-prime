@@ -26,6 +26,19 @@ const BANNED: RegExp[] = [
   /4\.8(<\/span>)?\/5|Member rating/i,
   /what (indian )?job seekers say/i,
   /const testimonial/i,
+  // City pages: company counts, average salaries and employer-specific ATS calibration without a source.
+  /stat: '[\d,]+\+', label: '[^']*(companies|firms|startups)/i,
+  /label: 'average [^']*salary/i,
+  /calibrated for the (ATS|resume) formats[^<]* used by these/i,
+  /\d+\+ IT-specific keywords/i,
+  // Template claims. Only Classic and Academic are single-column (see templateLayouts.test.tsx),
+  // and there is no record of the templates being run through any ATS.
+  /(all|every) (8 )?CV Prime templates? (use|uses|is|are) (built )?single-column/i,
+  /templates are (all )?single-column|every template (is|uses|exports) single-column|templates, all single-column/i,
+  /ATS-tested|tested (all 8 templates|against real ATS)|templates are (all |specifically )*(designed and )?tested/i,
+  /shortlisted at Google/i,
+  // LPA is already in lakhs, so "₹50–2,00,000 LPA" is a formatting slip for ₹50–200 LPA.
+  /\d,\d0,000\+? LPA/,
   /(commands?|adds|pays?|earns?|salary offers by) (an? )?\+?\d+[–-]\d+(%|x|×)/i,
 ];
 

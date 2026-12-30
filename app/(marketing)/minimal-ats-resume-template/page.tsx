@@ -30,12 +30,12 @@ export const metadata: Metadata = {
 };
 
 const templates = [
-  { name: 'Minimal', tier: 'Free', audience: 'Analyst, manager, generalist', why: 'A quiet, content-first system with generous whitespace — the purest minimal look, built to keep the parser and the recruiter focused on your achievements.' },
+  { name: 'Minimal', tier: 'Free', audience: 'Analyst, manager, generalist', why: 'A quiet, content-first layout with generous whitespace. Sections sit in two compact columns; choose Classic if you need a single column.' },
   { name: 'Classic', tier: 'Free', audience: 'Consulting, finance, operations', why: 'A formal, restrained single-column serif layout — minimal in spirit, conservative in tone, and one of the safest choices for ATS screening.' },
 ];
 
 const why = [
-  { icon: AlignLeft, title: 'Maximum parseability', body: 'No columns, icons, charts, or decoration means nothing for the ATS to trip over. Minimal templates are some of the safest formats for getting read correctly by screening software.' },
+  { icon: AlignLeft, title: 'Maximum parseability', body: 'No icons, charts, tables, or decoration leaves less for an ATS to misread. For heavily screened roles, use Classic: it is also single-column.' },
   { icon: Eye, title: 'Recruiters scan it faster', body: 'With nothing competing for attention, a minimal layout guides the recruiter straight to your title, skills, and quantified results in the 6–10 seconds they spend on the first pass.' },
   { icon: Minus, title: 'Content carries the weight', body: 'When the design steps back, your bullets have to be strong — which is exactly how recruiters and ATS both evaluate you. CV Prime\'s AI makes sure the content earns it.' },
 ];
@@ -51,7 +51,7 @@ const tips = [
 const faqs = [
   {
     q: 'Is a minimal resume template good for ATS?',
-    a: 'Yes — minimal templates are among the best for ATS. Because they avoid columns, tables, icons, graphics, and decorative fonts, there is nothing for the parser to misread, so your content is extracted cleanly and ranked accurately. CV Prime\'s Minimal and Classic templates pair that parser-safe simplicity with clean typography and whitespace, so the resume looks intentional and professional rather than plain.',
+    a: 'Yes — minimal templates are among the best for ATS. Because they avoid tables, icons, graphics, and decorative fonts, there is less for the parser to misread. CV Prime\'s Classic template is single-column, the simplest layout to parse; Minimal uses two compact columns. Both use selectable text, clean typography and whitespace, so the resume looks intentional and professional rather than plain.',
   },
   {
     q: 'What is a minimal resume template?',
@@ -105,7 +105,7 @@ export default function MinimalATSResumeTemplatePage(): JSX.Element {
             A minimal resume template that&apos;s built for the ATS
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Clean lines, generous whitespace, zero graphics — a minimal layout that the ATS reads flawlessly and recruiters scan in seconds. Fill it with AI, score it against your JD, and export clean.
+            Clean lines, generous whitespace, zero graphics — a minimal, text-based layout that recruiters can scan in seconds. Fill it with AI, score it against your JD, and export clean.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/signup?next=/ai-cv" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-base font-bold text-brand-foreground transition hover:bg-brand-strong">
@@ -222,7 +222,7 @@ export default function MinimalATSResumeTemplatePage(): JSX.Element {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">Less template. More signal.</h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            Build a clean, minimal resume the ATS reads perfectly and recruiters love. Free to start.
+            Build a clean, minimal, text-based resume. Free to start.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-10 py-4 text-base font-bold text-brand-foreground hover:bg-brand-strong transition">
             Build a minimal resume free
@@ -231,7 +231,7 @@ export default function MinimalATSResumeTemplatePage(): JSX.Element {
         </div>
       </section>
 
-      <StickyCTA label="Build a minimal resume free" message="Clean, content-first, ATS-perfect minimal template — free" />
+      <StickyCTA label="Build a minimal resume free" message="Clean, content-first, text-based minimal template — free" />
     </main>
   );
 }

@@ -72,7 +72,7 @@ const faqSchema = {
       name: 'Will my ATS-optimised resume look good to human recruiters too?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. ATS-optimised and visually professional are not opposites — they just mean different things. CV Prime\'s templates are clean, well-structured, and easy to scan. They avoid design elements that break ATS parsers (tables, columns, graphics) but still look polished and professional. Our most popular template has been shortlisted at Google, Amazon, and leading fintechs.',
+        text: 'Yes. ATS-optimised and visually professional are not opposites — they just mean different things. CV Prime\'s templates are clean, well-structured, and easy to scan. They avoid tables and images, which often break ATS parsers, but still look polished and professional. If you want the simplest layout to parse, Classic is single-column and free.',
       },
     },
   ],
@@ -100,7 +100,7 @@ const atsFeatures = [
   {
     icon: Shield,
     title: 'ATS-safe formatting',
-    body: 'Every template uses single-column, table-free layouts that ATS parsers read correctly. No design elements that break automated screening.',
+    body: 'Every template exports selectable text under standard headings, with no tables or images. For the simplest layout to parse, pick Classic: it is single-column and free.',
   },
   {
     icon: Target,
@@ -138,7 +138,7 @@ const faqs = [
   },
   {
     q: 'Will my ATS-optimised resume look good to human recruiters too?',
-    a: "Yes. ATS-optimised and visually professional aren't opposites. CV Prime templates are clean, well-structured, and easy to scan — they avoid ATS-breaking design elements but still look polished. Our most popular template has been shortlisted at Google, Amazon, and leading fintechs.",
+    a: "Yes. ATS-optimised and visually professional aren't opposites. CV Prime templates are clean, well-structured, and easy to scan — they avoid tables and images, which often break ATS parsers, but still look polished. If you want the simplest layout to parse, Classic is single-column and free.",
   },
 ];
 
@@ -239,7 +239,7 @@ export default function ATSResumeBuilderPage(): JSX.Element {
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {[
-              { step: '1', title: 'Choose an ATS-safe template', body: 'All CV Prime templates use single-column, parsing-compliant layouts. No columns, tables, or graphics that confuse ATS parsers.' },
+              { step: '1', title: 'Choose an ATS-safe template', body: 'Start with Classic if the role is heavily screened: it is single-column and free. No template uses tables or images.' },
               { step: '2', title: 'Paste the job description', body: 'CV Prime scans the JD and highlights every keyword your resume is missing — ranked by importance and frequency.' },
               { step: '3', title: 'Build with AI keyword guidance', body: 'As you write, AI suggests keyword insertions and rewrites weak bullets into quantified, ATS-optimised achievements.' },
               { step: '4', title: 'Check your ATS score and export', body: 'Get a 0–100 ATS score with section-level feedback. When you hit your target, download a recruiter-ready PDF.' },
