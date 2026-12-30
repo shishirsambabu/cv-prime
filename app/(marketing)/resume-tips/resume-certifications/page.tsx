@@ -233,7 +233,7 @@ export default function ResumeCertificationsPage(): JSX.Element {
             {[
               { title: 'Credibility signal', body: 'A proctored exam certification (AWS, CFA, PMP) signals discipline and verified knowledge — especially important when switching industries or applying to MNCs.' },
               { title: 'Fresher advantage', body: 'With limited work experience, certifications from Google, Cisco, or IBM demonstrate hands-on skill. They can substitute for 1–2 years of experience in screening.' },
-              { title: 'Salary leverage', body: 'Candidates with relevant certifications command 10–25% higher offers in tech and finance roles in India, according to Naukri salary data.' },
+              { title: 'Salary leverage', body: 'A certification the job description asks for gives you a concrete point to raise in a salary discussion, especially in tech and finance roles.' },
             ].map((card) => (
               <div key={card.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <p className="font-display text-base font-bold">{card.title}</p>

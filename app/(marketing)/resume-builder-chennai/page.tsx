@@ -3,11 +3,13 @@ import type { Metadata } from 'next';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks';
+import { CityHiringStats } from '@/components/marketing/CityHiringStats';
+import { citySalaryFaq } from '@/lib/citySalaryFaq';
 
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Chennai — Free CV Maker for IT, Auto & Manufacturing Jobs',
   description:
-    'Build an ATS-optimised resume for Chennai jobs. CV Prime\'s AI resume builder is tailored for Chennai\'s IT services, automotive, and manufacturing sectors. Free to start — used by professionals at HCL, Cognizant, Zoho, and Hyundai.',
+    'Build an ATS-optimised resume for Chennai jobs. CV Prime\'s AI resume builder is tailored for Chennai\'s IT services, automotive, and manufacturing sectors. Free to start — for roles at employers like HCL, Cognizant, Zoho, and Hyundai.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-chennai' },
   keywords: [
     'resume builder chennai',
@@ -47,13 +49,13 @@ const chennaiCompanies = [
   { name: 'La Opala', sector: 'FMCG / Manufacturing' },
 ];
 
-const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹55L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Mechanical Engineer', salaryRange: '₹3.5L – ₹25L+', growth: 'High', slug: 'mechanical-engineer' },
-  { role: 'QA Engineer', salaryRange: '₹3.5L – ₹22L+', growth: 'High', slug: 'qa-engineer' },
-  { role: 'Civil Engineer', salaryRange: '₹3.5L – ₹20L+', growth: 'Moderate', slug: 'civil-engineer' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', growth: 'High', slug: 'operations-manager' },
+const targetRoles = [
+  { role: 'Software Engineer', slug: 'software-engineer' },
+  { role: 'Mechanical Engineer', slug: 'mechanical-engineer' },
+  { role: 'QA Engineer', slug: 'qa-engineer' },
+  { role: 'Civil Engineer', slug: 'civil-engineer' },
+  { role: 'Data Analyst', slug: 'data-analyst' },
+  { role: 'Operations Manager', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -88,10 +90,7 @@ const faqs = [
     q: 'How do I write a strong resume for L&T or engineering companies in Chennai?',
     a: 'L&T and infrastructure engineering companies prioritise: P&L ownership, project execution track record (budget, timeline, scope), HSE metrics (LTIFR, near-miss rates), cross-functional team leadership, and vendor management. Include the scale of projects you have managed: "Executed ₹85Cr residential project with 200-member workforce, delivered 6 weeks ahead of schedule." L&T uses Taleo ATS — ensure your resume is in a clean single-column format without tables.',
   },
-  {
-    q: 'What is the salary range for software engineers in Chennai?',
-    a: 'Chennai software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹8L (IT services) or ₹8L–₹15L (product companies like Zoho/Freshworks). Mid-level / 2–5 years: ₹8L–₹22L. Senior / 5–8 years: ₹18L–₹40L. Principal / architect level: ₹35L–₹65L+. Zoho and Freshworks pay the highest in Chennai; traditional IT services firms pay at the lower end of the range but offer more stability and structured growth.',
-  },
+  citySalaryFaq('Chennai', 'chennai'),
   {
     q: 'Can freshers from Tamil Nadu engineering colleges use CV Prime?',
     a: 'Yes. CV Prime works well for freshers from Anna University-affiliated colleges, NIT Trichy, IIT Madras, and other Tamil Nadu engineering institutions. For campus placement-targeted resumes, CV Prime formats education credentials (CGPA, branch, year of passing) prominently, highlights academic projects and internships, and formats the skills section to match the keywords screened during mass recruitment drives at top Chennai IT companies.',
@@ -166,27 +165,13 @@ export default function ResumeBuilderChennaiPage(): JSX.Element {
       </section>
 
       {/* Stats */}
-      <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
-          {[
-            { stat: '300+', label: 'IT companies on OMR alone' },
-            { stat: '#3', label: 'largest automotive manufacturing hub in India' },
-            { stat: '₹6L+', label: 'average IT services salary in Chennai' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
-          ].map((item) => (
-            <div key={item.label} className="min-w-[140px]">
-              <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
-              <p className="mt-1 max-w-[160px] text-xs leading-5 text-slate-400">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CityHiringStats />
 
       {/* Top companies */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Chennai</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the ATS formats used by these Chennai employers.</p>
+          <p className="mt-3 text-slate-400">Paste a job description from any of these employers and CV Prime checks your resume against its keywords.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {chennaiCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -198,25 +183,19 @@ export default function ResumeBuilderChennaiPage(): JSX.Element {
         </div>
       </section>
 
-      {/* In-demand roles */}
+      {/* Roles to target */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Chennai — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Roles to target in Chennai</h2>
           <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Chennai&apos;s job market in one click.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inDemandRoles.map((r) => (
+            {targetRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/resume-builder/${r.slug}`}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand hover:shadow-md"
               >
-                <div className="flex items-start justify-between">
-                  <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : r.growth === 'High' ? 'bg-blue-100 text-blue-700' : 'bg-white/[0.05] text-slate-300'}`}>
-                    {r.growth} demand
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
+                <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
                   Build this resume <ArrowRight className="h-3 w-3" />
                 </p>

@@ -8,7 +8,7 @@ import type { FaqEntry } from '@/components/marketing/FaqSection';
 
 export const metadata: Metadata = {
   title: 'LinkedIn Headline Examples for Indian Professionals — 2026',
-  description: 'Free LinkedIn headline examples for 35 job roles in India. Keyword-rich templates and tips to help you attract recruiters and rank higher in LinkedIn search.',
+  description: 'Free LinkedIn headline examples for 51 job roles in India. Keyword-rich templates and tips to help you attract recruiters and rank higher in LinkedIn search.',
   alternates: { canonical: 'https://cv-prime.in/linkedin-headline' },
   openGraph: {
     title: 'LinkedIn Headline Examples for Indian Professionals — 2026 | CV Prime',

@@ -117,7 +117,7 @@ export default function ResumeBulletPointsPage(): JSX.Element {
             How to write resume bullet points — the formula + 20 real examples
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-            Your bullet points are the most important part of your resume. Recruiters spend 6 seconds on initial review — and 80% of that time is reading bullets. Learn the exact formula and see how it looks across 10 roles.
+            Your bullet points are the most important part of your resume. Recruiters skim on the first pass, so each bullet has to make its point quickly. Learn the exact formula and see how it looks across 10 roles.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-brand-foreground hover:bg-brand-strong transition">
             Rewrite my bullets with AI <ArrowRight className="h-4 w-4" />

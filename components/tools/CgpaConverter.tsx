@@ -31,8 +31,10 @@ export function CgpaConverter(): JSX.Element {
   const [value, setValue] = useState('');
 
   const num = parseFloat(value);
-  const m = parseFloat(mult) || 9.5;
-  const valid = !Number.isNaN(num) && num >= 0 && (mode === 'toPct' ? num <= 10 : num <= 100);
+  const m = parseFloat(mult);
+  // An empty or zero multiplier used to be replaced by 9.5 without saying so.
+  const multValid = formula !== 'custom' || m > 0;
+  const valid = multValid && !Number.isNaN(num) && num >= 0 && (mode === 'toPct' ? num <= 10 : num <= 100);
 
   let output = '';
   if (valid) {
@@ -118,7 +120,9 @@ export function CgpaConverter(): JSX.Element {
         </p>
         {!valid && value ? (
           <p className="mt-2 text-xs text-amber-300">
-            Enter a valid {mode === 'toPct' ? 'CGPA between 0 and 10' : 'percentage between 0 and 100'}.
+            {multValid
+              ? `Enter a valid ${mode === 'toPct' ? 'CGPA between 0 and 10' : 'percentage between 0 and 100'}.`
+              : 'Enter a multiplier greater than 0.'}
           </p>
         ) : null}
       </div>

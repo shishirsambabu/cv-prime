@@ -34,7 +34,7 @@ const features = [
   { feature: 'Free tier (clean PDF export)', cvPrime: 'yes', competitor: 'no', note: 'CV Prime free plan includes 3 watermark-free PDF exports; Resume Genius requires a paid subscription to download' },
   { feature: 'INR pricing (India)', cvPrime: 'yes', competitor: 'no', note: 'CV Prime is ₹999 one-time; Resume Genius charges in USD (≈₹660–2,000/month equivalent)' },
   { feature: 'UPI and Indian payment methods', cvPrime: 'yes', competitor: 'no', note: 'CV Prime accepts UPI, net banking, and Indian debit/credit cards securely' },
-  { feature: 'India-specific CV guides', cvPrime: 'yes', competitor: 'no', note: 'CV Prime has 35 India-specific role guides; Resume Genius content is US-focused' },
+  { feature: 'India-specific CV guides', cvPrime: 'yes', competitor: 'no', note: 'CV Prime has 51 India-specific role guides; Resume Genius content is US-focused' },
   { feature: 'Job application tracker', cvPrime: 'yes', competitor: 'no', note: 'CV Prime includes a built-in job tracker; Resume Genius has no tracking feature' },
   { feature: 'CV upload & parse (PDF/DOCX)', cvPrime: 'yes', competitor: 'yes', note: 'Both support importing an existing resume for editing' },
   { feature: 'PDF export without watermark', cvPrime: 'free (3)', competitor: 'paid only', note: 'CV Prime gives 3 free clean exports; Resume Genius watermarks or blocks free downloads' },
@@ -359,7 +359,7 @@ export default function CvPrimeVsResumeGeniusPage(): JSX.Element {
               '@type': 'BreadcrumbList',
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cv-prime.in' },
-                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/templates' },
+                { '@type': 'ListItem', position: 2, name: 'Compare', item: 'https://cv-prime.in/compare' },
                 { '@type': 'ListItem', position: 3, name: 'CV Prime vs Resume Genius', item: 'https://cv-prime.in/cv-prime-vs-resume-genius' },
               ],
             },

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { CopyTextButton } from '@/components/tools/CopyTextButton';
 
 const WIDGETS = [
   {
@@ -29,19 +29,8 @@ function buildCode(w: (typeof WIDGETS)[number]): string {
 
 export function EmbedCodeBox(): JSX.Element {
   const [active, setActive] = useState(0);
-  const [copied, setCopied] = useState(false);
   const widget = WIDGETS[active] ?? WIDGETS[0];
   const code = buildCode(widget);
-
-  async function copy(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
 
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-sm sm:p-8">
@@ -50,7 +39,7 @@ export function EmbedCodeBox(): JSX.Element {
           <button
             key={w.key}
             type="button"
-            onClick={() => { setActive(i); setCopied(false); }}
+            onClick={() => setActive(i)}
             className={`rounded-full px-4 py-2 text-sm font-bold transition ${i === active ? 'bg-brand text-brand-foreground' : 'bg-white/[0.05] text-slate-300 hover:bg-white/10 hover:text-white'}`}
           >
             {w.label}
@@ -61,13 +50,12 @@ export function EmbedCodeBox(): JSX.Element {
       <div className="mt-5">
         <div className="flex items-center justify-between">
           <p className="text-sm font-bold text-slate-200">Copy this embed code</p>
-          <button
-            type="button"
-            onClick={copy}
+          <CopyTextButton
+            key={widget.key}
+            text={code}
+            label="Copy code"
             className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-brand-foreground transition hover:bg-brand-strong"
-          >
-            {copied ? <><Check className="h-3.5 w-3.5" /> Copied</> : <><Copy className="h-3.5 w-3.5" /> Copy code</>}
-          </button>
+          />
         </div>
         <pre className="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-slate-950 p-4 text-xs leading-5 text-slate-100">
           <code>{code}</code>

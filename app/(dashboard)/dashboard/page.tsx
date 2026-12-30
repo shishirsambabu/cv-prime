@@ -17,6 +17,7 @@ import { CVCard } from '@/components/dashboard/CVCard';
 import { createClient } from '@/lib/supabase/server';
 import { upgradeToPro } from '@/lib/plan';
 import { getCashfreeEnvironment } from '@/lib/cashfree';
+import { asRecord, asString, orderBelongsToUser } from '@/lib/cashfreeOrder';
 import { readPlanUsage } from '@/lib/readProfile';
 import { normalizeTemplateId } from '@/lib/templateId';
 import type { Database } from '@/types/database.types';
@@ -29,29 +30,6 @@ const CASHFREE_API_VERSION = process.env.CASHFREE_API_VERSION ?? '2023-08-01';
 const IS_PROD = getCashfreeEnvironment() !== 'sandbox';
 const CASHFREE_BASE = IS_PROD ? 'https://api.cashfree.com/pg' : 'https://sandbox.cashfree.com/pg';
 const SUCCESS_PAYMENT_STATUSES = new Set(['SUCCESS', 'PAID', 'CAPTURED', 'COMPLETED']);
-
-function asRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
-
-function asString(value: unknown): string | null {
-  if (typeof value === 'string' && value.length > 0) return value;
-  if (typeof value === 'number') return String(value);
-  return null;
-}
-
-function normalizeCustomerId(userId: string): string {
-  return userId.replace(/-/g, '').slice(0, 36);
-}
-
-function orderBelongsToUser(order: Record<string, unknown>, userId: string): boolean {
-  const tags = asRecord(order.order_tags);
-  const customer = asRecord(order.customer_details);
-  const tagUserId = asString(tags.userId ?? tags.user_id);
-  const customerId = asString(customer.customer_id);
-
-  return tagUserId === userId || customerId === normalizeCustomerId(userId);
-}
 
 async function fetchBillingJson(path: string): Promise<unknown | null> {
   const res = await fetch(`${CASHFREE_BASE}${path}`, {
@@ -202,7 +180,8 @@ export default async function DashboardPage({
       {paymentPending && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-6 py-4">
           <p className="text-sm font-bold text-amber-900">
-            Payment received, but Pro is still syncing. Please refresh in a minute or contact support with your order id.
+            {/* Cashfree returns here after failed and cancelled payments too. */}
+            We could not confirm your payment yet. If you were charged, Pro usually unlocks within a few minutes: refresh this page, or contact support with your order id. If the payment failed or you cancelled it, you can try again.
           </p>
         </div>
       )}

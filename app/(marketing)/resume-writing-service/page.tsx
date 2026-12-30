@@ -108,8 +108,8 @@ const serviceSchema = {
 
 const stats = [
   { value: '5 min', label: 'Average time to a complete resume' },
-  { value: '75%', label: 'Resumes never reach a human without ATS optimisation' },
-  { value: '3×', label: 'More interviews for ATS-optimised resumes' },
+  { value: '97.8%', label: 'Fortune 500 companies using an ATS (Jobscan, 2025)' },
+  { value: '0–100', label: 'ATS score against your target job description' },
   { value: '₹999', label: 'One-time vs ₹2,000–15,000 for traditional services' },
 ];
 
@@ -144,12 +144,6 @@ const comparisons = [
   { feature: 'Revisions', cvprime: 'Unlimited self-service editing', traditional: '1–2 rounds, then extra charge' },
   { feature: 'Cover letter', cvprime: 'Included in Pro plan', traditional: 'Separate charge (₹500–3,000)' },
   { feature: 'ATS score visibility', cvprime: '0–100 live score', traditional: 'None' },
-];
-
-const testimonialRoles = [
-  { role: 'Software Engineer, 3 YOE', company: 'Bengaluru', text: 'Got 4 interview calls in a week after switching to a CV Prime resume. My old resume was getting zero response on LinkedIn.' },
-  { role: 'MBA Fresher', company: 'Mumbai', text: 'Used CV Prime for my campus placement. The ATS score feature made me realise my skills section was missing 6 keywords from the JD. Fixed it in 2 minutes.' },
-  { role: 'Data Analyst, 2 YOE', company: 'Hyderabad', text: 'The AI rewrote my boring bullet points into proper achievement statements. "Worked on data cleaning" became "Automated the weekly ETL pipeline, reducing 4 hours of manual work to 12 minutes." Got interviews at Flipkart and PhonePe.' },
 ];
 
 export default function ResumeWritingServicePage(): JSX.Element {
@@ -292,27 +286,6 @@ export default function ResumeWritingServicePage(): JSX.Element {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-white/[0.03] px-5 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-extrabold tracking-tight">What Indian job seekers say</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {testimonialRoles.map((t) => (
-              <div key={t.role} className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
-                <div className="flex gap-0.5 text-amber-400 mb-3">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
-                </div>
-                <p className="text-sm text-slate-300 italic">&ldquo;{t.text}&rdquo;</p>
-                <div className="mt-4">
-                  <div className="text-sm font-semibold text-slate-200">{t.role}</div>
-                  <div className="text-xs text-slate-400">{t.company}</div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

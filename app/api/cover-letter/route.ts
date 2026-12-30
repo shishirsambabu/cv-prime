@@ -96,7 +96,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const payload: Database['public']['Tables']['cover_letters']['Insert'] = {
       user_id: user.id,
       cv_id: ownedCvId,
-      title: `Cover letter - ${new Date().toLocaleDateString('en-IN')}`,
+      title: `Cover letter - ${new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
       content,
       job_description: body.data.jobDescription,
     };

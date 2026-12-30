@@ -83,7 +83,7 @@ const howToSchema = {
   totalTime: 'PT45M',
   tool: [{ '@type': 'HowToTool', name: 'CV Prime (free AI CV builder)' }],
   step: [
-    { '@type': 'HowToStep', position: 1, name: 'Choose the right CV format', text: 'Use reverse-chronological format for 95% of roles. Contact → Summary → Work Experience → Education → Skills → Certifications.', url: 'https://cv-prime.in/resume-format' },
+    { '@type': 'HowToStep', position: 1, name: 'Choose the right CV format', text: 'Use reverse-chronological format for most roles. Contact → Summary → Work Experience → Education → Skills → Certifications.', url: 'https://cv-prime.in/resume-format' },
     { '@type': 'HowToStep', position: 2, name: 'Write your contact section', text: 'Name, phone (Indian mobile), email, city, LinkedIn URL, GitHub (for tech roles). No photo, no date of birth.', url: 'https://cv-prime.in/how-to-write-a-cv' },
     { '@type': 'HowToStep', position: 3, name: 'Write your summary or objective', text: 'Experienced: 2–3 line professional summary with your strongest credential. Fresher: 2–3 line career objective with your best qualification and target role.', url: 'https://cv-prime.in/resume-tips/resume-summary' },
     { '@type': 'HowToStep', position: 4, name: 'Write your work experience', text: 'Each role: company, job title, dates, and 3–5 outcome-driven bullets using action verbs and metrics.', url: 'https://cv-prime.in/resume-tips/work-experience' },
@@ -272,10 +272,8 @@ export default function HowToWriteACVPage(): JSX.Element {
       <section className="border-b border-slate-200 bg-slate-50 px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '75%', label: 'of CVs are rejected by ATS before a human reads them' },
-            { stat: '6 sec', label: 'average time a recruiter spends on initial CV review after ATS pass' },
-            { stat: '55%', label: 'of ATS rejections are due to missing keywords — not lack of qualification' },
-            { stat: '40%', label: 'average ATS score improvement after keyword optimisation with CV Prime' },
+            { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+            { stat: '7.4 sec', label: 'average time a recruiter spends on initial CV review after ATS pass (TheLadders, 2018)' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
@@ -313,7 +311,7 @@ export default function HowToWriteACVPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">The right CV format for India 2026</h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            Use reverse-chronological format for 95% of Indian corporate and tech job applications. This is what ATS
+            Use reverse-chronological format for most Indian corporate and tech job applications. This is what ATS
             systems (Taleo, Workday, Greenhouse, Darwinbox) expect, and what Indian recruiters read most efficiently.
           </p>
 
@@ -410,8 +408,8 @@ export default function HowToWriteACVPage(): JSX.Element {
             CV formatting rules for ATS compliance
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            75% of CVs never reach a human recruiter — they are filtered out by ATS before anyone reads them. These
-            formatting rules prevent that from happening to yours.
+            An ATS rarely deletes a CV for its looks — but a layout it cannot parse leaves your experience scrambled or
+            unsearchable in the recruiter&apos;s database. These formatting rules keep yours readable.
           </p>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2">

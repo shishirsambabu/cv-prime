@@ -223,6 +223,47 @@ try {
     (await solo.getByRole('alert').filter({ hasText: 'changed in another tab' }).count()) === 0,
   );
 
+  // --- 5. A lost response must not look like another tab's edit -------------
+  // The save is stored, but its response never reaches the browser (train
+  // tunnel, 504). The next save used to be refused as a conflict.
+  await fetch(`${MOCK}/__reset?seed=1`);
+  await openEditor(solo);
+  async function hideAndShow() {
+    for (const value of ['hidden', 'visible']) {
+      await solo.evaluate((v) => {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, value);
+    }
+    await solo.waitForTimeout(1500);
+  }
+  let lost = 0;
+  const loseOnce = async (route) => {
+    if (route.request().method() !== 'PATCH' || lost > 0) return route.fallback();
+    lost += 1;
+    await route.fetch();
+    return route.abort('connectionreset');
+  };
+  await solo.route('**/api/cvs/**', loseOnce);
+  await appendTo(solo, '#personal-title', ' LOST');
+  await hideAndShow();
+  check(
+    'the save with the lost response did reach the database',
+    lost === 1 && (await storedRow()).data.personal.title.endsWith(' LOST'),
+  );
+  await appendTo(solo, '#personal-title', ' NEXT');
+  await hideAndShow();
+  check(
+    'the next save goes through',
+    (await storedRow()).data.personal.title.endsWith(' LOST NEXT'),
+    (await storedRow()).data.personal.title,
+  );
+  check(
+    'and no false conflict notice is shown',
+    (await solo.getByRole('alert').filter({ hasText: 'changed in another tab' }).count()) === 0,
+  );
+  await solo.unroute('**/api/cvs/**', loseOnce);
+
   check('no uncaught page errors', pageErrors.length === 0, pageErrors.join('\n'));
 } catch (error) {
   check('spec ran to completion', false, String(error?.stack ?? error));

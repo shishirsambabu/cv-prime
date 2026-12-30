@@ -69,7 +69,7 @@ const whyTailor = [
     body: 'One resume sent to every company matches no company. ATS software ranks you on keyword overlap with that specific JD — and a generic resume rarely clears the 70+ threshold most Indian employers set for human review.',
   },
   {
-    title: 'Tailored resumes get ~3× more callbacks',
+    title: 'Tailored resumes are easier to find',
     body: 'Recruiters and ATS both reward relevance. When your bullets mirror the exact skills and terminology in the JD, you move from "filtered out" to "shortlisted" — without changing a single true fact about your experience.',
   },
   {
@@ -176,7 +176,7 @@ export default function TailorResumePage(): JSX.Element {
       <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '3×', label: 'more callbacks from a tailored vs generic resume' },
+            { stat: '1 JD', label: 'at a time: each version is matched to one specific role' },
             { stat: '< 5 min', label: 'to tailor, score, and export per job description' },
             { stat: '0', label: 'facts invented — AI only reframes what you already have' },
             { stat: '0–100', label: 'fit score for this specific JD, with full breakdown' },

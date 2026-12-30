@@ -3,11 +3,13 @@ import type { Metadata } from 'next';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks';
+import { CityHiringStats } from '@/components/marketing/CityHiringStats';
+import { citySalaryFaq } from '@/lib/citySalaryFaq';
 
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Hyderabad — Free CV Maker for IT, Pharma & FMCG Jobs',
   description:
-    'Build an ATS-optimised resume for Hyderabad jobs. CV Prime\'s AI resume builder is tailored for Hyderabad\'s IT, pharma, and FMCG sectors. Free to start — used by professionals at Microsoft, Amazon, Dr. Reddy\'s, and Infosys.',
+    'Build an ATS-optimised resume for Hyderabad jobs. CV Prime\'s AI resume builder is tailored for Hyderabad\'s IT, pharma, and FMCG sectors. Free to start — for roles at employers like Microsoft, Amazon, Dr. Reddy\'s, and Infosys.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-hyderabad' },
   keywords: [
     'resume builder hyderabad',
@@ -47,13 +49,13 @@ const hyderabadCompanies = [
   { name: 'Accenture', sector: 'IT Consulting' },
 ];
 
-const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹5L – ₹60L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹28L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'QA Engineer', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'qa-engineer' },
-  { role: 'DevOps Engineer', salaryRange: '₹6L – ₹45L+', growth: 'Very High', slug: 'devops-engineer' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', growth: 'High', slug: 'operations-manager' },
-  { role: 'Business Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'business-analyst' },
+const targetRoles = [
+  { role: 'Software Engineer', slug: 'software-engineer' },
+  { role: 'Data Analyst', slug: 'data-analyst' },
+  { role: 'QA Engineer', slug: 'qa-engineer' },
+  { role: 'DevOps Engineer', slug: 'devops-engineer' },
+  { role: 'Operations Manager', slug: 'operations-manager' },
+  { role: 'Business Analyst', slug: 'business-analyst' },
 ];
 
 const jobHubs = [
@@ -78,7 +80,7 @@ const faqs = [
   },
   {
     q: 'Is Hyderabad good for tech freshers in 2026?',
-    a: 'Yes. Hyderabad is one of the best cities in India for tech freshers. Microsoft, Amazon, and Google have large engineering campuses here; Infosys, TCS, and Wipro hire hundreds of freshers annually through campus placements at JNTUH, Osmania University, BITS Hyderabad, and IIIT Hyderabad. Fresher salaries start at ₹3.5L–₹7L for IT services and ₹12L–₹20L for product companies.',
+    a: 'Yes. Hyderabad is one of the best cities in India for tech freshers. Microsoft, Amazon, and Google have large engineering campuses here; Infosys, TCS, and Wipro hire freshers through campus placements at JNTUH, Osmania University, BITS Hyderabad, and IIIT Hyderabad. Product companies generally pay freshers more than IT services firms.',
   },
   {
     q: 'What keywords should pharma professionals include for Hyderabad jobs?',
@@ -88,10 +90,7 @@ const faqs = [
     q: 'How do I write a resume for a BPO or analytics job in Hyderabad?',
     a: 'Hyderabad has a large BPO and analytics cluster (Genpact, Deloitte Shared Services, HSBC HDEC). For analytics roles: emphasise SQL, Python, Tableau/Power BI, and process improvement experience. For BPO roles: emphasise domain knowledge (BFSI, healthcare), process metrics (AHT, CSAT, FTR), shift flexibility, and client management. Include international client exposure where applicable — Hyderabad BPOs serve many US and UK clients.',
   },
-  {
-    q: 'What salary can I expect for a software engineer in Hyderabad?',
-    a: 'Hyderabad software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹10L. Mid-level / 2–5 years: ₹10L–₹28L. Senior / 5–8 years: ₹22L–₹50L. Staff / principal engineers at product companies: ₹45L–₹1Cr+. Microsoft and Google Hyderabad pay among the highest in the city with significant ESOP components.',
-  },
+  citySalaryFaq('Hyderabad', 'hyderabad'),
   {
     q: 'Does CV Prime work for Hyderabad government and PSU applications?',
     a: 'CV Prime primarily targets private sector resumes optimised for ATS software used by IT, pharma, and consulting companies. For government and PSU applications (Telangana state government, HAL, DRDO), the format requirements differ — these applications typically require prescribed bio-data forms, not standard resumes. CV Prime\'s templates are best suited for private sector and MNC applications in Hyderabad.',
@@ -166,27 +165,13 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
       </section>
 
       {/* Stats */}
-      <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
-          {[
-            { stat: '1,500+', label: 'IT and tech companies in HITEC City alone' },
-            { stat: '#1', label: 'city in India for pharmaceutical manufacturing' },
-            { stat: '₹8L+', label: 'average HITEC City software engineer salary' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
-          ].map((item) => (
-            <div key={item.label} className="min-w-[140px]">
-              <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
-              <p className="mt-1 max-w-[160px] text-xs leading-5 text-slate-400">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CityHiringStats />
 
       {/* Top companies */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Hyderabad</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the ATS formats used by these Hyderabad employers.</p>
+          <p className="mt-3 text-slate-400">Paste a job description from any of these employers and CV Prime checks your resume against its keywords.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {hyderabadCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -198,25 +183,19 @@ export default function ResumeBuilderHyderabadPage(): JSX.Element {
         </div>
       </section>
 
-      {/* In-demand roles */}
+      {/* Roles to target */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Hyderabad — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Roles to target in Hyderabad</h2>
           <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Hyderabad&apos;s job market in one click.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inDemandRoles.map((r) => (
+            {targetRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/resume-builder/${r.slug}`}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand hover:shadow-md"
               >
-                <div className="flex items-start justify-between">
-                  <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {r.growth} demand
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
+                <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
                   Build this resume <ArrowRight className="h-3 w-3" />
                 </p>

@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks';
+import { CityHiringStats } from '@/components/marketing/CityHiringStats';
+import { citySalaryFaq } from '@/lib/citySalaryFaq';
 
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Kolkata — Free CV Maker for IT, BFSI & Corporate Jobs',
@@ -45,13 +47,13 @@ const kolkataCompanies = [
   { name: 'Bandhan Bank', sector: 'BFSI' },
 ];
 
-const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹40L+', growth: 'High', slug: 'software-engineer' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹22L+', growth: 'High', slug: 'business-analyst' },
-  { role: 'Finance Analyst', salaryRange: '₹5L – ₹20L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'HR Manager', salaryRange: '₹5L – ₹18L+', growth: 'Medium', slug: 'hr-manager' },
-  { role: 'Operations Manager', salaryRange: '₹6L – ₹25L+', growth: 'High', slug: 'operations-manager' },
+const targetRoles = [
+  { role: 'Software Engineer', slug: 'software-engineer' },
+  { role: 'Data Analyst', slug: 'data-analyst' },
+  { role: 'Business Analyst', slug: 'business-analyst' },
+  { role: 'Finance Analyst', slug: 'finance-analyst' },
+  { role: 'HR Manager', slug: 'hr-manager' },
+  { role: 'Operations Manager', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -80,20 +82,17 @@ const faqs = [
   },
   {
     q: 'Is a one-page resume expected for Kolkata IT jobs?',
-    a: 'For IT services companies in Kolkata (TCS, Wipro, Cognizant): one page for 0–3 years of experience; two pages acceptable for 5+ years. For consulting (PwC, Deloitte, EY) and corporate roles in Kolkata: two pages is fine for experienced professionals. Freshers should strictly keep to one page — Kolkata campus placement drives specifically screen for format compliance.',
+    a: 'For IT services companies in Kolkata (TCS, Wipro, Cognizant): one page for 0–3 years of experience; two pages acceptable for 5+ years. For consulting (PwC, Deloitte, EY) and corporate roles in Kolkata: two pages is fine for experienced professionals. Freshers should strictly keep to one page.',
   },
   {
     q: 'What are the top IT areas to target in Kolkata?',
-    a: 'Salt Lake City Sector V and New Town/Rajarhat are Kolkata\'s primary IT hubs, with over 2,000 IT/ITES companies between them. Major employers include TCS (largest campus in eastern India), Wipro, Cognizant, Capgemini, and IBM. The West Bengal government has developed Sector V specifically as Kolkata\'s Silicon Valley equivalent.',
+    a: 'Salt Lake City Sector V and New Town/Rajarhat are Kolkata\'s primary IT hubs. Major employers include TCS, Wipro, Cognizant, Capgemini, and IBM. The West Bengal government has developed Sector V specifically as Kolkata\'s Silicon Valley equivalent.',
   },
   {
     q: 'How do I tailor my resume for Kolkata manufacturing vs IT roles?',
     a: 'For manufacturing/engineering roles (Taratala, BDT area): emphasise process improvement, Six Sigma, ERP systems (SAP), ISO compliance, and operational metrics (throughput, downtime reduction, cost savings). For IT roles in Salt Lake: emphasise programming languages, technical certifications, project methodologies (Agile/Scrum), and system/application-level outcomes. CV Prime\'s AI automatically adjusts your resume based on the specific JD you paste.',
   },
-  {
-    q: 'What is the average salary for software engineers in Kolkata?',
-    a: 'Kolkata software engineer salaries in 2026: Fresher/0–1 year: ₹3.5L–₹8L. Mid-level/2–5 years: ₹8L–₹22L. Senior/5–8 years: ₹18L–₹40L+. Salaries at MNCs (Accenture, IBM) are higher than domestic IT services companies. Kolkata salaries are typically 15–25% lower than Bangalore or Mumbai for equivalent roles, but cost of living is also significantly lower.',
-  },
+  citySalaryFaq('Kolkata', 'kolkata'),
 ];
 
 const faqSchema = {
@@ -164,27 +163,13 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
       </section>
 
       {/* Kolkata job market stats */}
-      <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
-          {[
-            { stat: '2,000+', label: 'IT/ITES companies in Salt Lake & New Town' },
-            { stat: '₹4L–₹40L', label: 'software engineer salary range in Kolkata' },
-            { stat: '90%+', label: 'of MNCs in Kolkata use ATS screening' },
-            { stat: '75%', label: 'of resumes rejected by ATS before human review' },
-          ].map((item) => (
-            <div key={item.label} className="min-w-[140px]">
-              <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
-              <p className="mt-1 max-w-[160px] text-xs leading-5 text-slate-400">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CityHiringStats />
 
       {/* Top hiring companies */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Kolkata</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI knows the ATS formats and keyword patterns used by these companies.</p>
+          <p className="mt-3 text-slate-400">Paste a job description from any of these employers and CV Prime checks your resume against its keywords.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4">
             {kolkataCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -196,25 +181,19 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
         </div>
       </section>
 
-      {/* In-demand roles */}
+      {/* Roles to target */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Kolkata — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Roles to target in Kolkata</h2>
           <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Kolkata&apos;s job market in one click.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inDemandRoles.map((r) => (
+            {targetRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/resume-builder/${r.slug}`}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand hover:shadow-md"
               >
-                <div className="flex items-start justify-between">
-                  <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'High' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {r.growth} demand
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
+                <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
                   Build this resume <ArrowRight className="h-3 w-3" />
                 </p>
@@ -284,9 +263,9 @@ export default function ResumeBuilderKolkataPage(): JSX.Element {
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Everything you need for your Kolkata job search</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {[
-              { title: 'ATS scoring for Kolkata companies', desc: 'See how your resume performs against the ATS systems used by TCS, Wipro, IBM, and Kolkata MNCs — before you apply.' },
+              { title: 'ATS scoring for Kolkata companies', desc: 'Score your resume against a job description from TCS, Wipro, IBM or any other Kolkata employer before you apply.' },
               { title: 'AI bullet rewriter', desc: 'Turn generic "responsible for X" bullets into metric-driven impact statements that Kolkata recruiters shortlist.' },
-              { title: 'Role-specific keyword matching', desc: 'CV Prime knows the keywords for IT, BFSI, consulting, and manufacturing roles in Kolkata — gaps are flagged automatically.' },
+              { title: 'Role-specific keyword matching', desc: 'Paste a JD for an IT, BFSI, consulting or manufacturing role in Kolkata and CV Prime flags the keywords you are missing.' },
               { title: 'Clean PDF export', desc: 'Export an ATS-readable PDF that renders correctly on all Kolkata company career portals. No watermark on paid plans.' },
             ].map((f) => (
               <div key={f.title} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5">

@@ -207,8 +207,14 @@ export const festiveOffers: FestiveOffer[] = [
   },
 ];
 
+const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+/**
+ * Offer dates are Indian calendar days (the countdown ends at IST midnight), so
+ * "today" must be the date in India, not in UTC or the viewer's timezone.
+ */
 export function getActiveOffer(now: Date = new Date()): FestiveOffer | null {
-  const today = now.toISOString().split('T')[0] ?? '';
+  const today = new Date(now.getTime() + IST_OFFSET_MS).toISOString().slice(0, 10);
   return festiveOffers.find((o) => o.start <= today && today <= o.end) ?? null;
 }
 

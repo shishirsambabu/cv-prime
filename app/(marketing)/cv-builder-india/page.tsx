@@ -84,12 +84,6 @@ const faqs = [
   },
 ];
 
-const testimonials = [
-  { name: 'Rahul M.', city: 'Bengaluru', role: 'Software Engineer', text: 'Got my Infosys interview within a week of updating my CV on CV Prime. The ATS score feature is genuinely useful.' },
-  { name: 'Priya K.', city: 'Mumbai', role: 'Marketing Manager', text: 'The AI rewrote my experience bullets so much better than I could. From 3 callbacks in 2 months to 3 in one week.' },
-  { name: 'Ankit S.', city: 'Delhi', role: 'Finance Analyst', text: 'Fresher trying to break into BFSI. CV Prime helped me frame my internship and projects like a professional. Got placed at a Big 4.' },
-];
-
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -209,26 +203,6 @@ export default function CVBuilderIndiaPage(): JSX.Element {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="px-5 py-20">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-center font-display text-3xl font-bold">
-            What Indian job seekers say
-          </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <div key={t.name} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-sm">
-                <p className="text-sm leading-7 text-slate-300">&ldquo;{t.text}&rdquo;</p>
-                <div className="mt-4 border-t border-white/10 pt-4">
-                  <p className="font-bold text-white">{t.name}</p>
-                  <p className="text-sm text-slate-400">{t.role} · {t.city}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* City-specific links */}
       <section className="border-t border-white/10 px-5 py-14">
         <div className="mx-auto max-w-5xl">
@@ -283,7 +257,7 @@ export default function CVBuilderIndiaPage(): JSX.Element {
             India&apos;s smartest CV builder — free to start
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            Trusted by job seekers across Bengaluru, Mumbai, Delhi, Hyderabad, and Pune. Build yours in 15 minutes.
+            Start with a free template and tailor it to the job you want. Pay ₹999 once only if you need Pro.
           </p>
           <Link
             href="/signup?next=/ai-cv"

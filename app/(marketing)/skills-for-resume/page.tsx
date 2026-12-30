@@ -199,10 +199,7 @@ export default function SkillsForResumePage(): JSX.Element {
       <section className="border-b border-slate-200 bg-slate-50 px-5 py-10">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
           {[
-            { stat: '55%', label: 'of ATS rejections are caused by missing keywords — not lack of qualifications' },
             { stat: '10–18', label: 'skills is the optimal number for most professional resumes' },
-            { stat: '63%', label: 'of hiring managers say keyword relevance is the top shortlisting factor' },
-            { stat: '40%', label: 'average ATS score improvement after adding missing JD keywords' },
           ].map((item) => (
             <div key={item.label} className="min-w-[140px]">
               <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>

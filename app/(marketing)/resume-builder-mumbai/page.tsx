@@ -3,11 +3,12 @@ import type { Metadata } from 'next';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks';
+import { CityHiringStats } from '@/components/marketing/CityHiringStats';
 
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Mumbai — Free CV Maker for Finance, FMCG & Media Jobs',
   description:
-    'Build an ATS-optimised resume for Mumbai jobs. CV Prime\'s AI resume builder is tailored for Mumbai\'s finance, FMCG, banking, and media sectors. Free to start — used by professionals at HDFC, Goldman Sachs, McKinsey, and Tata.',
+    'Build an ATS-optimised resume for Mumbai jobs. CV Prime\'s AI resume builder is tailored for Mumbai\'s finance, FMCG, banking, and media sectors. Free to start — for roles at employers like HDFC, Goldman Sachs, McKinsey, and Tata.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-mumbai' },
   keywords: [
     'resume builder mumbai',
@@ -47,13 +48,13 @@ const mumbaiCompanies = [
   { name: 'Star / Disney', sector: 'Media / Entertainment' },
 ];
 
-const inDemandRoles = [
-  { role: 'Finance Analyst', salaryRange: '₹5L – ₹40L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'Marketing Manager', salaryRange: '₹6L – ₹35L+', growth: 'High', slug: 'marketing-manager' },
-  { role: 'Sales Manager', salaryRange: '₹5L – ₹40L+', growth: 'High', slug: 'sales-manager' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹30L+', growth: 'High', slug: 'operations-manager' },
-  { role: 'HR Manager', salaryRange: '₹4L – ₹25L+', growth: 'Moderate', slug: 'hr-manager' },
-  { role: 'Business Analyst', salaryRange: '₹5L – ₹30L+', growth: 'High', slug: 'business-analyst' },
+const targetRoles = [
+  { role: 'Finance Analyst', slug: 'finance-analyst' },
+  { role: 'Marketing Manager', slug: 'marketing-manager' },
+  { role: 'Sales Manager', slug: 'sales-manager' },
+  { role: 'Operations Manager', slug: 'operations-manager' },
+  { role: 'HR Manager', slug: 'hr-manager' },
+  { role: 'Business Analyst', slug: 'business-analyst' },
 ];
 
 const jobHubs = [
@@ -166,27 +167,13 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
       </section>
 
       {/* Mumbai job market stats */}
-      <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
-          {[
-            { stat: '₹1.5Cr Cr+', label: 'handled through Mumbai\'s financial markets daily' },
-            { stat: '5', label: 'of India\'s top 10 banks headquartered in Mumbai' },
-            { stat: '₹8L+', label: 'average BFSI professional salary in Mumbai' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
-          ].map((item) => (
-            <div key={item.label} className="min-w-[140px]">
-              <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
-              <p className="mt-1 max-w-[160px] text-xs leading-5 text-slate-400">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CityHiringStats />
 
       {/* Top companies */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Mumbai</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the resume formats and keyword patterns used by these Mumbai employers.</p>
+          <p className="mt-3 text-slate-400">Paste a job description from any of these employers and CV Prime checks your resume against its keywords.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {mumbaiCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -198,25 +185,19 @@ export default function ResumeBuilderMumbaiPage(): JSX.Element {
         </div>
       </section>
 
-      {/* In-demand roles */}
+      {/* Roles to target */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Mumbai — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Roles to target in Mumbai</h2>
           <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Mumbai&apos;s job market in one click.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inDemandRoles.map((r) => (
+            {targetRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/resume-builder/${r.slug}`}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand hover:shadow-md"
               >
-                <div className="flex items-start justify-between">
-                  <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : r.growth === 'High' ? 'bg-blue-100 text-blue-700' : 'bg-white/[0.05] text-slate-300'}`}>
-                    {r.growth} demand
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
+                <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
                   Build this resume <ArrowRight className="h-3 w-3" />
                 </p>

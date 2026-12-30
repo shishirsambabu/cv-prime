@@ -34,10 +34,10 @@ export const metadata: Metadata = {
 };
 
 const placementStats = [
-  { stat: '2.5M+', label: 'engineering graduates compete in campus placements in India every year' },
-  { stat: '75%', label: 'of campus placement resumes are rejected by ATS before a recruiter reads them' },
-  { stat: '6 sec', label: 'average time a recruiter spends on first screening of a placement resume' },
-  { stat: '10x', label: 'higher callback rate for ATS-optimised placement resumes vs generic templates' },
+  { stat: '~15 lakh', label: 'engineering graduates in India each year (TeamLease estimate, via Careers360)' },
+  { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+  { stat: '7.4 sec', label: 'average time a recruiter spends on first screening of a placement resume (TheLadders, 2018)' },
+  { stat: '1 page', label: 'the right length for a placement resume' },
 ];
 
 const companyTypes = [
@@ -415,7 +415,7 @@ export default function CampusPlacementResumePage(): JSX.Element {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">Build your placement resume in 5 minutes — free</h2>
           <p className="mt-5 text-lg leading-8 text-slate-300">
-            CV Prime&apos;s AI builds ATS-optimised placement resumes tailored to each company&apos;s JD. 3 free PDF exports. No credit card required. Used by 10,000+ students for campus placements.
+            CV Prime&apos;s AI builds ATS-optimised placement resumes tailored to each company&apos;s JD. 3 free PDF exports. No credit card required.
           </p>
           <Link href="/signup?next=/ai-cv" className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-400 px-10 py-4 text-base font-bold text-white hover:bg-indigo-300 transition">
             Build my placement resume free

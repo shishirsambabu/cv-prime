@@ -193,9 +193,7 @@ export default function ResumBuilderIndiaPage(): JSX.Element {
         <div className="mx-auto max-w-4xl">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { stat: '75%', label: 'of Indian resumes rejected by ATS before a recruiter reads them', source: 'Jobscan, 2024' },
-              { stat: '250+', label: 'average applications per corporate role at Indian companies', source: 'Naukri data, 2025' },
-              { stat: '8M+', label: 'engineers graduating in India annually — the competition is real', source: 'AICTE, 2025' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS', source: 'Jobscan Fortune 500 audit, 2025' },
             ].map((item) => (
               <div key={item.stat} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
                 <p className="mb-1 text-4xl font-bold text-orange-500">{item.stat}</p>
@@ -313,28 +311,6 @@ export default function ResumBuilderIndiaPage(): JSX.Element {
                 <p className="mb-1 font-bold text-white">{tool.label}</p>
                 <p className="text-sm text-slate-400">{tool.desc}</p>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-white/[0.03] px-5 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 text-center text-2xl font-bold">What Indian job seekers say</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { name: 'Karthik R.', city: 'Bengaluru', role: 'Backend Engineer', text: 'Got my Amazon interview within 2 weeks of using CV Prime to optimise my resume. The ATS keyword gap report showed me exactly what was missing.' },
-              { name: 'Sneha P.', city: 'Mumbai', role: 'Data Analyst', text: 'As a fresher, I didn\'t know how to present my projects. CV Prime structured everything correctly and I got calls from 3 companies in my first week.' },
-              { name: 'Rahul V.', city: 'Hyderabad', role: 'Product Manager', text: 'Switching from IT to product was tough. CV Prime\'s AI rewrote my engineering experience in product language — got 4 PM interviews in one month.' },
-            ].map((t) => (
-              <div key={t.name} className="rounded-2xl bg-white/[0.04] p-6 shadow-sm">
-                <p className="mb-4 text-sm text-slate-300 italic">&ldquo;{t.text}&rdquo;</p>
-                <div>
-                  <p className="font-bold text-white">{t.name}</p>
-                  <p className="text-xs text-slate-400">{t.role} · {t.city}</p>
-                </div>
-              </div>
             ))}
           </div>
         </div>

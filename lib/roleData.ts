@@ -176,7 +176,7 @@ heroSubheading: 'Build an ATS-optimised finance analyst CV for FP&A, investment 
     metaDescription: 'Free backend developer CV example for India. ATS-optimised with Node.js, Python, Java, databases, and API design. For mid-level and senior backend engineers at Indian tech companies.',
     keywords: ['backend developer cv', 'backend engineer resume india', 'node.js developer resume', 'java developer cv india', 'python backend developer resume', 'API developer cv'],
     heroHeading: 'Backend Developer CV — example, template & tips for India 2026',
-    heroSubheading: 'Build an ATS-ready backend developer CV emphasising system design, API architecture, and database performance. Trusted by engineers targeting Indian product companies and MNCs.',
+    heroSubheading: 'Build an ATS-ready backend developer CV emphasising system design, API architecture, and database performance. For engineers targeting Indian product companies and MNCs.',
     whatToInclude: ['Languages and runtimes: Node.js, Python, Java, Go, Rust', 'Databases: PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch', 'System design concepts: microservices, event-driven, caching, queues', 'Performance wins: "Reduced DB query time by 70% through indexing"', 'Cloud: AWS/GCP/Azure services you have used in production', 'Message queues: Kafka, RabbitMQ, SQS'],
     commonMistakes: ['No mention of scale — always include data volume, QPS, or uptime metrics', 'Missing database work — backend engineers who don\'t mention SQL/NoSQL look incomplete', 'Not listing specific cloud services (just "AWS" is weaker than "AWS Lambda, S3, RDS, SQS")', 'Ignoring monitoring and observability — Datadog, Grafana, CloudWatch signal maturity'],
     keySkills: ['Node.js', 'Python', 'Java', 'PostgreSQL', 'MongoDB', 'Redis', 'REST APIs', 'AWS', 'Docker', 'Microservices'],
@@ -293,7 +293,7 @@ heroSubheading: 'Write an ATS-optimised project manager CV with delivery metrics
     salaryRange: '₹7L – ₹35L depending on domain and years of experience',
     topCompanies: ['Accenture', 'Infosys', 'Wipro', 'L&T', 'IBM', 'Cognizant', 'Capgemini', 'HCL Technologies', 'Tata Projects'],
     faqs: [
-      { q: 'Is PMP certification worth listing on an Indian project manager CV?', a: 'Yes, significantly. PMP is the most recognised PM certification globally and among Indian employers. It typically results in a 10–20% salary premium and preferential shortlisting. List it prominently near your name if you hold it.' },
+      { q: 'Is PMP certification worth listing on an Indian project manager CV?', a: 'Yes, significantly. PMP is the most recognised PM certification globally and among Indian employers. Some employers ask for it in senior roles. List it prominently near your name if you hold it.' },
     ],
   },
   {

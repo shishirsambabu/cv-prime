@@ -105,7 +105,7 @@ const weakVsStrong = [
 const faqs = [
   {
     q: 'Why do action verbs matter on a resume?',
-    a: 'Action verbs do two things: (1) They signal to ATS that your bullet is about a concrete achievement, not a vague description. ATS systems are tuned to recognise result-oriented language. (2) They make your bullets faster to scan — recruiters spend an average of 6 seconds on initial review, so the first word of each bullet must immediately convey impact.',
+    a: 'Action verbs do two things: (1) They signal to ATS that your bullet is about a concrete achievement, not a vague description. ATS systems are tuned to recognise result-oriented language. (2) They make your bullets faster to scan — recruiters averaged 7.4 seconds on the first pass in a 2018 TheLadders study, so the first word of each bullet must immediately convey impact.',
   },
   {
     q: 'Should I use past or present tense for action verbs?',

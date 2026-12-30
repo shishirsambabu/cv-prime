@@ -152,8 +152,14 @@ for (const [label, templateId] of [
   check(`the live preview renders the typed text for ${label}`, previewHasText);
 
   await hideTab();
-  await page.waitForTimeout(1500);
-  const saved = (await patches()).at(-1)?.body;
+  // Wait for the save itself: a cold dev server can take longer than any fixed
+  // pause to compile the route, and resetting the row before the save lands
+  // earns it a (correct) 409.
+  let saved;
+  for (let i = 0; i < 60 && !saved; i += 1) {
+    await page.waitForTimeout(500);
+    saved = (await patches()).at(-1)?.body;
+  }
   check(
     `the save for ${label} writes a real template id and the edit`,
     saved?.template_id === 'modern' && saved?.data?.personal?.name === 'Typed After Fallback',

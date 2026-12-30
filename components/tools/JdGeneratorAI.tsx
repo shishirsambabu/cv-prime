@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ClipboardList, Copy, Check, Download, Sparkles, FileText } from 'lucide-react';
+import { ClipboardList, Download, Sparkles, FileText } from 'lucide-react';
+import { CopyTextButton } from '@/components/tools/CopyTextButton';
 import { useAiTool } from '@/components/tools/ai/useAiTool';
 import { AiGate } from '@/components/tools/ai/AiGate';
 import { ToolInput, ToolTextarea, RunButton, ToolCard } from '@/components/tools/ai/fields';
@@ -74,24 +75,6 @@ function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'job-description';
 }
 
-function CopyButton({ text }: { text: string }): JSX.Element {
-  const [done, setDone] = useState(false);
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        void navigator.clipboard.writeText(text);
-        setDone(true);
-        window.setTimeout(() => setDone(false), 1500);
-      }}
-      className="inline-flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/[0.12]"
-    >
-      {done ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
-      {done ? 'Copied' : 'Copy'}
-    </button>
-  );
-}
-
 function Section({ heading, items, tone }: { heading: string; items: string[]; tone: string }): JSX.Element | null {
   if (!items.length) return null;
   return (
@@ -119,7 +102,7 @@ function JdCard({ j }: { j: Jd }): JSX.Element {
           {meta ? <p className="mt-1 text-sm text-slate-400">{meta}</p> : null}
         </div>
         <div className="flex items-center gap-2">
-          <CopyButton text={jdToMarkdown(j)} />
+          <CopyTextButton text={jdToMarkdown(j)} label="Copy" />
           <button
             type="button"
             onClick={() => download(`${slug(j.title)}.md`, jdToMarkdown(j))}

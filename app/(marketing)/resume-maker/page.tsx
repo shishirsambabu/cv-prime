@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Resume Maker — Build a Professional Resume Free Online | CV Prime',
     description:
-      'Make your resume in minutes with AI. ATS scoring, professional templates, and PDF export — free to start. Trusted by 10,000+ Indian job seekers.',
+      'Make your resume in minutes with AI. ATS scoring, professional templates, and PDF export — free to start.',
     url: 'https://cv-prime.in/resume-maker',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Resume Maker — CV Prime' }],
   },
@@ -200,7 +200,7 @@ export default function ResumeMakerPage(): JSX.Element {
             </Link>
           </div>
           <p className="mt-4 text-sm text-slate-400">
-            Free forever · 3 PDF exports · No credit card · Trusted by 10,000+ Indian job seekers
+            Free forever · 3 PDF exports · No credit card
           </p>
         </div>
       </section>
@@ -331,7 +331,7 @@ export default function ResumeMakerPage(): JSX.Element {
               { label: 'AI CV Builder', href: '/ai-cv-builder', desc: 'Build an ATS-optimised CV with AI' },
               { label: 'Resume Checker', href: '/resume-checker', desc: 'Check for common resume mistakes' },
               { label: 'Cover Letter Generator', href: '/cover-letter-generator', desc: 'Generate a tailored cover letter free' },
-              { label: 'Resume Examples', href: '/resume-examples', desc: 'Examples for 50 roles in India' },
+              { label: 'Resume Examples', href: '/resume-examples', desc: 'Examples for 51 roles in India' },
             ].map((tool) => (
               <Link
                 key={tool.href}
@@ -366,7 +366,7 @@ export default function ResumeMakerPage(): JSX.Element {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="mb-4 text-3xl font-bold">Make your resume now — it is free</h2>
           <p className="mb-8 text-slate-400">
-            Join 10,000+ Indian job seekers who built ATS-optimised resumes with CV Prime. 3 free exports, no credit card.
+            Build an ATS-optimised resume with CV Prime. 3 free exports, no credit card.
           </p>
           <Link
             href="/signup?next=/ai-cv"

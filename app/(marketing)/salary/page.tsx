@@ -127,16 +127,16 @@ export default function SalaryPage(): JSX.Element {
           <div className="mt-8 space-y-5">
             {[
               {
-                q: 'Bangalore pays 15–25% more than the national average',
-                a: 'For technology, product, and engineering roles, Bangalore commands a consistent premium of 15–25% over other metros. This is driven by the concentration of FAANG offices, product unicorns (Swiggy, Zepto, PhonePe, Groww), and deep talent market competition. Hyderabad is a close second for tech roles, particularly for Microsoft, Amazon, and Google engineering centres.',
+                q: 'Bangalore is typically the strongest tech-pay market',
+                a: 'For technology, product, and engineering roles, Bangalore roles tend to pay more than the same role in other metros. This is driven by the concentration of FAANG offices, product unicorns (Swiggy, Zepto, PhonePe, Groww), and deep talent market competition. Hyderabad is a close second for tech roles, particularly for Microsoft, Amazon, and Google engineering centres.',
               },
               {
-                q: 'Product company vs IT services: 2–4× salary difference',
+                q: 'Product companies tend to pay more than IT services',
                 a: 'The most important salary variable in India is product company vs IT services. A software engineer with 3 years of experience earns ₹5L–₹9L at TCS/Infosys vs ₹15L–₹25L at a product startup. This gap exists across almost every technical and analytical role. When optimising your CV for salary, targeting product companies is the single highest-leverage action.',
               },
               {
-                q: 'FAANG salaries have normalised post-2023 but remain 3–5× above market',
-                a: 'The 2022–23 hiring peak saw inflated offers at FAANG India offices. Post-correction, FAANG India salaries are more stable but still 3–5× above industry average for equivalent experience. Total compensation (base + RSUs + bonus) at Google, Amazon, and Microsoft India ranges from ₹25L–₹1Cr+ depending on level.',
+                q: 'FAANG pay sits well above the wider market',
+                a: 'Stock grants make up a large part of the package at these companies, so compare total compensation rather than base pay. Total compensation (base + RSUs + bonus) at Google, Amazon, and Microsoft India ranges from ₹25L–₹1Cr+ depending on level.',
               },
               {
                 q: 'Fresher salary gap: campus placement vs open market',
@@ -230,7 +230,7 @@ export default function SalaryPage(): JSX.Element {
                   name: 'Which city pays the highest salaries in India?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Bangalore consistently pays the highest salaries in India for technology, product, and analytics roles — 15–25% above the national average. Hyderabad is a close second for tech roles (home to major Microsoft, Amazon, Google campuses). Mumbai leads for finance and BFSI roles. Delhi/NCR is competitive for MNC corporate functions.',
+                    text: 'Bangalore typically pays the most in India for technology, product, and analytics roles. Hyderabad is a close second for tech roles (home to major Microsoft, Amazon, Google campuses). Mumbai leads for finance and BFSI roles. Delhi/NCR is competitive for MNC corporate functions.',
                   },
                 },
                 {
@@ -238,7 +238,7 @@ export default function SalaryPage(): JSX.Element {
                   name: 'How do I negotiate a higher salary in India?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: "The most effective salary negotiation tactics in India: (1) Always negotiate — 80%+ of offers have 10–20% headroom. (2) Use competing offers as leverage honestly. (3) Research market rates on Glassdoor, Levels.fyi, and Blind before negotiating. (4) Negotiate RSUs and joining bonus separately from base. (5) Don't accept immediately — ask for 48 hours to review.",
+                    text: "The most effective salary negotiation tactics in India: (1) Negotiate once you have a written offer, and ask which parts of the package can move. (2) Use competing offers as leverage honestly. (3) Research market rates on Glassdoor, Levels.fyi, and Blind before negotiating. (4) Negotiate RSUs and joining bonus separately from base. (5) Don't accept immediately — ask for 48 hours to review.",
                   },
                 },
               ],

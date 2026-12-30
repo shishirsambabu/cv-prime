@@ -130,6 +130,7 @@ export function APIKeySettings({ initialHint }: APIKeySettingsProps): JSX.Elemen
 
       setHint(payload.hint);
       router.push('/ai-cv');
+      router.refresh();
     } catch {
       // A network failure (offline, DNS, dropped connection) rejects fetch()
       // itself rather than resolving, which would otherwise surface as an
@@ -158,6 +159,8 @@ export function APIKeySettings({ initialHint }: APIKeySettingsProps): JSX.Elemen
       }
 
       setHint(null);
+      // Browser Back would otherwise show pages that still list the key.
+      router.refresh();
     } catch {
       // Same class of bug fixed elsewhere (SubscriptionCheckoutButton,
       // AIJobCVWizard, JobTrackerBoard, TailorForRoleModal): without this,

@@ -279,6 +279,7 @@ export default function GapInResumePage(): JSX.Element {
         items={[
           { href: '/resume-tips/work-experience', label: 'Work Experience Guide', desc: 'How to structure roles around a gap' },
           { href: '/resume-tips/resume-objective', label: 'Resume Objective Guide', desc: 'Reframe your story with a strong opener' },
+          { href: '/resume-after-career-break', label: 'Resume After a Career Break', desc: 'Format, wording and summary examples for returners' },
           { href: '/career-change-resume', label: 'Career Change Resume Guide', desc: 'Positioning tips for a non-linear career path' },
           { href: '/resume-tips/resume-length', label: 'Resume Length Guide', desc: 'How much space a gap should actually take' },
         ]}

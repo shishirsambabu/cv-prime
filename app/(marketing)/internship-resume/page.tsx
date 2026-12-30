@@ -276,9 +276,9 @@ export default function InternshipResumePage() {
           <div className="mx-auto grid max-w-4xl grid-cols-2 gap-6 sm:grid-cols-4">
             {[
               { stat: '1 page', label: 'Maximum length for internship resumes' },
-              { stat: '7.0+', label: 'CGPA threshold screened by most ATS systems' },
-              { stat: '75%', label: 'Resumes filtered before human review' },
-              { stat: '3 min', label: 'Average time recruiter spends on internship CV' },
+              { stat: '7.0+', label: 'CGPA worth listing; check each employer’s own cut-off' },
+              { stat: '97.8%', label: 'of Fortune 500 companies screen applicants with an ATS (Jobscan, 2025)' },
+              { stat: '7.4 sec', label: 'average initial recruiter screen (TheLadders, 2018)' },
             ].map((s) => (
               <div key={s.stat} className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center">
                 <div className="text-2xl font-bold text-brand">{s.stat}</div>

@@ -3,11 +3,13 @@ import type { Metadata } from 'next';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { StickyCTA } from '@/components/marketing/StickyCTA';
 import { CityRoleMatrixLinks } from '@/components/marketing/CityRoleMatrixLinks';
+import { CityHiringStats } from '@/components/marketing/CityHiringStats';
+import { citySalaryFaq } from '@/lib/citySalaryFaq';
 
 export const metadata: Metadata = {
   title: 'AI Resume Builder for Pune — Free CV Maker for IT, Banking & Manufacturing Jobs',
   description:
-    'Build an ATS-optimised resume for Pune jobs. CV Prime\'s AI resume builder is tailored for Pune\'s IT, banking, automotive, and manufacturing sectors. Free to start — used by professionals at Infosys, Bajaj, HSBC, and Barclays.',
+    'Build an ATS-optimised resume for Pune jobs. CV Prime\'s AI resume builder is tailored for Pune\'s IT, banking, automotive, and manufacturing sectors. Free to start — for roles at employers like Infosys, Bajaj, HSBC, and Barclays.',
   alternates: { canonical: 'https://cv-prime.in/resume-builder-pune' },
   keywords: [
     'resume builder pune',
@@ -47,13 +49,13 @@ const puneCompanies = [
   { name: 'WNS Global', sector: 'BPO / Analytics' },
 ];
 
-const inDemandRoles = [
-  { role: 'Software Engineer', salaryRange: '₹4L – ₹55L+', growth: 'Very High', slug: 'software-engineer' },
-  { role: 'Finance Analyst', salaryRange: '₹4L – ₹28L+', growth: 'High', slug: 'finance-analyst' },
-  { role: 'Data Analyst', salaryRange: '₹4L – ₹25L+', growth: 'High', slug: 'data-analyst' },
-  { role: 'Mechanical Engineer', salaryRange: '₹3.5L – ₹22L+', growth: 'Moderate', slug: 'mechanical-engineer' },
-  { role: 'QA Engineer', salaryRange: '₹4L – ₹22L+', growth: 'High', slug: 'qa-engineer' },
-  { role: 'Operations Manager', salaryRange: '₹5L – ₹28L+', growth: 'High', slug: 'operations-manager' },
+const targetRoles = [
+  { role: 'Software Engineer', slug: 'software-engineer' },
+  { role: 'Finance Analyst', slug: 'finance-analyst' },
+  { role: 'Data Analyst', slug: 'data-analyst' },
+  { role: 'Mechanical Engineer', slug: 'mechanical-engineer' },
+  { role: 'QA Engineer', slug: 'qa-engineer' },
+  { role: 'Operations Manager', slug: 'operations-manager' },
 ];
 
 const jobHubs = [
@@ -74,7 +76,7 @@ const atsKeywords = [
 const faqs = [
   {
     q: 'What is the job market like in Pune for IT professionals?',
-    a: 'Pune is India\'s fourth-largest IT hub with a strong cluster in Hinjewadi IT Park. The city houses major delivery centres for Infosys, Wipro, TCS, Cognizant, and Accenture alongside a growing product company ecosystem in Magarpatta and Kharadi. The IT market in Pune is less saturated than Bangalore but highly competitive for senior roles. Freshers from Pune University, COEP, and MIT AOE have strong placement pipelines into Pune\'s IT ecosystem.',
+    a: 'Pune is one of India\'s major IT hubs with a strong cluster in Hinjewadi IT Park. The city houses major delivery centres for Infosys, Wipro, TCS, Cognizant, and Accenture alongside a growing product company ecosystem in Magarpatta and Kharadi. The IT market in Pune is less saturated than Bangalore but highly competitive for senior roles. Freshers from Pune University, COEP, and MIT AOE have strong placement pipelines into Pune\'s IT ecosystem.',
   },
   {
     q: 'How should I write a resume for Pune banking captive roles?',
@@ -84,10 +86,7 @@ const faqs = [
     q: 'Which resume format works best for Pune manufacturing jobs?',
     a: 'For Pune automotive and manufacturing companies (Bajaj, Mahindra, Bharat Forge, Thermax), a structured resume with project-level details is preferred: project scope (budget in ₹, timeline, team size), outcome metrics (cost reduction %, defect reduction, productivity improvement), and quality certifications (ISO 9001, IATF 16949, Six Sigma Belt level). Include your ERP system experience (SAP MM/PP/QM) as it is a differentiating keyword for manufacturing roles in Pune.',
   },
-  {
-    q: 'What salary can I expect as a software engineer in Pune?',
-    a: 'Pune software engineer salaries in 2026: Fresher / 0–1 year: ₹3.5L–₹8L. Mid-level / 2–5 years: ₹10L–₹25L. Senior / 5–8 years: ₹20L–₹45L. Principal level at product companies: ₹40L–₹80L+. Salaries at Hinjewadi IT services companies are typically 10–15% lower than Bangalore equivalents, but the cost of living in Pune is also 20–30% lower, making the effective compensation comparable.',
-  },
+  citySalaryFaq('Pune', 'pune'),
   {
     q: 'Is Pune good for freshers from tier-2 engineering colleges?',
     a: 'Yes. Pune has one of India\'s largest concentrations of tier-2 engineering colleges (COEP, VIT Pune, MIT AOE, Symbiosis Institute of Technology) and IT services companies actively recruit from these campuses. For freshers, a Pune-targeted resume should lead with CGPA (if 7.5+), final year project outcomes, internship experience, and technical skills. Companies like TCS, Wipro, and Infosys have structured fresher programs that recruit heavily from Pune-area colleges.',
@@ -166,27 +165,13 @@ export default function ResumeBuilderPunePage(): JSX.Element {
       </section>
 
       {/* Stats */}
-      <section className="border-b border-white/10 bg-white/[0.03] px-5 py-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-10 text-center">
-          {[
-            { stat: '4th', label: 'largest IT hub in India by company count' },
-            { stat: '200+', label: 'banking and financial services firms in Pune' },
-            { stat: '₹7L+', label: 'average IT professional salary in Hinjewadi' },
-            { stat: '75%', label: 'of resumes rejected by ATS before a human reads them' },
-          ].map((item) => (
-            <div key={item.label} className="min-w-[140px]">
-              <p className="font-display text-3xl font-bold text-brand">{item.stat}</p>
-              <p className="mt-1 max-w-[160px] text-xs leading-5 text-slate-400">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CityHiringStats />
 
       {/* Top companies */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Top companies hiring in Pune</h2>
-          <p className="mt-3 text-slate-400">CV Prime&apos;s AI is calibrated for the ATS formats used by these Pune employers.</p>
+          <p className="mt-3 text-slate-400">Paste a job description from any of these employers and CV Prime checks your resume against its keywords.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {puneCompanies.map((c) => (
               <div key={c.name} className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
@@ -198,25 +183,19 @@ export default function ResumeBuilderPunePage(): JSX.Element {
         </div>
       </section>
 
-      {/* In-demand roles */}
+      {/* Roles to target */}
       <section className="bg-white/[0.03] px-5 py-16">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Most in-demand roles in Pune — 2026</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Roles to target in Pune</h2>
           <p className="mt-3 text-slate-400">Build a role-specific resume tailored to Pune&apos;s job market in one click.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inDemandRoles.map((r) => (
+            {targetRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/resume-builder/${r.slug}`}
                 className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-brand hover:shadow-md"
               >
-                <div className="flex items-start justify-between">
-                  <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.growth === 'Very High' ? 'bg-green-100 text-green-700' : r.growth === 'High' ? 'bg-blue-100 text-blue-700' : 'bg-white/[0.05] text-slate-300'}`}>
-                    {r.growth} demand
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-slate-400">{r.salaryRange}</p>
+                <p className="font-display text-base font-bold text-white group-hover:text-brand">{r.role}</p>
                 <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand">
                   Build this resume <ArrowRight className="h-3 w-3" />
                 </p>

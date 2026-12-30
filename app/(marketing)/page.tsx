@@ -31,13 +31,13 @@ import { Reveal } from '@/components/marketing/Reveal';
 import { HeroCarousel } from '@/components/marketing/HeroCarousel';
 import { CollapsibleDemo } from '@/components/marketing/CollapsibleDemo';
 import { InteractiveRewrite } from '@/components/marketing/InteractiveRewrite';
-import { SocialProof } from '@/components/marketing/SocialProof';
+import { ProofPoints } from '@/components/marketing/ProofPoints';
 import { ScoreRing } from '@/components/marketing/ScoreRing';
 
 export const metadata: Metadata = {
   title: 'Free AI CV Builder & ATS Resume Maker - CV Prime',
   description:
-    'Build an ATS-optimised CV in minutes. Paste a job description, tailor your resume with AI, fix keyword gaps, and export a recruiter-ready PDF. Free to start. Trusted by 1,000+ job seekers in India.',
+    'Build an ATS-optimised CV in minutes. Paste a job description, tailor your resume with AI, fix keyword gaps, and export a recruiter-ready PDF. Free to start.',
   keywords: [
     'AI resume builder',
     'AI CV builder',
@@ -662,8 +662,8 @@ export default function HomePage(): JSX.Element {
         </div>
       </section>
 
-      {/* ── Social proof ── */}
-      <SocialProof />
+      {/* ── Proof points ── */}
+      <ProofPoints />
 
       {/* ── Pricing ── */}
       <section id="pricing" className="render-deferred grain spotlight-top relative overflow-hidden bg-slate-950">
