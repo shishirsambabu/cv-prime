@@ -1,3 +1,4 @@
+import { stripBulletGlyph } from '@/lib/bulletInput';
 import type { CVData } from '@/types/cv.types';
 
 function cleanText(value: string): string {
@@ -36,7 +37,7 @@ export function cvDataToPlainText(data: CVData): string {
           [
             `${item.role || 'Role'} at ${item.company || 'Company'}`,
             line('Dates', [item.startDate, item.current ? 'Present' : item.endDate].filter(Boolean).join(' - ')),
-            ...item.bullets.filter(cleanText).map((bullet) => `- ${bullet}`),
+            ...item.bullets.map(stripBulletGlyph).filter(Boolean).map((bullet) => `- ${bullet}`),
           ]
             .filter(Boolean)
             .join('\n')

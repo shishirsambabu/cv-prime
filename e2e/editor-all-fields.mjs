@@ -182,6 +182,7 @@ await expectTyped('awards', page.locator('#awards-text'), 'Employee of the Year 
 // --- the live preview reflects what was typed ------------------------------
 const previewText = await page.evaluate(() => document.body.innerText);
 check('the preview shows the edited company', previewText.includes('Zerodha'));
+check('a bullet pasted with its own • is not doubled in the preview', previewText.includes('Cut p99 latency 40% → 120ms') && !previewText.includes('• Cut p99'));
 check('the preview shows the project', previewText.includes('UPI Reconciliation Engine'));
 check('the preview shows the removed role nowhere', !previewText.includes('Staff Engineer (Payments)'));
 

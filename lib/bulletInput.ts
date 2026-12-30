@@ -24,3 +24,16 @@ export const MAX_SUGGEST_BULLET_LENGTH = 3_000;
 export function stripListMarker(line: string): string {
   return line.replace(/^\s*(?:[-–—*•●▪◦‣·]\s*|\d{1,2}[.)](?=\s|[A-Za-z])\s*)+/, '').trim();
 }
+
+/**
+ * A CV line without a bullet glyph pasted in from Word or a PDF. The templates
+ * draw their own bullet, so "• Led a team" came out as "• • Led a team".
+ * Deliberately narrower than stripListMarker: a dash or asterisk only counts
+ * when a space follows ("-5% churn" is kept), and numbers are never touched.
+ * U+F0B7 and U+F0A7 are what Word's Symbol/Wingdings bullets turn into.
+ */
+export function stripBulletGlyph(line: string): string {
+  return line
+    .replace(/^\s*(?:[•●▪■◦‣⁃·➢►\uf0b7\uf0a7]\s*|[-–—*](?:\s+|$))+/, '')
+    .trim();
+}

@@ -220,6 +220,8 @@ Columns added post-init:
 - Copy that contradicts behaviour: "3 clean PDF exports" (free exports are watermarked), "All 8 premium templates" in `PrintGate` (5 are Pro), free-plan "AI bullet rewrites" on `/ats-resume-template` (Pro-gated server-side). These are pricing/positioning decisions, left for the owner.
 - `/api/ats-score` `saveScore` ignores DB errors and reports the score as saved. `cvDataSchema` still has no size bounds.
 - Experience/education/project entries are looked up by `id` (AI rewrite, ATS fix). AI output can repeat an id, so anything that builds CV data from outside the editor must pass its entries through `withUniqueIds` (`lib/cv.ts`), as `sanitizeCVData` and `normalizeGeneratedCVResult` do (2026-12-29).
+- Templates draw their own bullets, so `BulletList` and `cvText.ts` drop a pasted glyph with `stripBulletGlyph` (2026-12-30). Stored text is left as typed.
+- The CV store's undo/redo now steps correctly (2026-12-30), but no button or shortcut calls it yet, so users only have the browser's per-field undo.
 - Line breaks typed into the summary or a project description are kept in the editor but collapse to spaces in the preview and PDF. Changing that would reflow existing CVs, so it is left for the owner to decide.
 
 ---
