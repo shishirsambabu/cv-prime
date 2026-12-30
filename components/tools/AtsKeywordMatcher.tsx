@@ -73,7 +73,7 @@ function analyze(resume: string, jd: string): MatchResult {
   for (const tok of jdNorm.trim().split(' ')) {
     // Drop a leading ellipsis, but not the single dot of ".net".
     const t = tok.replace(/^\.{2,}/, '');
-    if (t.length < 3 && !['go', 'r', 'ml', 'ai', 'qa', 'ux', 'ui'].includes(t)) continue;
+    if (t.length < 3 && !['go', 'r', 'c#', 'ml', 'ai', 'qa', 'ux', 'ui'].includes(t)) continue;
     if (STOPWORDS.has(t)) continue;
     if (/^\d+$/.test(t)) continue;
     freq.set(t, (freq.get(t) ?? 0) + 1);

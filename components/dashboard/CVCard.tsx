@@ -194,6 +194,8 @@ export function CVCard({
 
   async function updateCV(payload: { title?: string; isPublic?: boolean }): Promise<boolean> {
     setError(null);
+    // The previous action's "CV renamed." must not sit beside this one's error.
+    setMessage(null);
     try {
       const response = await fetch(`/api/cvs/${id}`, {
         method: 'PATCH',
@@ -226,6 +228,7 @@ export function CVCard({
   async function handleRename(): Promise<void> {
     const cleanedTitle = draftTitle.trim();
     if (!cleanedTitle) {
+      setMessage(null);
       setError('Add a title before saving.');
       return;
     }
@@ -251,6 +254,7 @@ export function CVCard({
   async function handleClone(): Promise<void> {
     setPendingAction('clone');
     setError(null);
+    setMessage(null);
     try {
       const response = await fetch(`/api/cvs/${id}/clone`, {
         method: 'POST',
@@ -298,6 +302,7 @@ export function CVCard({
 
   async function handleCopyShareLink(): Promise<void> {
     const shareUrl = `${window.location.origin}/share/${id}`;
+    setError(null);
     try {
       await navigator.clipboard.writeText(shareUrl);
       setMessage('Share link copied.');
@@ -316,6 +321,7 @@ export function CVCard({
 
     setPendingAction('delete');
     setError(null);
+    setMessage(null);
     try {
       const response = await fetch(`/api/cvs/${id}`, {
         method: 'DELETE',

@@ -64,6 +64,8 @@ export function useAutoSave(): AutoSaveState {
   const [retryNonce, setRetryNonce] = useState(0);
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const failuresRef = useRef(0);
+  const sessionExpiredRef = useRef(false);
+  sessionExpiredRef.current = sessionExpired;
 
   useEffect(() => {
     // While a conflict is unresolved every save would be refused the same
@@ -194,6 +196,7 @@ export function useAutoSave(): AutoSaveState {
           if (response.ok) {
             useCVStore.getState().markSaved(snapshot);
             setRejectedCvId(null);
+            setSessionExpired(false);
           } else if (response.status === 409) {
             if (useCVStore.getState().cvId === flushedCvId) {
               useCVStore.getState().setSaveConflict(true);
@@ -226,6 +229,27 @@ export function useAutoSave(): AutoSaveState {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('pagehide', flush);
       flush();
+    };
+  }, []);
+
+  // The session-expired notice tells the user to sign in again in another tab
+  // and come back, and that the edits will then save. A 401 schedules no
+  // retry, so nothing did until they happened to type again; coming back is
+  // the cue to try once more.
+  useEffect(() => {
+    function retryAfterSignIn(): void {
+      if (!sessionExpiredRef.current || document.visibilityState === 'hidden') {
+        return;
+      }
+      dirtySinceRef.current = Date.now() - MAX_UNSAVED_MS;
+      setRetryNonce((n) => n + 1);
+    }
+
+    document.addEventListener('visibilitychange', retryAfterSignIn);
+    window.addEventListener('focus', retryAfterSignIn);
+    return () => {
+      document.removeEventListener('visibilitychange', retryAfterSignIn);
+      window.removeEventListener('focus', retryAfterSignIn);
     };
   }, []);
 

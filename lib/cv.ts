@@ -128,6 +128,22 @@ function withTypedFields<T extends object>(defaults: T, value: unknown): T {
   return result as T;
 }
 
+/**
+ * Gives every entry its own non-blank id, keeping the first use of each.
+ * AI output and legacy rows can repeat one, and the AI rewrite and ATS fix
+ * look a job up by id: with a repeated id, one job's bullets were written to
+ * another.
+ */
+export function withUniqueIds<T extends { id: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.map((item) => {
+    const trimmed = item.id.trim();
+    const id = trimmed && !seen.has(trimmed) ? trimmed : createId();
+    seen.add(id);
+    return id === item.id ? item : { ...item, id };
+  });
+}
+
 function sanitizePersonal(value: unknown): CVPersonal {
   return withTypedFields(createEmptyPersonal(), value);
 }
@@ -145,27 +161,31 @@ function sanitizeExperience(value: unknown): CVExperience[] {
   if (!Array.isArray(value)) {
     return [];
   }
-  return value.map((item) => ({
-    ...withTypedFields(createEmptyExperience(), item),
-    bullets: sanitizeStringArray(isRecord(item) ? item.bullets : undefined),
-  }));
+  return withUniqueIds(
+    value.map((item) => ({
+      ...withTypedFields(createEmptyExperience(), item),
+      bullets: sanitizeStringArray(isRecord(item) ? item.bullets : undefined),
+    }))
+  );
 }
 
 function sanitizeEducation(value: unknown): CVEducation[] {
   if (!Array.isArray(value)) {
     return [];
   }
-  return value.map((item) => withTypedFields(createEmptyEducation(), item));
+  return withUniqueIds(value.map((item) => withTypedFields(createEmptyEducation(), item)));
 }
 
 function sanitizeProjects(value: unknown): CVProject[] {
   if (!Array.isArray(value)) {
     return [];
   }
-  return value.map((item) => ({
-    ...withTypedFields(createEmptyProject(), item),
-    tech: sanitizeStringArray(isRecord(item) ? item.tech : undefined),
-  }));
+  return withUniqueIds(
+    value.map((item) => ({
+      ...withTypedFields(createEmptyProject(), item),
+      tech: sanitizeStringArray(isRecord(item) ? item.tech : undefined),
+    }))
+  );
 }
 
 /**

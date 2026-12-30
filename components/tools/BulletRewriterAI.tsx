@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Sparkles, Copy, Check, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
+import { CopyTextButton } from '@/components/tools/CopyTextButton';
 import { useAiTool } from '@/components/tools/ai/useAiTool';
 import { AiGate } from '@/components/tools/ai/AiGate';
 import { ToolTextarea, ToolInput, RunButton, ToolCard } from '@/components/tools/ai/fields';
@@ -13,24 +14,6 @@ interface RewriteResult {
 }
 
 const TOOL_PATH = '/tools/ai-bullet-rewriter';
-
-function CopyChip({ text }: { text: string }): JSX.Element {
-  const [done, setDone] = useState(false);
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        void navigator.clipboard.writeText(text);
-        setDone(true);
-        window.setTimeout(() => setDone(false), 1500);
-      }}
-      className="shrink-0 rounded-lg border border-white/10 bg-white/[0.05] p-1.5 text-slate-300 transition hover:bg-white/[0.1] hover:text-white"
-      aria-label="Copy"
-    >
-      {done ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
-    </button>
-  );
-}
 
 export function BulletRewriterAI(): JSX.Element {
   const [bullets, setBullets] = useState('');
@@ -91,7 +74,7 @@ export function BulletRewriterAI(): JSX.Element {
                   <div key={o} className="flex items-start gap-3 rounded-xl border border-cyan-400/20 bg-cyan-500/[0.06] p-3.5">
                     <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
                     <p className="flex-1 text-sm leading-6 text-white">{o}</p>
-                    <CopyChip text={o} />
+                    <CopyTextButton text={o} />
                   </div>
                 ))}
               </div>

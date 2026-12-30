@@ -1,3 +1,4 @@
+import { withUniqueIds } from '@/lib/cv';
 import type { CVData } from '@/types/cv.types';
 
 interface GeneratedCVAnalysis {
@@ -32,23 +33,18 @@ export function normalizeGeneratedCVResult(result: GeneratedCVResult): Generated
         website: result.cvData.personal.website.trim(),
         summary: result.cvData.personal.summary.trim(),
       },
-      experience: result.cvData.experience.map((item) => ({
+      experience: withUniqueIds(result.cvData.experience).map((item) => ({
         ...item,
-        id: item.id.trim() || crypto.randomUUID(),
         bullets: safeStringArray(item.bullets).slice(0, 8),
       })),
-      education: result.cvData.education.map((item) => ({
-        ...item,
-        id: item.id.trim() || crypto.randomUUID(),
-      })),
+      education: withUniqueIds(result.cvData.education),
       skills: {
         technical: safeStringArray(result.cvData.skills.technical),
         soft: safeStringArray(result.cvData.skills.soft),
         languages: safeStringArray(result.cvData.skills.languages),
       },
-      projects: result.cvData.projects.map((item) => ({
+      projects: withUniqueIds(result.cvData.projects).map((item) => ({
         ...item,
-        id: item.id.trim() || crypto.randomUUID(),
         tech: safeStringArray(item.tech),
       })),
       certifications: safeStringArray(result.cvData.certifications),

@@ -133,6 +133,7 @@ const toRun =
         'editor-ai-rewrite.mjs',
         'modal-viewports.mjs',
         'fresh-navigation.mjs',
+        'free-tools.mjs',
       ];
 let failures = 0;
 

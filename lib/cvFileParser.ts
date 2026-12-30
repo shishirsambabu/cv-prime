@@ -9,7 +9,7 @@ interface MammothModule {
 
 function normalizeExtractedText(value: string): string {
   return value
-    .replace(/\r/g, '\n')
+    .replace(/\r\n?/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/[ \t]{2,}/g, ' ')
     .trim();

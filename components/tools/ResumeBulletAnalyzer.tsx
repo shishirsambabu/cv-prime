@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Wand2, RotateCcw, CheckCircle2, XCircle } from 'lucide-react';
+import { stripListMarker } from '@/lib/bulletInput';
 
 const ACTION_VERBS = new Set([
   'built', 'led', 'shipped', 'designed', 'developed', 'created', 'launched', 'managed', 'drove',
@@ -28,12 +29,12 @@ interface BulletResult {
 }
 
 function analyzeBullet(raw: string): BulletResult {
-  const text = raw.replace(/^[-•*●\d.)\s]+/, '').trim();
+  const text = stripListMarker(raw);
   const lower = text.toLowerCase();
   const words = text.split(/\s+/).filter(Boolean).length;
   const firstWord = lower.split(/\s+/)[0]?.replace(/[^a-z]/g, '') ?? '';
   const hasVerb = ACTION_VERBS.has(firstWord);
-  const hasMetric = /(\d|₹|\$|%|cr\b|lakh|million|\bk\b)/i.test(text);
+  const hasMetric = /(\d|₹|\$|%|\bcr\b|lakh|million|\bk\b)/i.test(text);
   const goodLength = words >= 6 && words <= 34;
   const noFiller = !WEAK_OPENERS.some((w) => lower.startsWith(w) || lower.includes(` ${w} `));
   const score = [hasVerb, hasMetric, goodLength, noFiller].filter(Boolean).length;
@@ -56,7 +57,7 @@ export function ResumeBulletAnalyzer(): JSX.Element {
   const canRun = text.trim().length > 10;
 
   function run(): void {
-    const bullets = text.split('\n').map((l) => l.trim()).filter((l) => l.replace(/^[-•*●\d.)\s]+/, '').trim().length > 3);
+    const bullets = text.split('\n').map((l) => l.trim()).filter((l) => stripListMarker(l).length > 3);
     setResults(bullets.map(analyzeBullet));
     if (typeof window !== 'undefined') {
       window.requestAnimationFrame(() => document.getElementById('rba-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
