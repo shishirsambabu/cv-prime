@@ -148,6 +148,9 @@ try {
   await seed(DEFAULT_ORDER);
   await page.goto(`${BASE}/print/${CV_ID}?token=e2e`, { waitUntil: 'networkidle' });
   const printed = await page.evaluate(() => document.querySelector('.print-page')?.textContent ?? '');
+  // Browsers offer the page title as the PDF's file name.
+  const printTitle = await page.title();
+  check('the PDF is named after the person, not the site', printTitle === 'Asha_Rao_Resume', printTitle);
   check('the print page renders the CV', printed.includes('Asha Rao') && printed.includes('Company 0'));
   check('export has no summary hint for an empty summary', !/Add a focused/.test(printed));
   check('export has no "Role title" hint for an empty role', !printed.includes('Role title'));

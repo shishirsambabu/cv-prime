@@ -10,7 +10,35 @@ function line(label: string, value: string): string | null {
   return cleaned ? `${label}: ${cleaned}` : null;
 }
 
+function hasAnyText(values: string[]): boolean {
+  return values.some((value) => cleanText(value) !== '');
+}
+
 export function cvDataToPlainText(data: CVData): string {
+  // "Add" creates an entry before anything is typed into it. Sent as-is, the
+  // AI was told the candidate had worked as "Role at Company".
+  const experience = data.experience.filter((item) =>
+    hasAnyText([
+      item.role,
+      item.company,
+      item.startDate,
+      item.endDate,
+      ...item.bullets.map(stripBulletGlyph),
+    ])
+  );
+  const education = data.education.filter((item) =>
+    hasAnyText([
+      item.degree,
+      item.institution,
+      item.field,
+      item.startDate,
+      item.endDate,
+      item.gpa ?? '',
+    ])
+  );
+  const projects = data.projects.filter((item) =>
+    hasAnyText([item.name, item.description, item.url ?? '', ...item.tech])
+  );
   const sections: string[] = [];
 
   sections.push(
@@ -29,13 +57,13 @@ export function cvDataToPlainText(data: CVData): string {
       .join('\n')
   );
 
-  if (data.experience.length > 0) {
+  if (experience.length > 0) {
     sections.push(
       [
         'Experience',
-        ...data.experience.map((item) =>
+        ...experience.map((item) =>
           [
-            `${item.role || 'Role'} at ${item.company || 'Company'}`,
+            [item.role, item.company].filter(cleanText).join(' at ') || 'Untitled role',
             line('Dates', [item.startDate, item.current ? 'Present' : item.endDate].filter(Boolean).join(' - ')),
             ...item.bullets.map(stripBulletGlyph).filter(Boolean).map((bullet) => `- ${bullet}`),
           ]
@@ -46,13 +74,13 @@ export function cvDataToPlainText(data: CVData): string {
     );
   }
 
-  if (data.education.length > 0) {
+  if (education.length > 0) {
     sections.push(
       [
         'Education',
-        ...data.education.map((item) =>
+        ...education.map((item) =>
           [
-            `${item.degree || 'Degree'}${item.field ? `, ${item.field}` : ''}`,
+            [item.degree, item.field].filter(cleanText).join(', ') || 'Untitled course',
             line('Institution', item.institution),
             line('Dates', [item.startDate, item.endDate].filter(Boolean).join(' - ')),
             line('GPA', item.gpa),
@@ -75,11 +103,11 @@ export function cvDataToPlainText(data: CVData): string {
       .join('\n')
   );
 
-  if (data.projects.length > 0) {
+  if (projects.length > 0) {
     sections.push(
       [
         'Projects',
-        ...data.projects.map((project) =>
+        ...projects.map((project) =>
           [
             project.name || 'Project',
             line('Description', project.description),

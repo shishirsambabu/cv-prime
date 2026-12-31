@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CoverLetterEditor } from '@/components/cover-letter/CoverLetterEditor';
+import { formatIstDate } from '@/lib/istDate';
 import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database.types';
 
@@ -56,7 +57,7 @@ export default async function CoverLetterPage({
           {coverLetter.title}
         </h1>
         <p className="mt-3 text-sm text-slate-300">
-          Created {coverLetter.created_at ? new Date(coverLetter.created_at).toLocaleString() : 'recently'}
+          Created {(coverLetter.created_at && formatIstDate(coverLetter.created_at)) || 'recently'}
         </p>
       </section>
 

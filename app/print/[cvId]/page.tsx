@@ -1,7 +1,9 @@
+import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { templateMap } from '@/components/templates';
 import { consumePdfExportToken } from '@/lib/billingQuota';
 import { readStoredCVData } from '@/lib/cv';
+import { exportFileName } from '@/lib/exportFileName';
 import { PRO_TEMPLATES } from '@/lib/constants';
 import { normalizeTemplateId } from '@/lib/templateId';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -39,6 +41,36 @@ const PRINT_STYLES = `
   }
   body { background: #ffffff !important; }
 `;
+
+// Without its own title the page inherited the homepage's, so every exported
+// resume was offered as "CV Prime — AI CV Builder & ATS Resume Maker….pdf".
+export async function generateMetadata({
+  params,
+}: {
+  params: { cvId: string };
+}): Promise<Metadata> {
+  const fallback: Metadata = { title: { absolute: 'Resume' } };
+  try {
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return fallback;
+    const { data } = await supabase
+      .from('cvs')
+      .select('title, data')
+      .eq('id', params.cvId)
+      .eq('user_id', user.id)
+      .maybeSingle();
+    const cv = data as Pick<CVRow, 'title' | 'data'> | null;
+    if (!cv) return fallback;
+    return {
+      title: { absolute: exportFileName(readStoredCVData(cv.data).personal.name, cv.title) },
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 export default async function PrintPage({
   params,
