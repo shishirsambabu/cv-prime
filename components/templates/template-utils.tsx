@@ -6,6 +6,7 @@ import type {
   CVProject,
   SectionId,
 } from '@/types/cv.types';
+import { stripBulletGlyph } from '@/lib/bulletInput';
 import { sectionTitle } from '@/lib/cv';
 import { cn } from '@/lib/utils';
 
@@ -289,7 +290,7 @@ function BulletList({
   theme: TemplateTheme;
   highlight?: HighlightConfig;
 }): JSX.Element | null {
-  const filtered = items.filter(hasText);
+  const filtered = items.filter((item) => hasText(stripBulletGlyph(item)));
 
   if (filtered.length === 0) {
     return null;
@@ -299,9 +300,10 @@ function BulletList({
     <ul className={cn('mt-[6px] list-disc space-y-[3px] pl-[16px] text-[9.5pt] leading-[1.48]', theme.mutedClassName)}>
       {filtered.map((item, index) => {
         const tone = highlightTone(highlight, item);
+        const text = stripBulletGlyph(item);
         return (
           <li key={`${item}-${index}`}>
-            {tone ? <span className={highlightClass(tone)}>{item}</span> : item}
+            {tone ? <span className={highlightClass(tone)}>{text}</span> : text}
           </li>
         );
       })}
@@ -563,13 +565,13 @@ function sectionContent(
       ) : null;
     }
     case 'certifications':
-      return data.certifications.some(hasText) ? (
+      return data.certifications.some((item) => hasText(stripBulletGlyph(item))) ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <BulletList items={data.certifications} theme={theme} />
         </Section>
       ) : null;
     case 'awards':
-      return data.awards.some(hasText) ? (
+      return data.awards.some((item) => hasText(stripBulletGlyph(item))) ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <BulletList items={data.awards} theme={theme} />
         </Section>

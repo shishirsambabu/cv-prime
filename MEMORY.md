@@ -247,6 +247,8 @@ Columns added post-init:
 - About 60 places (marketing pages, blog, `llms.txt`) say ATS scoring is "calibrated" for Indian ATS platforms or employers. No such calibration was found in the code, and `/ats-score-methodology` says vendors do not publish their logic. Rewording is a site-wide positioning decision left for the owner.
 - The salary guide methodology note says ranges come from job postings, recruiter-shared bands and self-reported data; nothing in the repo records those inputs. Owner to confirm or reword.
 - Experience/education/project entries are looked up by `id` (AI rewrite, ATS fix). AI output can repeat an id, so anything that builds CV data from outside the editor must pass its entries through `withUniqueIds` (`lib/cv.ts`), as `sanitizeCVData` and `normalizeGeneratedCVResult` do (2026-12-29).
+- Templates draw their own bullets, so `BulletList` and `cvText.ts` drop a pasted glyph with `stripBulletGlyph` (2026-12-30). Stored text is left as typed.
+- The CV store's undo/redo now steps correctly (2026-12-30), but no button or shortcut calls it yet, so users only have the browser's per-field undo.
 - Line breaks typed into the summary or a project description are kept in the editor but collapse to spaces in the preview and PDF. Changing that would reflow existing CVs, so it is left for the owner to decide.
 
 ---
