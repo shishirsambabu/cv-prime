@@ -147,6 +147,32 @@ check('skills field keeps a trailing comma and space', (await technical.inputVal
 await technical.type('Kafka', { delay: 15 });
 check('skills field can continue after a trailing comma', (await technical.inputValue()) === 'Go, Postgres, Kafka', JSON.stringify(await technical.inputValue()));
 
+// A skill listed twice gave React two preview chips with one key, and every
+// further keystroke before them left another stale copy in the preview.
+await technical.fill('C, Kotlin, Kotlin');
+await technical.press('Home');
+await technical.press('ArrowRight');
+await technical.type('plusplus', { delay: 15 });
+const kotlinChips = await page
+  .getByTestId('preview-frame')
+  .evaluate((el) => (el.textContent.match(/Kotlin/g) ?? []).length);
+check('editing before a repeated skill leaves no stale chips in the preview', kotlinChips === 2, `${kotlinChips} chips`);
+
+// A skills list copied one per line: the browser turns the line breaks into
+// spaces, which made one skill out of the whole list.
+await summary.fill('Terraform\n• Ansible\nHelm');
+await summary.press('ControlOrMeta+a');
+await summary.press('ControlOrMeta+c');
+await technical.fill('Go, ');
+await technical.press('End');
+await technical.press('ControlOrMeta+v');
+check('a pasted one-per-line list becomes separate skills', (await technical.inputValue()) === 'Go, Terraform, Ansible, Helm', JSON.stringify(await technical.inputValue()));
+await technical.type(', Vault', { delay: 15 });
+check('typing continues at the end of the pasted list', (await technical.inputValue()) === 'Go, Terraform, Ansible, Helm, Vault', JSON.stringify(await technical.inputValue()));
+const helmChips = await page.getByTestId('preview-frame').getByText('Helm', { exact: true }).count();
+check('the preview shows a pasted skill as its own chip', helmChips === 1, `${helmChips} chips`);
+await technical.fill('Go, Postgres, Kafka');
+
 // --- multi-line bullets ---------------------------------------------------
 // Empty lines are stripped on the way to the store, so the textarea must read
 // from the form value, not the store, or Enter would never open a new line.

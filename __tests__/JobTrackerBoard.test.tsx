@@ -349,4 +349,63 @@ describe('JobTrackerBoard', () => {
     );
     expect(stage().value).toBe('applied');
   });
+
+  // Browser Back remounts the board with the router's cached list, the same
+  // object as before; a list read again from the server is a new one.
+  it('keeps moves when remounted with the same list, but trusts a newly read one', async () => {
+    global.fetch = jest.fn(async () => ({ ok: true }) as Response);
+    const list: JobTrackerItem[] = [
+      {
+        id: 'job-1',
+        company: 'Acme',
+        role: 'Product manager',
+        status: 'saved',
+        applied_date: null,
+        notes: null,
+        job_url: null,
+      },
+    ];
+    const stage = () => screen.getByLabelText('Stage for Product manager at Acme');
+
+    const first = render(<JobTrackerBoard initialJobs={list} plan="free" />);
+    fireEvent.change(stage(), { target: { value: 'offer' } });
+    await waitFor(() => expect(mockRefresh).toHaveBeenCalled());
+    first.unmount();
+
+    const second = render(<JobTrackerBoard initialJobs={list} plan="free" />);
+    expect(stage()).toHaveValue('offer');
+    second.unmount();
+
+    render(<JobTrackerBoard initialJobs={[{ ...list[0]!, status: 'rejected' }]} plan="free" />);
+    expect(stage()).toHaveValue('rejected');
+  });
+
+  it('forgets a move that fails after the board was left', async () => {
+    let fail: () => void = () => undefined;
+    global.fetch = jest.fn(
+      () => new Promise<Response>((_resolve, reject) => (fail = () => reject(new TypeError('x')))),
+    );
+    const list: JobTrackerItem[] = [
+      {
+        id: 'job-1',
+        company: 'Acme',
+        role: 'Product manager',
+        status: 'saved',
+        applied_date: null,
+        notes: null,
+        job_url: null,
+      },
+    ];
+    const stage = () => screen.getByLabelText('Stage for Product manager at Acme');
+
+    const first = render(<JobTrackerBoard initialJobs={list} plan="free" />);
+    fireEvent.change(stage(), { target: { value: 'offer' } });
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    first.unmount();
+    fail();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    render(<JobTrackerBoard initialJobs={list} plan="free" />);
+    expect(stage()).toHaveValue('saved');
+  });
 });

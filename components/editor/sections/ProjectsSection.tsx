@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { createZodResolver } from '@/lib/createZodResolver';
 import { createEmptyProject } from '@/lib/cv';
+import { pasteLineListAsCsv } from '@/lib/pasteAsList';
 import { useCVStore } from '@/store/cvStore';
 import type { CVProject } from '@/types/cv.types';
 
@@ -122,6 +123,7 @@ export function ProjectsSection(): JSX.Element {
                 <Label htmlFor={`project-${field.id}-tech`}>Tech stack</Label>
                 <Input
                   id={`project-${field.id}-tech`}
+                  onPaste={pasteLineListAsCsv}
                   value={(form.watch(`projects.${index}.tech`) ?? []).join(',')}
                   onChange={(event) =>
                     // Keep the raw comma-separated text as typed; trimming and

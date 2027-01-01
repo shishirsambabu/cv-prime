@@ -105,7 +105,12 @@ export function calculateNoticePeriod(input: NoticeInput): NoticeResult | null {
   }
 
   const noticeStart = input.countResignationDay ? resignation : addDays(resignation, 1);
-  const fullTermLastDay = input.countResignationDay ? addDays(exclusiveEnd, -1) : exclusiveEnd;
+  // Subtracting a day assumes the target month has the resignation date. When it
+  // does not (31 Dec + 2 months), the term already ends on that month's last day.
+  const clampedToMonthEnd =
+    input.unit === 'months' && exclusiveEnd.getUTCDate() !== resignation.getUTCDate();
+  const fullTermLastDay =
+    input.countResignationDay && !clampedToMonthEnd ? addDays(exclusiveEnd, -1) : exclusiveEnd;
   const fullTermDays = daysBetweenInclusive(noticeStart, fullTermLastDay);
 
   // You always serve at least one day (the notice start), so cap the release.

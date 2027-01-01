@@ -148,6 +148,9 @@ try {
   await seed(DEFAULT_ORDER);
   await page.goto(`${BASE}/print/${CV_ID}?token=e2e`, { waitUntil: 'networkidle' });
   const printed = await page.evaluate(() => document.querySelector('.print-page')?.textContent ?? '');
+  // Browsers offer the page title as the PDF's file name.
+  const printTitle = await page.title();
+  check('the PDF is named after the person, not the site', printTitle === 'Asha_Rao_Resume', printTitle);
   check('the print page renders the CV', printed.includes('Asha Rao') && printed.includes('Company 0'));
   check('export has no summary hint for an empty summary', !/Add a focused/.test(printed));
   check('export has no "Role title" hint for an empty role', !printed.includes('Role title'));
@@ -164,6 +167,11 @@ try {
   // Page 2 keeps its padding: with the padding applied once, the second
   // sheet started with text at the top edge.
   await page.emulateMedia({ media: 'print' });
+  // A visitor who has not answered the consent banner must not get it on paper.
+  check(
+    'site banners are not printed onto the exported CV',
+    !(await page.getByText('Help us improve CV Prime').isVisible()),
+  );
   const decoration = await page.evaluate(() => {
     const article = document.querySelector('.print-page article');
     const style = article ? getComputedStyle(article) : null;

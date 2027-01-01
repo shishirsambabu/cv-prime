@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Copy, Check } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { CopyTextButton } from '@/components/tools/CopyTextButton';
 import { useAiTool } from '@/components/tools/ai/useAiTool';
 import { AiGate } from '@/components/tools/ai/AiGate';
 import { ToolTextarea, ToolInput, RunButton, ToolCard } from '@/components/tools/ai/fields';
@@ -25,7 +26,6 @@ export function OutreachEmailAI(): JSX.Element {
   const [company, setCompany] = useState('');
   const [recipient, setRecipient] = useState('');
   const [context, setContext] = useState('');
-  const [copied, setCopied] = useState(false);
   const { run, loading, gate, gateMessage, data } = useAiTool<OutreachResult>('/api/tools/outreach');
   const tooShort = context.trim().length < 10;
 
@@ -82,10 +82,7 @@ export function OutreachEmailAI(): JSX.Element {
         <ToolCard>
           <div className="flex items-center justify-between">
             <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Subject</p>
-            <button type="button" onClick={() => { void navigator.clipboard.writeText(`Subject: ${data.subject}\n\n${data.email}`); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }} className="inline-flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/[0.12]">
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Copied' : 'Copy all'}
-            </button>
+            <CopyTextButton text={`Subject: ${data.subject}\n\n${data.email}`} label="Copy all" />
           </div>
           <p className="mt-1.5 text-sm font-semibold text-white">{data.subject}</p>
           <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-100">{data.email}</p>

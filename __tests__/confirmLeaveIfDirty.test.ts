@@ -1,4 +1,5 @@
 import { confirmLeaveIfDirty } from '@/lib/confirmLeaveIfDirty';
+import { setLetterDirty } from '@/lib/coverLetterDraft';
 import { useCVStore } from '@/store/cvStore';
 import { createDefaultCVData } from '@/lib/cv';
 import type { MouseEvent } from 'react';
@@ -51,5 +52,17 @@ describe('confirmLeaveIfDirty', () => {
 
     expect(window.confirm).toHaveBeenCalled();
     expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+
+  it('also asks about an unsaved cover letter', () => {
+    setLetterDirty('letter-1', true);
+    window.confirm = jest.fn(() => false);
+    const event = mockClickEvent();
+
+    confirmLeaveIfDirty(event);
+
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringMatching(/cover letter/i));
+    expect(event.preventDefault).toHaveBeenCalled();
+    setLetterDirty('letter-1', false);
   });
 });

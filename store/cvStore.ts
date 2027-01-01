@@ -140,6 +140,14 @@ export const useCVStore = create<CVStore>()(
         data: state.data,
         templateId: state.templateId,
       }),
+      // Without this every set() was recorded, including ones that change only
+      // isDirty or lastSaved: undo() records itself, so a second undo (and any
+      // redo) did nothing, and each autosave used up a step of the history.
+      // `data` is always replaced, never mutated, so identity is enough.
+      equality: (past, current) =>
+        past.cvId === current.cvId &&
+        past.data === current.data &&
+        past.templateId === current.templateId,
     }
   )
 );

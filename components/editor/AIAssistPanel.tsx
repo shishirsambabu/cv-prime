@@ -7,6 +7,7 @@ import { NoKeyPrompt } from '@/components/ai/NoKeyPrompt';
 import { KeyExpiredPrompt } from '@/components/ai/KeyExpiredPrompt';
 import { captureClientEvent } from '@/lib/clientAnalytics';
 import { MAX_SUGGEST_BULLET_LENGTH } from '@/lib/bulletInput';
+import { SESSION_EXPIRED_MESSAGE } from '@/lib/sessionExpired';
 import { useCVStore } from '@/store/cvStore';
 import type { CVData, Plan } from '@/types/cv.types';
 import { UpgradeModal } from '@/components/payments/UpgradeModal';
@@ -175,9 +176,11 @@ export function AIAssistPanel({ plan }: { plan: Plan }): JSX.Element {
         setErrorMessage(
           typeof payload.message === 'string' && payload.message.trim()
             ? payload.message
-            : response.status >= 502
-              ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
-              : null
+            : response.status === 401
+              ? SESSION_EXPIRED_MESSAGE
+              : response.status >= 502
+                ? `The AI server timed out or returned HTTP ${response.status}. Please try again.`
+                : null
         );
         return;
       }

@@ -137,7 +137,7 @@ function scoreClassName(score: number | null): string {
 
 function UpgradeGate({ onClose }: { onClose: () => void }): JSX.Element {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm">
       <div className="relative w-full max-w-xl rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8">
         <button
           type="button"
@@ -194,6 +194,8 @@ export function CVCard({
 
   async function updateCV(payload: { title?: string; isPublic?: boolean }): Promise<boolean> {
     setError(null);
+    // The previous action's "CV renamed." must not sit beside this one's error.
+    setMessage(null);
     try {
       const response = await fetch(`/api/cvs/${id}`, {
         method: 'PATCH',
@@ -226,6 +228,7 @@ export function CVCard({
   async function handleRename(): Promise<void> {
     const cleanedTitle = draftTitle.trim();
     if (!cleanedTitle) {
+      setMessage(null);
       setError('Add a title before saving.');
       return;
     }
@@ -251,6 +254,7 @@ export function CVCard({
   async function handleClone(): Promise<void> {
     setPendingAction('clone');
     setError(null);
+    setMessage(null);
     try {
       const response = await fetch(`/api/cvs/${id}/clone`, {
         method: 'POST',
@@ -298,6 +302,7 @@ export function CVCard({
 
   async function handleCopyShareLink(): Promise<void> {
     const shareUrl = `${window.location.origin}/share/${id}`;
+    setError(null);
     try {
       await navigator.clipboard.writeText(shareUrl);
       setMessage('Share link copied.');
@@ -316,6 +321,7 @@ export function CVCard({
 
     setPendingAction('delete');
     setError(null);
+    setMessage(null);
     try {
       const response = await fetch(`/api/cvs/${id}`, {
         method: 'DELETE',
@@ -435,7 +441,9 @@ export function CVCard({
         <div className="mt-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
             <Clock3 className="h-4 w-4" />
-            Edited {formatRelativeTime(lastEdited)}
+            {/* The minute can tick over between the server render and this one;
+                unsuppressed, that is a hydration error that re-renders the page. */}
+            <span suppressHydrationWarning>Edited {formatRelativeTime(lastEdited)}</span>
           </div>
           <Link
             href={`/editor/${id}`}

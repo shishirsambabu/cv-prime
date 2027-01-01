@@ -124,6 +124,30 @@ const kept = await letterBox.evaluate((el) => el.value.length);
 check('the cover letter job description is capped at 15,000 characters', kept === 15000, String(kept));
 check('typing into the capped box still works', await letterBox.isEditable());
 
+// 3. An uploaded PDF keeps its lines: it used to arrive as one long paragraph.
+const pdfPage = await context.newPage();
+await pdfPage.setContent(
+  '<h1>Asha Rao</h1><h2>Experience</h2><ul><li>Cut API latency by 40%</li><li>Led a team of 5</li></ul><h2 style="page-break-before:always">Skills</h2><p>Java, SQL</p>',
+);
+const pdf = await pdfPage.pdf();
+await pdfPage.close();
+await page.goto(`${BASE}/tools/ai-cv-roast`, { waitUntil: 'domcontentloaded' });
+const resumeBox = page.getByLabel('Your resume', { exact: true });
+await waitForHydration(resumeBox);
+await page.locator('input[type=file]').setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: pdf });
+await page
+  .waitForFunction(() => [...document.querySelectorAll('textarea')].some((el) => el.value.includes('Java')), undefined, { timeout: 60_000 })
+  .catch(() => undefined);
+const uploaded = await resumeBox.inputValue();
+check(
+  'an uploaded PDF keeps one line per heading and bullet',
+  ['Experience', 'Cut API latency by 40%', 'Led a team of 5', 'Skills', 'Java, SQL'].every((line) => uploaded.split('\n').includes(line)),
+  JSON.stringify(uploaded),
+);
+await page.locator('input[type=file]').setInputFiles({ name: 'cv.doc', mimeType: 'application/msword', buffer: Buffer.from('old word file') });
+await page.getByText('Save an older .doc file as .docx first').waitFor({ timeout: 30_000 }).catch(() => undefined);
+check('an old .doc file is told what to do', await page.getByText('Save an older .doc file as .docx first').isVisible());
+
 check('no uncaught errors during the run', pageErrors.length === 0, JSON.stringify(pageErrors).slice(0, 800));
 
 await browser.close();

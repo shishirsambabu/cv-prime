@@ -3,10 +3,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  clearUnconfirmedDraft,
+  getSavedLetter,
+  getUnconfirmedDraft,
+  rememberSavedLetter,
+  setLetterDirty,
+  setUnconfirmedDraft,
+} from '@/lib/coverLetterDraft';
 
 interface CoverLetterEditorProps {
   coverLetterId: string;
   initialContent: string;
+  /** Server time (ms) at which `initialContent` was read. */
+  loadedAt: number;
 }
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error' | 'expired' | 'missing' | 'limited';
@@ -17,6 +27,30 @@ const saveMessages: Record<Exclude<SaveState, 'idle' | 'saving' | 'saved'>, stri
   missing: 'This cover letter no longer exists, so it cannot be saved. Copy your text to keep it.',
   limited: 'You have saved this letter many times in the last hour. Wait a few minutes, then save again.',
 };
+
+function patchLetter(id: string, content: string, keepalive = false): Promise<Response> {
+  return fetch(`/api/cover-letter/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content }),
+    ...(keepalive ? { keepalive: true } : {}),
+  });
+}
+
+/** The server's time for a save, comparable with the page's `loadedAt`. */
+async function readSavedAt(response: Response): Promise<number> {
+  try {
+    const payload = (await response.json()) as { savedAt?: unknown };
+    if (typeof payload.savedAt === 'number') return payload.savedAt;
+  } catch {
+    // Fall through: the save itself succeeded.
+  }
+  return Date.now();
+}
+
+// Browsers refuse keepalive bodies over 64KiB; a letter is at most 20,000
+// characters, which can exceed that in scripts such as Hindi or Tamil.
+const KEEPALIVE_MAX_CHARS = 15_000;
 
 /**
  * The cover letter page used to render the draft in a bare, uncontrolled
@@ -29,6 +63,7 @@ const saveMessages: Record<Exclude<SaveState, 'idle' | 'saving' | 'saved'>, stri
 export function CoverLetterEditor({
   coverLetterId,
   initialContent,
+  loadedAt,
 }: CoverLetterEditorProps): JSX.Element {
   const [content, setContent] = useState(initialContent);
   const [savedContent, setSavedContent] = useState(initialContent);
@@ -37,6 +72,66 @@ export function CoverLetterEditor({
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isDirty = content !== savedContent;
+  // Read when the editor unmounts, where state from the last render is needed.
+  const latest = useRef({ content, isDirty, saveState });
+  latest.current = { content, isDirty, saveState };
+  const restoredFor = useRef<string | null>(null);
+  const pendingSave = useRef<Promise<void>>(Promise.resolve());
+
+  // On browser Back the router shows its own older copy of this page, whose
+  // text predates saves made since; saving again from it would overwrite them.
+  // Prefer what this tab last saved over a page read before that save, and
+  // bring back edits not confirmed as saved when the letter was last left. In
+  // an effect, not the initial state, so that the first client render still
+  // matches the server's HTML.
+  useEffect(() => {
+    // Once per letter: running again would replace text on screen.
+    if (restoredFor.current === coverLetterId) return;
+    restoredFor.current = coverLetterId;
+    const saved = getSavedLetter(coverLetterId);
+    if (saved && saved.savedAt >= loadedAt) {
+      setSavedContent(saved.content);
+      setContent(saved.content);
+    }
+    const draft = getUnconfirmedDraft(coverLetterId);
+    if (draft !== undefined) {
+      // On screen again, so forgotten here: if the user undoes these edits,
+      // they must not return on the next visit. Leaving unsaved re-adds them.
+      clearUnconfirmedDraft(coverLetterId);
+      setContent(draft);
+    }
+  }, [coverLetterId, loadedAt]);
+
+  useEffect(() => {
+    setLetterDirty(coverLetterId, isDirty);
+    return () => setLetterDirty(coverLetterId, false);
+  }, [coverLetterId, isDirty]);
+
+  // Leaving inside the app (a link, browser Back) unmounts this component
+  // without a beforeunload event, which used to drop unsaved edits silently.
+  // Save them on the way out, as the CV editor does.
+  useEffect(
+    () => () => {
+      const { content: text, isDirty: dirty, saveState: state } = latest.current;
+      if (!dirty || state === 'missing') {
+        return;
+      }
+      setUnconfirmedDraft(coverLetterId, text);
+      // After any save still in flight, so an older one cannot land last.
+      void pendingSave.current
+        .then(() => patchLetter(coverLetterId, text, text.length <= KEEPALIVE_MAX_CHARS))
+        .then(async (response) => {
+          if (response.ok) {
+            rememberSavedLetter(coverLetterId, text, await readSavedAt(response));
+            clearUnconfirmedDraft(coverLetterId, text);
+          }
+        })
+        .catch(() => {
+          // Kept as an unconfirmed draft; reopening the letter restores it.
+        });
+    },
+    [coverLetterId]
+  );
 
   useEffect(() => {
     if (!isDirty) {
@@ -60,22 +155,24 @@ export function CoverLetterEditor({
     []
   );
 
-  async function handleSave(): Promise<void> {
+  function handleSave(): void {
+    pendingSave.current = save();
+  }
+
+  async function save(): Promise<void> {
     // Captured before the request: the user can keep typing while it is in
     // flight, and only what was actually sent may be marked as saved.
     const sent = content;
     setSaveState('saving');
 
     try {
-      const response = await fetch(`/api/cover-letter/${coverLetterId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: sent }),
-      });
+      const response = await patchLetter(coverLetterId, sent);
 
       if (response.ok) {
         setSavedContent(sent);
         setSaveState('saved');
+        clearUnconfirmedDraft(coverLetterId);
+        rememberSavedLetter(coverLetterId, sent, await readSavedAt(response));
         return;
       }
 

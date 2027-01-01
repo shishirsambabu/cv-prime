@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { createZodResolver } from '@/lib/createZodResolver';
+import { pasteLineListAsCsv } from '@/lib/pasteAsList';
 import { useCVStore } from '@/store/cvStore';
 import type { CVSkills } from '@/types/cv.types';
 
@@ -90,16 +91,16 @@ export function SkillsSection(): JSX.Element {
     <div className="grid gap-4">
       <div className="grid gap-2">
         <Label htmlFor="skills-technical">Technical skills</Label>
-        <Input id="skills-technical" {...form.register('technical')} />
+        <Input id="skills-technical" onPaste={pasteLineListAsCsv} {...form.register('technical')} />
         <p className="text-xs text-slate-500">Separate skills with commas.</p>
       </div>
       <div className="grid gap-2">
         <Label htmlFor="skills-soft">Soft skills</Label>
-        <Input id="skills-soft" {...form.register('soft')} />
+        <Input id="skills-soft" onPaste={pasteLineListAsCsv} {...form.register('soft')} />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="skills-languages">Languages</Label>
-        <Input id="skills-languages" {...form.register('languages')} />
+        <Input id="skills-languages" onPaste={pasteLineListAsCsv} {...form.register('languages')} />
       </div>
     </div>
   );

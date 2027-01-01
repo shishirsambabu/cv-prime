@@ -1,5 +1,6 @@
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getRecipient } from '@/lib/email/recipient';
+import { formatIstDate } from '@/lib/istDate';
 import { sendEmail, type SendOutcome } from '@/lib/email/send';
 import { recordLifecycleEvent } from '@/lib/lifecycle/events';
 import {
@@ -23,9 +24,7 @@ function formatAmount(amount: number | null | undefined, currency = 'INR'): stri
 }
 
 function formatDate(iso?: string | null): string | null {
-  const d = iso ? new Date(iso) : new Date();
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  return formatIstDate(iso ? iso : new Date());
 }
 
 /** Welcome email — sent once per user, guarded by profiles.welcome_email_sent_at. */

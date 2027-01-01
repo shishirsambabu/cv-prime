@@ -49,12 +49,19 @@ interface ResendEvent {
   };
 }
 
-async function suppress(email: string, reason: string): Promise<void> {
-  const admin = createAdminClient();
-  if (!admin) return;
-  await admin
+/** Returns false when the address could not be stored. */
+async function suppress(
+  admin: NonNullable<ReturnType<typeof createAdminClient>>,
+  email: string,
+  reason: string
+): Promise<boolean> {
+  const { error } = await admin
     .from('email_suppressions')
     .upsert([{ email: email.toLowerCase(), reason }] as never, { onConflict: 'email', ignoreDuplicates: true });
+  if (error) {
+    console.error('[resend-webhook] failed to store suppression:', error.message);
+  }
+  return !error;
 }
 
 export async function POST(req: Request): Promise<NextResponse> {
@@ -80,6 +87,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const now = new Date().toISOString();
 
   const patch: Record<string, string> = {};
+  let suppressed = true;
   switch (event.type) {
     case 'email.sent':
       patch.status = 'sent';
@@ -97,13 +105,13 @@ export async function POST(req: Request): Promise<NextResponse> {
       // off from ALL future mail — including purchase receipts — forever.
       const bounceType = event.data?.bounce?.type;
       if (to && bounceType === 'Permanent') {
-        await suppress(to, 'hard_bounce');
+        suppressed = await suppress(admin, to, 'hard_bounce');
       }
       break;
     }
     case 'email.complained':
       patch.status = 'complained';
-      if (to) await suppress(to, 'complaint');
+      if (to) suppressed = await suppress(admin, to, 'complaint');
       break;
     case 'email.clicked':
       patch.clicked_at = now;
@@ -114,6 +122,12 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   if (messageId && Object.keys(patch).length > 0) {
     await admin.from('email_messages').update(patch as never).eq('provider_message_id', messageId);
+  }
+
+  // Answering 200 after a failed write means Resend never sends the event
+  // again, and someone who reported our mail as spam keeps receiving it.
+  if (!suppressed) {
+    return NextResponse.json({ error: 'SUPPRESSION_FAILED' }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

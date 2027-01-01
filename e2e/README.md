@@ -68,6 +68,12 @@ tests), so CI still catches the logic even though it does not open a browser.
 
 ## The mock backend
 
+- `modal-viewports.mjs` — the upgrade and "Tailor for role" dialogs on a
+  360x640 phone and in landscape: every button must stay reachable.
+- `fresh-navigation.mjs` — a moved or deleted job and a newly saved API key are
+  shown correctly after visiting another page and after browser Back, instead of
+  the router's copy from before the change.
+
 `mock-supabase.mjs` answers the handful of GoTrue and PostgREST calls the app
 makes: `GET|PUT /auth/v1/user`, `/auth/v1/token`, `/auth/v1/signup`,
 `/auth/v1/otp`, `/auth/v1/recover`, `GET|PATCH /rest/v1/cvs`,
@@ -106,3 +112,8 @@ URL's hostname.
 - `app-resilience.mjs` (blocked storage section) — with both sessionStorage
   and localStorage throwing SecurityError (Chrome "Block all cookies"), pages
   must render, stay on their URL, and the analytics banner must still work.
+
+- `free-tools.mjs` — every `/tools` page at 360px (no sideways scroll, first
+  field typeable, no console errors), the bullet analyser keeping leading
+  numbers, a refused clipboard write never reading "Copied", and autosave
+  resuming when the user returns to the tab after signing in again.

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CoverLetterEditor } from '@/components/cover-letter/CoverLetterEditor';
+import { formatIstDate } from '@/lib/istDate';
 import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database.types';
 
@@ -32,6 +33,8 @@ export default async function CoverLetterPage({
     notFound();
   }
 
+  // Taken before the read, so a save that finishes during it counts as newer.
+  const loadedAt = Date.now();
   const { data: rawCoverLetter } = await supabase
     .from('cover_letters')
     .select('title, content, job_description, created_at')
@@ -54,12 +57,16 @@ export default async function CoverLetterPage({
           {coverLetter.title}
         </h1>
         <p className="mt-3 text-sm text-slate-300">
-          Created {coverLetter.created_at ? new Date(coverLetter.created_at).toLocaleString() : 'recently'}
+          Created {(coverLetter.created_at && formatIstDate(coverLetter.created_at)) || 'recently'}
         </p>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <CoverLetterEditor coverLetterId={params.id} initialContent={coverLetter.content ?? ''} />
+        <CoverLetterEditor
+          coverLetterId={params.id}
+          initialContent={coverLetter.content ?? ''}
+          loadedAt={loadedAt}
+        />
         <aside className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="font-display text-2xl font-bold">Job description</h2>
           <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-600">

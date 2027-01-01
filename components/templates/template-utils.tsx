@@ -6,6 +6,7 @@ import type {
   CVProject,
   SectionId,
 } from '@/types/cv.types';
+import { stripBulletGlyph } from '@/lib/bulletInput';
 import { sectionTitle } from '@/lib/cv';
 import { cn } from '@/lib/utils';
 
@@ -286,7 +287,7 @@ function BulletList({
   theme: TemplateTheme;
   highlight?: HighlightConfig;
 }): JSX.Element | null {
-  const filtered = items.filter(hasText);
+  const filtered = items.filter((item) => hasText(stripBulletGlyph(item)));
 
   if (filtered.length === 0) {
     return null;
@@ -296,9 +297,10 @@ function BulletList({
     <ul className={cn('mt-[6px] list-disc space-y-[3px] pl-[16px] text-[9.5pt] leading-[1.48]', theme.mutedClassName)}>
       {filtered.map((item, index) => {
         const tone = highlightTone(highlight, item);
+        const text = stripBulletGlyph(item);
         return (
           <li key={`${item}-${index}`}>
-            {tone ? <span className={highlightClass(tone)}>{item}</span> : item}
+            {tone ? <span className={highlightClass(tone)}>{text}</span> : text}
           </li>
         );
       })}
@@ -321,9 +323,12 @@ function ChipList({
 
   return (
     <div className="flex flex-wrap gap-[6px]">
-      {filtered.map((item) => (
+      {/* Index in the key: a skill can be listed twice (typing "Java, JavaScript"
+          passes through "Java, Java"), and React leaves stale chips on screen
+          when two children share a key. */}
+      {filtered.map((item, index) => (
         <span
-          key={item}
+          key={`${item}-${index}`}
           className={cn('rounded-[3px] border px-[7px] py-[3px] text-[8.5pt]', theme.chipClassName)}
         >
           {item}
@@ -462,6 +467,15 @@ function ProjectItem({
   );
 }
 
+/**
+ * "Add" creates an entry before anything is typed into it. In the editor
+ * preview such an entry shows its hints; exported, it left a section heading
+ * with nothing under it.
+ */
+function exportable<T>(items: T[], theme: TemplateTheme, contentOf: (item: T) => string[]): T[] {
+  return theme.hidePlaceholders ? items.filter((item) => contentOf(item).some(hasText)) : items;
+}
+
 function sectionContent(
   sectionId: SectionId,
   data: CVData,
@@ -471,26 +485,43 @@ function sectionContent(
   switch (sectionId) {
     case 'personal':
       return null;
-    case 'experience':
-      return data.experience.length > 0 ? (
+    case 'experience': {
+      const experience = exportable(data.experience, theme, (item) => [
+        item.role,
+        item.company,
+        item.startDate,
+        item.endDate,
+        ...item.bullets,
+      ]);
+      return experience.length > 0 ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <div className="space-y-[13px]">
-            {data.experience.map((item) => (
+            {experience.map((item) => (
               <ExperienceItem key={item.id} item={item} theme={theme} highlight={highlight} />
             ))}
           </div>
         </Section>
       ) : null;
-    case 'education':
-      return data.education.length > 0 ? (
+    }
+    case 'education': {
+      const education = exportable(data.education, theme, (item) => [
+        item.degree,
+        item.institution,
+        item.field,
+        item.startDate,
+        item.endDate,
+        item.gpa ?? '',
+      ]);
+      return education.length > 0 ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <div className="space-y-[12px]">
-            {data.education.map((item) => (
+            {education.map((item) => (
               <EducationItem key={item.id} item={item} theme={theme} />
             ))}
           </div>
         </Section>
       ) : null;
+    }
     case 'skills': {
       const skillGroups = [
         { label: 'Technical', items: data.skills.technical },
@@ -513,24 +544,31 @@ function sectionContent(
         </Section>
       ) : null;
     }
-    case 'projects':
-      return data.projects.length > 0 ? (
+    case 'projects': {
+      const projects = exportable(data.projects, theme, (item) => [
+        item.name,
+        item.description,
+        item.url ?? '',
+        ...item.tech,
+      ]);
+      return projects.length > 0 ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <div className="space-y-[12px]">
-            {data.projects.map((item) => (
+            {projects.map((item) => (
               <ProjectItem key={item.id} item={item} theme={theme} />
             ))}
           </div>
         </Section>
       ) : null;
+    }
     case 'certifications':
-      return data.certifications.some(hasText) ? (
+      return data.certifications.some((item) => hasText(stripBulletGlyph(item))) ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <BulletList items={data.certifications} theme={theme} />
         </Section>
       ) : null;
     case 'awards':
-      return data.awards.some(hasText) ? (
+      return data.awards.some((item) => hasText(stripBulletGlyph(item))) ? (
         <Section title={sectionTitle(sectionId)} theme={theme}>
           <BulletList items={data.awards} theme={theme} />
         </Section>

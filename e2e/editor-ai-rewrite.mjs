@@ -133,7 +133,7 @@ async function failWith(label, reply, expectText) {
 
 await failWith('malformed 200 (no alternatives)', { status: 200, body: { alternatives: ['', '  '] } }, 'Something went wrong');
 await failWith('non-JSON 500', { status: 500, body: '<html>Internal Server Error</html>' }, 'Something went wrong');
-await failWith('network drop', { abort: true }, 'Something went wrong');
+await failWith('network drop', { abort: true }, 'Could not reach the AI service');
 await failWith('NO_KEY', { status: 400, body: { error: 'NO_KEY' } }, 'Connect your OpenRouter key');
 await failWith('KEY_INVALID', { status: 401, body: { error: 'KEY_INVALID' } }, 'Update your OpenRouter key');
 check('KEY_INVALID replaces the NO_KEY prompt instead of stacking on it', !(await panel.innerText()).includes('Connect your OpenRouter key'));
