@@ -142,13 +142,14 @@ function JobCard({
       {...attributes}
     >
       <div className="flex items-start justify-between gap-3">
-        <div>
+        {/* A pasted link or long name has no break point and ran out of the card. */}
+        <div className="min-w-0 [overflow-wrap:anywhere]">
           <h3 className="font-display text-base font-bold text-slate-950">{job.role}</h3>
           <p className="mt-1 text-sm font-semibold text-slate-500">{job.company}</p>
         </div>
         <button
           type="button"
-          className="rounded-full p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+          className="shrink-0 rounded-full p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
           onClick={(event) => {
             event.stopPropagation();
             onDelete(job.id);
@@ -179,7 +180,7 @@ function JobCard({
         </a>
       ) : null}
       {job.notes ? (
-        <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500">
+        <p className="mt-3 whitespace-pre-line rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500 [overflow-wrap:anywhere]">
           {job.notes}
         </p>
       ) : null}

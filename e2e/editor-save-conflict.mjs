@@ -253,6 +253,11 @@ try {
   );
   await appendTo(solo, '#personal-title', ' NEXT');
   await hideAndShow();
+  // Recovery takes three requests (409, re-read, save again), more than the
+  // fixed pause allows on a busy machine.
+  for (let i = 0; i < 60 && !(await storedRow()).data.personal.title.endsWith(' NEXT'); i += 1) {
+    await solo.waitForTimeout(250);
+  }
   check(
     'the next save goes through',
     (await storedRow()).data.personal.title.endsWith(' LOST NEXT'),

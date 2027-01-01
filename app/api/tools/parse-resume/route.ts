@@ -51,7 +51,13 @@ export async function POST(req: Request): Promise<NextResponse> {
       return NextResponse.json({ error: 'EMPTY', message: 'Could not read enough text from that file.' }, { status: 422 });
     }
     return NextResponse.json({ text });
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === 'CV_FILE_UNSUPPORTED') {
+      return NextResponse.json(
+        { error: 'CV_FILE_UNSUPPORTED', message: 'Upload a PDF, DOCX or TXT file. Save an older .doc file as .docx first.' },
+        { status: 400 }
+      );
+    }
     return NextResponse.json({ error: 'PARSE_FAILED', message: 'Could not read that file. Try a PDF, DOCX, or paste the text.' }, { status: 500 });
   }
 }
