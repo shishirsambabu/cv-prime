@@ -441,7 +441,9 @@ export function CVCard({
         <div className="mt-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
             <Clock3 className="h-4 w-4" />
-            Edited {formatRelativeTime(lastEdited)}
+            {/* The minute can tick over between the server render and this one;
+                unsuppressed, that is a hydration error that re-renders the page. */}
+            <span suppressHydrationWarning>Edited {formatRelativeTime(lastEdited)}</span>
           </div>
           <Link
             href={`/editor/${id}`}
