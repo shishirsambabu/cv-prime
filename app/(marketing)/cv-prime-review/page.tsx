@@ -6,7 +6,7 @@ import { StickyCTA } from '@/components/marketing/StickyCTA';
 export const metadata: Metadata = {
   title: 'CV Prime Review (2026) — Features, Pricing, Pros & Cons',
   description:
-    'An honest, detailed overview of CV Prime: the AI resume builder and ATS checker built for India. See what it does well, its real limitations, the ₹999 one-time pricing, and who it is — and isn\'t — for.',
+    'An overview of CV Prime by the team that makes it: the AI resume builder and ATS checker built for India. See what it does well, its real limitations, the ₹999 one-time pricing, and who it is — and isn\'t — for.',
   alternates: { canonical: 'https://cv-prime.in/cv-prime-review' },
   keywords: [
     'cv prime review',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'CV Prime Review (2026) — Features, Pricing, Pros & Cons',
     description:
-      'An honest overview of CV Prime: AI tailoring, ATS scoring, ₹999 one-time pricing, real pros and cons, and who it is for.',
+      'An overview of CV Prime by the team that makes it: AI tailoring, ATS scoring, ₹999 one-time pricing, real pros and cons, and who it is for.',
     url: 'https://cv-prime.in/cv-prime-review',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'CV Prime review 2026' }],
   },
@@ -67,12 +67,27 @@ const notForYou = [
   'You refuse to use any AI assistance and only want a static template',
 ];
 
-const ratings = [
-  { area: 'ATS scoring & tailoring', score: '4.9' },
-  { area: 'Value for money', score: '4.9' },
-  { area: 'Ease of use', score: '4.7' },
-  { area: 'Templates', score: '4.5' },
-  { area: 'India fit', score: '5.0' },
+const checks = [
+  {
+    href: '/ats-score-methodology',
+    label: 'How the ATS score is calculated',
+    detail: 'The method behind the 0–100 score and what it does not measure.',
+  },
+  {
+    href: '/templates',
+    label: 'The templates',
+    detail: 'See every layout before you sign up.',
+  },
+  {
+    href: '/pricing',
+    label: 'Price and plan limits',
+    detail: 'What the free plan includes and what Pro adds.',
+  },
+  {
+    href: '/refund',
+    label: 'Refund policy',
+    detail: 'Read this before paying.',
+  },
 ];
 
 const faqs = [
@@ -136,7 +151,7 @@ export default function CVPrimeReviewPage(): JSX.Element {
             CV Prime review: is it the right resume builder for you?
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            An honest, detailed look at CV Prime — what it does well, where it falls short, what it costs, and exactly who it is and isn&apos;t for. No fluff, including the limitations.
+            What CV Prime does well, where it falls short, what it costs, and who it is and isn&apos;t for. This page is written by the CV Prime team, so it is not an independent review.
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/signup?next=/ai-cv" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-base font-bold text-brand-foreground transition hover:bg-brand-strong">
@@ -167,21 +182,22 @@ export default function CVPrimeReviewPage(): JSX.Element {
       {/* Verdict */}
       <section className="px-5 py-16">
         <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">The verdict</h2>
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Our summary</h2>
           <p className="mt-4 leading-8 text-slate-300">
-            CV Prime is one of the strongest choices for Indian job seekers whose biggest obstacle is the ATS. Its real differentiators are genuine ATS scoring against a specific job description, AI tailoring that strengthens your actual experience without fabricating it, and a one-time ₹999 price that replaces the monthly subscriptions most competitors charge. It is not the pick if you want a heavily designed, multi-column resume — but those usually fail ATS parsing anyway. For its core promise — getting your resume seen and matched — it delivers, and the free plan lets you verify that before paying anything.
+            CV Prime is built for Indian job seekers who apply through an ATS. Its main features are ATS scoring against a specific job description, AI tailoring that strengthens your actual experience without fabricating it, and a one-time ₹999 price that replaces the monthly subscriptions most competitors charge. It is not the pick if you want a heavily designed, multi-column resume; those layouts can also be harder for an ATS to parse. You can try the free plan before paying anything.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            {ratings.map((r) => (
-              <div key={r.area} className="rounded-xl bg-white/[0.04] px-4 py-3 shadow-sm">
-                <p className="flex items-center gap-1 font-display text-xl font-bold text-white">
-                  {r.score} <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                </p>
-                <p className="mt-0.5 text-xs text-slate-400">{r.area}</p>
-              </div>
+          <h3 className="mt-8 font-display text-lg font-bold">Check it yourself</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-400">
+            We do not give our own product a star rating. These pages let you check the main claims.
+          </p>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {checks.map((c) => (
+              <li key={c.href} className="rounded-xl bg-white/[0.04] px-4 py-3">
+                <Link href={c.href} className="font-semibold text-white underline underline-offset-4 hover:text-slate-300">{c.label}</Link>
+                <p className="mt-1 text-sm leading-6 text-slate-400">{c.detail}</p>
+              </li>
             ))}
-          </div>
-          <p className="mt-4 text-xs text-slate-400">Ratings reflect this overview&apos;s assessment against the needs of Indian job seekers.</p>
+          </ul>
         </div>
       </section>
 
