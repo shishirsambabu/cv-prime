@@ -20,7 +20,7 @@ export function KeyExpiredPrompt({ reason }: KeyExpiredPromptProps): JSX.Element
           </h3>
           <p className="mt-1 text-sm leading-6 text-amber-900">
             {noCredits
-              ? 'Your API key is connected, but OpenRouter returned "insufficient credits" (HTTP 402). Add at least $1 in OpenRouter Credits or raise your key spend limit, then try again.'
+              ? 'Your API key is connected, but your OpenRouter account is out of credits or the key has reached its spend limit. Add at least $1 in OpenRouter Credits or raise the key spend limit, then try again.'
               : 'OpenRouter rejected this API key (expired, revoked, or spending limit reached). Check your key or OpenRouter credits and save a working key in Settings.'}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">

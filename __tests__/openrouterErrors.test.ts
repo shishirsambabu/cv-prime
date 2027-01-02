@@ -53,6 +53,18 @@ describe('callOpenRouter error mapping', () => {
     }
   });
 
+  // A key whose spend limit is used up answers 403, and was reported as a
+  // rejected key that had to be replaced.
+  it.each([
+    ['NO_CREDITS', { message: 'Key limit exceeded (total limit).' }],
+    ['NO_CREDITS', { message: 'Forbidden', metadata: { limit_source: 'openrouter_key_limit' } }],
+    ['UPSTREAM_ERROR', { message: 'Your input was flagged by moderation' }],
+    ['KEY_INVALID', { message: 'Forbidden' }],
+  ])('maps a 403 to %s for %j', async (reason, error) => {
+    respondWith(403, { error });
+    await expect(callOpenRouter(options)).rejects.toMatchObject({ reason });
+  });
+
   it('maps HTTP 429 to UPSTREAM_RATE_LIMITED', async () => {
     respondWith(429, { error: { message: 'Rate limit exceeded' } });
 

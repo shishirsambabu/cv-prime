@@ -20,6 +20,7 @@ interface OpenRouterErrorPayload {
     code?: string | number;
     message?: string;
     type?: string;
+    metadata?: { limit_source?: unknown } | null;
   };
 }
 
@@ -97,6 +98,18 @@ async function readOpenRouterError(response: Response): Promise<OpenRouterReques
     // 402 = the key is valid but its account is out of credits. Preserve 'KEY_INVALID'
     // as Error.message for legacy checks while surfacing reason: 'NO_CREDITS'.
     return new OpenRouterRequestError('NO_CREDITS', 'KEY_INVALID', response.status, message);
+  }
+
+  if (response.status === 403) {
+    // 403 is not always a verdict on the key. A key whose spend limit is used up
+    // answers 403 (not 402): replacing it, as KEY_INVALID advises, is not needed.
+    if (payload.error?.metadata?.limit_source || /\b(limit|budget|credits?)\b/i.test(message)) {
+      return new OpenRouterRequestError('NO_CREDITS', 'KEY_INVALID', 403, message);
+    }
+    // Moderation refused the text itself; a different key would not help.
+    if (/moderation|flagged/i.test(message)) {
+      return new OpenRouterRequestError('UPSTREAM_ERROR', message, 403, message);
+    }
   }
 
   if (

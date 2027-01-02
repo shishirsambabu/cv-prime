@@ -159,6 +159,27 @@ await page.keyboard.press('ArrowDown');
 await page.waitForTimeout(800);
 check('arrow keys on the stage select change the stage', (await stage().inputValue()) === 'applied', await stage().inputValue());
 
+// --- 4. a long pasted link stays inside its card; notes keep their lines ---
+await jobs('?seed=1');
+await fetch(`${MOCK}/rest/v1/job_applications?id=eq.55555555-5555-4555-8555-555555555551`, {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ notes: `First line\nhttps://example.com/${'x'.repeat(200)}`, role: 'R'.repeat(80) }),
+});
+for (const width of [1280, 360]) {
+  await page.setViewportSize({ width, height: 800 });
+  await page.goto(`${BASE}/job-tracker`, { waitUntil: 'domcontentloaded' });
+  const note = page.getByText('First line');
+  await note.waitFor();
+  const card = await note.evaluate((element) => {
+    const article = element.closest('article');
+    return { scroll: article.scrollWidth, client: article.clientWidth, whiteSpace: getComputedStyle(element).whiteSpace };
+  });
+  check(`long job text stays inside its card at ${width}px`, card.scroll <= card.client, JSON.stringify(card));
+  check(`notes keep their line breaks at ${width}px`, card.whiteSpace === 'pre-line', card.whiteSpace);
+}
+await jobs('?seed=1');
+
 check('no uncaught errors during the run', pageErrors.length === 0, pageErrors.join('\n'));
 check('no React warnings or console errors during the run', consoleErrors.length === 0, consoleErrors.join('\n'));
 

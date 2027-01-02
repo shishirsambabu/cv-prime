@@ -35,8 +35,10 @@ async function extractPdfText(buffer: Buffer): Promise<string> {
   // pdf-parse/pdfjs-dist which break in the Node serverless runtime.
   const { extractText, getDocumentProxy } = await import('unpdf');
   const pdf = await getDocumentProxy(new Uint8Array(buffer));
-  const { text } = await extractText(pdf, { mergePages: true });
-  return normalizeExtractedText(Array.isArray(text) ? text.join('\n') : text);
+  // Not `mergePages: true`: that also collapses every line break to a space, so
+  // a whole CV came back as one paragraph with no headings or bullets.
+  const { text } = await extractText(pdf, { mergePages: false });
+  return normalizeExtractedText(text.join('\n'));
 }
 
 async function extractDocxText(buffer: Buffer): Promise<string> {
